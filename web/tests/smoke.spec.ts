@@ -29,8 +29,8 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.waitForTimeout(800);
     await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
 
-    // Interactive Problem / Urgency / Solution pillar switch
-    await page.getByRole('button', { name: /02 · Why It Matters/i }).click();
+    // Interactive 3-Act Editorial Story Stage switch (Act 01 -> Act 02)
+    await page.getByRole('button', { name: /Act 02 · Why It Matters/i }).click();
     await expect(page.getByRole('button', { name: /Inspect Operator Window/i })).toBeVisible();
 
     // Interactive 6 Tactical Guides gimmick switch (Warden -> Cipher)
