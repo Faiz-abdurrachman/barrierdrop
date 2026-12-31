@@ -110,7 +110,8 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
     const letterPdf = await page.pdf({ format: 'Letter', landscape: true, printBackground: true });
 
     // Count /Type /Page objects inside PDF bytes (exact page count === 1!)
-    const countPages = (buf: Buffer) => (buf.toString('latin1').match(/\/Type\s*\/Page\b/g) ?? []).length;
+    const decoder = new TextDecoder('latin1');
+    const countPages = (buf: Uint8Array) => (decoder.decode(buf).match(/\/Type\s*\/Page\b/g) ?? []).length;
     expect(countPages(a4Pdf)).toBe(1);
     expect(countPages(letterPdf)).toBe(1);
   });
