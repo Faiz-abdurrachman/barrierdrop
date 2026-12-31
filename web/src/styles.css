@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+:root {
+  --bg-canvas: #0b0e14;
+  --bg-surface: #111622;
+  --bg-inset: #080b10;
+  --border-hairline: #1e293b;
+  --border-strong: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.14);
+  --accent-amber: #f97316;
+  --accent-amber-soft: rgba(249, 115, 22, 0.14);
+
+  /* CAD SVG theme tokens (swapped automatically in @media print!) */
+  --cad-ground: #0b0e14;
+  --cad-floor: #111622;
+  --cad-wall: #334155;
+  --cad-pillar: #080b10;
+  --cad-hatch: #1e293b;
+  --cad-site-fill: rgba(56, 189, 248, 0.1);
+  --cad-site-stroke: #38bdf8;
+  --cad-label: #94a3b8;
+  --cad-site-label: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Swiss Obsidian Architectural CAD SVG rules — zero inline styles! */
+.cad-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: var(--cad-ground);
+}
+
+.cad-floor {
+  fill: var(--cad-floor);
+  stroke: var(--cad-wall);
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.cad-pillar {
+  fill: var(--cad-pillar);
+  stroke: var(--cad-wall);
+  stroke-width: 1.5;
+}
+
+.cad-corridor-obs {
+  fill: rgba(148, 163, 184, 0.08);
+  stroke: #475569;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.cad-site-hull {
+  fill: var(--cad-site-fill);
+  stroke: var(--cad-site-stroke);
+  stroke-width: 1.8;
+  transition: opacity 140ms ease;
+}
+
+.cad-barrier {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 2.2;
+  stroke-dasharray: 9 6;
+  opacity: 0.72;
+  transition: opacity 140ms ease;
+}
+
+.cad-sector-label {
+  fill: var(--cad-label);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  font-weight: 500;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.cad-site-label {
+  fill: var(--cad-site-label);
+  stroke: var(--cad-ground);
+  stroke-width: 4px;
+  paint-order: stroke;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.cad-pct-label {
+  fill: var(--accent-cyan);
+  stroke: var(--cad-ground);
+  stroke-width: 5px;
+  paint-order: stroke;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 19px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Card-linked focus isolation via data-active-rule attribute (zero inline style!) */
+.cad-layer-1,
+.cad-layer-2 {
+  transition: opacity 140ms ease;
+}
+
+.cad-svg[data-active-rule="1"] .cad-layer-2 {
+  opacity: 0.14;
+}
+
+.cad-svg[data-active-rule="2"] .cad-layer-1 {
+  opacity: 0.14;
+}
+
+.cad-svg[data-active-rule="3"] .cad-layer-1,
+.cad-svg[data-active-rule="3"] .cad-layer-2 {
+  opacity: 0.14;
+}
+
+.cad-svg[data-hide-l1="true"] .cad-layer-1 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cad-svg[data-hide-l2="true"] .cad-layer-2 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cad-anchor-ring {
+  fill: var(--accent-cyan-soft);
+  stroke: var(--accent-cyan);
+  stroke-width: 2.5;
+}
+
+.cad-anchor-core {
+  fill: var(--accent-cyan);
+}
+
+.cad-corridor-cone {
+  fill: var(--accent-amber-soft);
+  stroke: var(--accent-amber);
+  stroke-width: 2;
+}
+
+.cad-corridor-ray {
+  fill: none;
+  stroke: var(--accent-amber);
+  stroke-width: 2.5;
+  stroke-linecap: square;
+}
+
+.cad-origin-static {
+  fill: var(--accent-amber);
+  stroke: var(--bg-canvas);
+  stroke-width: 2;
+}
+
+.cad-origin-run {
+  fill: var(--bg-canvas);
+  stroke: var(--accent-amber);
+  stroke-width: 2.5;
+}
+
+.cad-refused-ring {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.cad-hatch-line {
+  stroke: var(--cad-hatch);
+  stroke-width: 1.5;
+}
+
+/* Pure SVG meter bar styling (style-src-attr 'none' compliant) */
+.meter-svg {
+  width: 100%;
+  height: 8px;
+  display: block;
+}
+
+.meter-track {
+  fill: var(--border-hairline);
+}
+
+.meter-fill[data-tone="cyan"] {
+  fill: var(--accent-cyan);
+}
+
+.meter-fill[data-tone="amber"] {
+  fill: var(--accent-amber);
+}
+
+.meter-fill[data-tone="muted"] {
+  fill: #64748b;
+}
+
+.meter-fill-low {
+  opacity: 0.72;
+}
+
+/* Focus visibility */
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   1-Page Landscape A4 / US-Letter Ink-Saver Print Coach Card
+   Safe box <= 254mm x 182mm guarantees pageCount === 1 on A4 & US Letter!
+   ============================================================================ */
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  :root {
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-inset: #f8fafc;
+    --border-hairline: #cbd5e1;
+    --border-strong: #475569;
+    --text-primary: #0f172a;
+    --text-secondary: #1e293b;
+    --text-muted: #475569;
+    --accent-cyan: #0369a1;
+    --accent-cyan-soft: rgba(3, 105, 161, 0.12);
+    --accent-amber: #c2410c;
+    --accent-amber-soft: rgba(194, 65, 12, 0.12);
+
+    --cad-ground: #ffffff;
+    --cad-floor: #f8fafc;
+    --cad-wall: #334155;
+    --cad-pillar: #e2e8f0;
+    --cad-hatch: #cbd5e1;
+    --cad-site-fill: rgba(3, 105, 161, 0.1);
+    --cad-site-stroke: #0369a1;
+    --cad-label: #475569;
+    --cad-site-label: #0f172a;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    width: 252mm;
+    max-height: 180mm;
+    overflow: hidden;
+    margin: 0 auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-split {
+    display: grid;
+    grid-template-columns: 124mm 124mm;
+    gap: 4mm;
+    align-items: start;
+  }
+
+  .print-map-box {
+    width: 124mm;
+    height: 124mm;
+    border: 1px solid #334155;
+  }
+
+  .print-card {
+    border: 1px solid #cbd5e1;
+    padding: 2.5mm 3mm;
+    margin-bottom: 2.2mm;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+}

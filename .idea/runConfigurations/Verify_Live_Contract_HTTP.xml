@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Verify Live Contract HTTP" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request">
+    <option name="environment" value="prod" />
+    <option name="filePath" value="$PROJECT_DIR$/.idea/httpRequests/barrierdrop-contract.http" />
+    <method v="2" />
+  </configuration>
+</component>

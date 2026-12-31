@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: block-raw-grid-files
+        name: Block raw GRID telemetry files (LICENSE.md §3 & §4)
+        entry: bash -c 'git diff --cached --name-only | grep -iE "\.(zst|jsonl|parquet|sqlite|sqlite3|duckdb|db)$|^(meta|val|val-ability-supplements|lol)/" && echo "ERROR: Raw GRID file staged! Blocked by LICENSE.md compliance hook." && exit 1 || exit 0'
+        language: system
+        pass_filenames: false
+      - id: grid-license-pytest
+        name: Verify GRID anti-reconstruction & zero-hardcoded-stats gates
+        entry: uv run --directory etl pytest tests/test_grid_license_compliance.py
+        language: system
+        pass_filenames: false

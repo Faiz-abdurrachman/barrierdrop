@@ -1,0 +1,51 @@
+# === STRICT GRID DATA ANTI-REDISTRIBUTION DENY-LIST (LICENSE.md §3 & §4) ===
+*.zst
+*.jsonl
+*.jsonl.zst
+*.parquet
+*.sqlite
+*.sqlite3
+*.duckdb
+*.db
+stl-hackathon-2026-grid-starter/
+meta/*.csv
+val/
+val-ability-supplements/
+lol/
+data-raw/
+etl/artifacts/
+
+# === PYTHON / UV ===
+etl/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# === NODE / VITE / PLAYWRIGHT ===
+web/node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+*.tsbuildinfo
+
+# === JETBRAINS PERSONAL IDE NOISE (KEEP SHARED .idea/ PROFILES, RUN CONFIGS & HTTP CONTRACTS!) ===
+.idea/.gitignore
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/markdown.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/queries/
+.idea/dataSources/
+.idea/httpRequests/http-requests-log.http
+.idea/caches/
+.idea/dataSources.local.xml
+.idea/misc-local.xml
+
+# === SECRETS & OS ===
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

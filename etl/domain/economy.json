@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "description": "Deterministic VALORANT economy, cadence, walk-forward, and film-tier thresholds for Barrierdrop ETL (zero magic numbers in Python code)."
+  },
+  "full_buy": {
+    "min_team_networth": 20000,
+    "min_primary_rifles_or_snipers": 4,
+    "exclude_pistol_rounds": [1, 13],
+    "primary_weapons": ["vandal", "phantom", "operator", "outlaw", "odin", "guardian", "bulldog"]
+  },
+  "sniper_weapons": {
+    "operator": ["operator"],
+    "outlaw": ["outlaw"],
+    "all_heavy_snipers": ["operator", "outlaw"]
+  },
+  "networth_bands": [
+    {"id": "lt_22k", "label": "<$22k", "min_inclusive": 0, "max_exclusive": 22000},
+    {"id": "22k_28k", "label": "$22k-$28k", "min_inclusive": 22000, "max_exclusive": 28000},
+    {"id": "28k_35k", "label": "$28k-$35k", "min_inclusive": 28000, "max_exclusive": 35000},
+    {"id": "gte_35k", "label": "$35k+", "min_inclusive": 35000, "max_exclusive": 9999999}
+  ],
+  "spatial_and_timing": {
+    "avoid_sentinel_distance_cm": 2000.0,
+    "opening_window_sec": 20.0,
+    "op_punish_window_sec": 25.0,
+    "anti_op_min_casts_pre_first_kill": 3,
+    "ability_damage_match_max_dt_sec": 8.0,
+    "stationary_max_speed_cm_s": 50.0,
+    "run_throw_min_speed_cm_s": 350.0,
+    "in_grid_false_reset_window_sec": [-2.0, 1.5],
+    "gap_threshold_ms_5hz": 500,
+    "gap_threshold_ms_1hz": 1200,
+    "min_matched_hits_for_class_a": 30,
+    "max_med_angle_deg_for_class_a": 10.0,
+    "min_team_map_casts_for_corridor": 5
+  },
+  "walkforward": {
+    "burn_in_series": 100,
+    "holdout_cutoff_date": "2026-02-28",
+    "dirichlet_alpha": 8.0,
+    "logistic_l2_lambda": 1.0,
+    "ece_bins": 10,
+    "ece_pass_threshold": 0.03,
+    "corridor_containment_band_pct": [43.0, 57.0],
+    "cv_folds": 5,
+    "prior_game_buckets": ["1", "2-3", "4+"]
+  },
+  "film_tiers": {
+    "map_hard_refusal_min_games": 10,
+    "cad_observed_corridor_min_games": 15,
+    "high_min_games": 6,
+    "high_min_def_fb_rounds": 30,
+    "medium_min_games": 4,
+    "medium_min_def_fb_rounds": 18,
+    "low_min_games": 2,
+    "low_min_def_fb_rounds": 8
+  },
+  "public_export_guard": {
+    "default_top_teams_cap": 38,
+    "max_vod_rounds_per_team_map": 5,
+    "max_total_gzip_bytes": 524288,
+    "pinned_team_ids": [
+      "79",
+      "3429",
+      "52324",
+      "3427",
+      "55675",
+      "53005",
+      "1079",
+      "96",
+      "55259",
+      "55796",
+      "3530",
+      "48235",
+      "97",
+      "337",
+      "281",
+      "57049",
+      "57787",
+      "57791"
+    ]
+  }
+}

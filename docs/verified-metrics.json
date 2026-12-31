@@ -1,0 +1,1061 @@
+{
+  "generated_at_utc": "2026-12-31T01:19:46Z",
+  "corpus": {
+    "raw_val_series": 857,
+    "excluded_invalid_series": 40,
+    "valid_series_processed": 817,
+    "valid_finished_games": 1983,
+    "valid_rounds_parsed": 40601,
+    "total_active_teams_in_corpus": 160,
+    "public_teams_exported": 38,
+    "maps_total": 13,
+    "series_1hz": 106,
+    "series_5hz": 711
+  },
+  "hygiene": {
+    "dual_session_splits": 0,
+    "rolled_back_games": 71,
+    "merged_game_anomalies": 0,
+    "null_ability_recovered": 0,
+    "gap_exceeded_snapped": 1968,
+    "gap_exceeded_rejected": 1148,
+    "in_grid_false_audit": {
+      "total_seen": 109403,
+      "scrubbed_inter_round_reset": 109332,
+      "kept_active_freezetime_anchor": 0,
+      "excluded_other": 71,
+      "kept_pct": 0.0
+    }
+  },
+  "league_precedent": {
+    "scope_badge": "Scope: League-Wide Full-Buy Precedent (Not Rival-Only)",
+    "total_full_buy_rounds": 26236,
+    "avoid_sentinel": {
+      "planted_all": {
+        "arm_a_wins": 5498,
+        "arm_a_n": 7966,
+        "arm_a_wr_pct": 69.0,
+        "arm_a_ci95": [
+          68.0,
+          70.0
+        ],
+        "arm_b_wins": 3649,
+        "arm_b_n": 5573,
+        "arm_b_wr_pct": 65.5,
+        "arm_b_ci95": [
+          64.2,
+          66.7
+        ],
+        "delta_pp": 3.5,
+        "p_value": 1.6e-05,
+        "q_value_bh": 0.000112,
+        "statistically_significant": true
+      },
+      "planted_3site": {
+        "arm_a_wins": 2394,
+        "arm_a_n": 3455,
+        "arm_a_wr_pct": 69.3,
+        "arm_a_ci95": [
+          67.7,
+          70.8
+        ],
+        "arm_b_wins": 1729,
+        "arm_b_n": 2651,
+        "arm_b_wr_pct": 65.2,
+        "arm_b_ci95": [
+          63.4,
+          67.0
+        ],
+        "delta_pp": 4.1,
+        "p_value": 0.000848,
+        "q_value_bh": 0.002968,
+        "statistically_significant": true
+      },
+      "planted_2site": {
+        "arm_a_wins": 3104,
+        "arm_a_n": 4511,
+        "arm_a_wr_pct": 68.8,
+        "arm_a_ci95": [
+          67.4,
+          70.1
+        ],
+        "arm_b_wins": 1920,
+        "arm_b_n": 2922,
+        "arm_b_wr_pct": 65.7,
+        "arm_b_ci95": [
+          64.0,
+          67.4
+        ],
+        "delta_pp": 3.1,
+        "p_value": 0.005683,
+        "q_value_bh": 0.009945,
+        "statistically_significant": true
+      },
+      "all_fb_first_contact_all": {
+        "arm_a_wins": 5728,
+        "arm_a_n": 11436,
+        "arm_a_wr_pct": 50.1,
+        "arm_a_ci95": [
+          49.2,
+          51.0
+        ],
+        "arm_b_wins": 4667,
+        "arm_b_n": 9235,
+        "arm_b_wr_pct": 50.5,
+        "arm_b_ci95": [
+          49.5,
+          51.6
+        ],
+        "delta_pp": -0.4,
+        "p_value": 0.528977,
+        "q_value_bh": 0.61714,
+        "statistically_significant": false
+      },
+      "all_fb_first_contact_3site": {
+        "arm_a_wins": 2775,
+        "arm_a_n": 5460,
+        "arm_a_wr_pct": 50.8,
+        "arm_a_ci95": [
+          49.5,
+          52.1
+        ],
+        "arm_b_wins": 1808,
+        "arm_b_n": 3490,
+        "arm_b_wr_pct": 51.8,
+        "arm_b_ci95": [
+          50.1,
+          53.5
+        ],
+        "delta_pp": -1.0,
+        "p_value": 0.374108,
+        "q_value_bh": 0.523751,
+        "statistically_significant": false
+      },
+      "all_fb_first_contact_2site": {
+        "arm_a_wins": 2953,
+        "arm_a_n": 5976,
+        "arm_a_wr_pct": 49.4,
+        "arm_a_ci95": [
+          48.1,
+          50.7
+        ],
+        "arm_b_wins": 2859,
+        "arm_b_n": 5745,
+        "arm_b_wr_pct": 49.8,
+        "arm_b_ci95": [
+          48.5,
+          51.1
+        ],
+        "delta_pp": -0.4,
+        "p_value": 0.711727,
+        "q_value_bh": 0.711727,
+        "statistically_significant": false
+      },
+      "primary_display_mode": "planted_all"
+    },
+    "operator_economy": {
+      "networth_curve": [
+        {
+          "band": "<$22k",
+          "sniper_rounds": 1182,
+          "total_rounds": 9883,
+          "rate_pct": 12.0,
+          "ci95": [
+            11.3,
+            12.6
+          ]
+        },
+        {
+          "band": "$22k-$28k",
+          "sniper_rounds": 2104,
+          "total_rounds": 8359,
+          "rate_pct": 25.2,
+          "ci95": [
+            24.3,
+            26.1
+          ]
+        },
+        {
+          "band": "$28k-$35k",
+          "sniper_rounds": 3406,
+          "total_rounds": 7818,
+          "rate_pct": 43.6,
+          "ci95": [
+            42.5,
+            44.7
+          ]
+        },
+        {
+          "band": "$35k+",
+          "sniper_rounds": 6153,
+          "total_rounds": 10584,
+          "rate_pct": 58.1,
+          "ci95": [
+            57.2,
+            59.1
+          ]
+        }
+      ],
+      "timing_swing_0_20s": {
+        "n_fb_op_rounds": 8552,
+        "early_kill_0_20s": {
+          "def_wins": 968,
+          "n_rounds": 1388,
+          "def_wr_pct": 69.7,
+          "ci95": [
+            67.3,
+            72.1
+          ]
+        },
+        "denied_0_20s": {
+          "def_wins": 3210,
+          "n_rounds": 6192,
+          "def_wr_pct": 51.8,
+          "ci95": [
+            50.6,
+            53.1
+          ]
+        },
+        "punished_0_25s": {
+          "def_wins": 358,
+          "n_rounds": 1073,
+          "def_wr_pct": 33.4,
+          "ci95": [
+            30.6,
+            36.2
+          ]
+        }
+      },
+      "anti_op_pre_first_kill": {
+        "arm_a_wins": 2312,
+        "arm_a_n": 4726,
+        "arm_a_wr_pct": 48.9,
+        "arm_a_ci95": [
+          47.5,
+          50.3
+        ],
+        "arm_b_wins": 1747,
+        "arm_b_n": 3826,
+        "arm_b_wr_pct": 45.7,
+        "arm_b_ci95": [
+          44.1,
+          47.2
+        ],
+        "delta_pp": 3.3,
+        "p_value": 0.00285,
+        "q_value_bh": 0.00665,
+        "statistically_significant": true
+      },
+      "anti_op_unconditioned_raw": {
+        "arm_a_wins": 2762,
+        "arm_a_n": 5626,
+        "arm_a_wr_pct": 49.1,
+        "arm_a_ci95": [
+          47.8,
+          50.4
+        ],
+        "arm_b_wins": 1297,
+        "arm_b_n": 2926,
+        "arm_b_wr_pct": 44.3,
+        "arm_b_ci95": [
+          42.5,
+          46.1
+        ],
+        "delta_pp": 4.8,
+        "p_value": 3e-05
+      },
+      "anti_op_survives_debiasing": true
+    },
+    "map_sentinel_concentration_medians": {
+      "split": 69.2,
+      "pearl": 67.8,
+      "lotus": 59.5,
+      "haven": 59.6,
+      "fracture": 70.0,
+      "abyss": 80.4,
+      "bind": 68.9,
+      "icebox": 73.7,
+      "ascent": 77.5,
+      "sunset": 70.4,
+      "corrode": 71.0,
+      "breeze": 61.1,
+      "summit": 72.6
+    }
+  },
+  "walkforward": {
+    "valid_series_total": 817,
+    "burn_in_series": 100,
+    "expanding_folds": 717,
+    "holdout_cutoff_date": "2026-02-28",
+    "holdout_train_series": 570,
+    "holdout_test_series": 247,
+    "expanding_717": {
+      "task_a_sentinel_overall": {
+        "n_rounds": 20969,
+        "brier_model": 0.5048,
+        "brier_league_prior": 0.5216,
+        "brier_uniform": 0.5787,
+        "bss_vs_league": 0.0322,
+        "logloss_model": 0.7923,
+        "logloss_league_prior": 0.8122,
+        "top1_acc_pct": 60.3,
+        "league_prior_acc_pct": 57.7,
+        "uniform_acc_pct": 42.1,
+        "binom_p_vs_uniform": 0.0,
+        "beats_league_brier": true
+      },
+      "task_a_by_hz": {
+        "1Hz": {
+          "n_rounds": 2556,
+          "brier_model": 0.4734,
+          "brier_league_prior": 0.495,
+          "brier_uniform": 0.5691,
+          "bss_vs_league": 0.0436,
+          "logloss_model": 0.7465,
+          "logloss_league_prior": 0.7735,
+          "top1_acc_pct": 64.4,
+          "league_prior_acc_pct": 61.7,
+          "uniform_acc_pct": 43.1,
+          "binom_p_vs_uniform": 0.0,
+          "beats_league_brier": true
+        },
+        "5Hz": {
+          "n_rounds": 18413,
+          "brier_model": 0.5092,
+          "brier_league_prior": 0.5253,
+          "brier_uniform": 0.5801,
+          "bss_vs_league": 0.0307,
+          "logloss_model": 0.7987,
+          "logloss_league_prior": 0.8175,
+          "top1_acc_pct": 59.8,
+          "league_prior_acc_pct": 57.1,
+          "uniform_acc_pct": 42.0,
+          "binom_p_vs_uniform": 0.0,
+          "beats_league_brier": true
+        }
+      },
+      "task_a_by_prior_games": {
+        "1": {
+          "n_rounds": 5059,
+          "brier_model": 0.4729,
+          "brier_league_prior": 0.5038,
+          "brier_uniform": 0.5518,
+          "bss_vs_league": 0.0613,
+          "logloss_model": 0.7212,
+          "logloss_league_prior": 0.76,
+          "top1_acc_pct": 63.0,
+          "league_prior_acc_pct": 59.2,
+          "uniform_acc_pct": 44.8,
+          "binom_p_vs_uniform": 0.0,
+          "beats_league_brier": true
+        },
+        "2-3": {
+          "n_rounds": 7103,
+          "brier_model": 0.4765,
+          "brier_league_prior": 0.4964,
+          "brier_uniform": 0.5617,
+          "bss_vs_league": 0.0401,
+          "logloss_model": 0.7406,
+          "logloss_league_prior": 0.7659,
+          "top1_acc_pct": 62.9,
+          "league_prior_acc_pct": 61.6,
+          "uniform_acc_pct": 43.8,
+          "binom_p_vs_uniform": 0.0,
+          "beats_league_brier": true
+        },
+        "4+": {
+          "n_rounds": 8807,
+          "brier_model": 0.5461,
+          "brier_league_prior": 0.5523,
+          "brier_uniform": 0.6079,
+          "bss_vs_league": 0.0113,
+          "logloss_model": 0.8749,
+          "logloss_league_prior": 0.8794,
+          "top1_acc_pct": 56.8,
+          "league_prior_acc_pct": 53.6,
+          "uniform_acc_pct": 39.2,
+          "binom_p_vs_uniform": 0.0,
+          "beats_league_brier": true
+        }
+      },
+      "task_b_op_overall": {
+        "n_rounds": 32448,
+        "op_base_rate_pct": 35.5,
+        "brier_logistic": 0.1845,
+        "brier_beta_binomial": 0.1898,
+        "brier_league_networth": 0.1949,
+        "brier_climatology": 0.2292,
+        "bss_vs_climatology": 0.1949,
+        "bss_vs_league_networth": 0.0534,
+        "ece_10bin_logistic": 0.0358,
+        "ece_10bin_beta_binomial": 0.0187,
+        "roc_auc_logistic": 0.7693,
+        "roc_auc_league_networth": 0.7303,
+        "pass_ece_gate": false,
+        "active_production_model": "beta_binomial_networth"
+      },
+      "task_b_by_hz": {
+        "1Hz": {
+          "n_rounds": 3683,
+          "op_base_rate_pct": 33.26,
+          "brier_logistic": 0.1802,
+          "brier_beta_binomial": 0.19,
+          "brier_league_networth": 0.1929,
+          "brier_climatology": 0.2223,
+          "bss_vs_climatology": 0.1891,
+          "bss_vs_league_networth": 0.0658,
+          "ece_10bin_logistic": 0.0389,
+          "ece_10bin_beta_binomial": 0.0204,
+          "roc_auc_logistic": 0.7695,
+          "roc_auc_league_networth": 0.7088,
+          "pass_ece_gate": false,
+          "active_production_model": "beta_binomial_networth"
+        },
+        "5Hz": {
+          "n_rounds": 28765,
+          "op_base_rate_pct": 35.78,
+          "brier_logistic": 0.1851,
+          "brier_beta_binomial": 0.1898,
+          "brier_league_networth": 0.1952,
+          "brier_climatology": 0.2301,
+          "bss_vs_climatology": 0.1956,
+          "bss_vs_league_networth": 0.0518,
+          "ece_10bin_logistic": 0.0359,
+          "ece_10bin_beta_binomial": 0.0204,
+          "roc_auc_logistic": 0.7692,
+          "roc_auc_league_networth": 0.7318,
+          "pass_ece_gate": false,
+          "active_production_model": "beta_binomial_networth"
+        }
+      },
+      "task_c_corridor_5hz": {
+        "n_hits_evaluated": 168312,
+        "med_angle_deg": 6.62,
+        "mae_m": 5.58,
+        "p25_p75_containment_pct": 53.1,
+        "pass_containment_gate": true
+      }
+    },
+    "holdout_2026_02_28": {
+      "task_a_sentinel": {
+        "n_rounds": 7089,
+        "brier_model": 0.5287,
+        "brier_league_prior": 0.5434,
+        "brier_uniform": 0.5945,
+        "bss_vs_league": 0.0271,
+        "logloss_model": 0.8379,
+        "logloss_league_prior": 0.8534,
+        "top1_acc_pct": 58.0,
+        "league_prior_acc_pct": 53.3,
+        "uniform_acc_pct": 40.5,
+        "binom_p_vs_uniform": 0.0,
+        "beats_league_brier": true
+      },
+      "task_b_op": {
+        "n_rounds": 10787,
+        "op_base_rate_pct": 38.45,
+        "brier_logistic": 0.1873,
+        "brier_beta_binomial": 0.1906,
+        "brier_league_networth": 0.1942,
+        "brier_climatology": 0.2383,
+        "bss_vs_climatology": 0.2142,
+        "bss_vs_league_networth": 0.0357,
+        "ece_10bin_logistic": 0.0347,
+        "ece_10bin_beta_binomial": 0.0382,
+        "roc_auc_logistic": 0.7741,
+        "roc_auc_league_networth": 0.75,
+        "pass_ece_gate": false,
+        "active_production_model": "empirical_networth_lookup"
+      }
+    }
+  },
+  "physics_headline": {
+    "total_verified_class_a_hits": 179284,
+    "verified_class_a_abilities": 11,
+    "weighted_med_angle_deg": 6.65,
+    "weighted_cv_mae_m": 5.52,
+    "class_a_table": [
+      {
+        "ability": "snake-bite",
+        "agent": "viper",
+        "n_matched": 61175,
+        "med_cos": 0.9926,
+        "med_angle_deg": 6.97,
+        "p25_m": 15.41,
+        "p50_m": 21.16,
+        "p75_m": 28.17,
+        "cv_mae_m": 5.9,
+        "cv_band_containment_pct": 49.8,
+        "med_speed_cm_s": 259.4
+      },
+      {
+        "ability": "hot-hands",
+        "agent": "phoenix",
+        "n_matched": 39592,
+        "med_cos": 0.9938,
+        "med_angle_deg": 6.37,
+        "p25_m": 14.92,
+        "p50_m": 19.75,
+        "p75_m": 24.84,
+        "cv_mae_m": 4.68,
+        "cv_band_containment_pct": 50.1,
+        "med_speed_cm_s": 386.5
+      },
+      {
+        "ability": "nanoswarm",
+        "agent": "killjoy",
+        "n_matched": 29356,
+        "med_cos": 0.9931,
+        "med_angle_deg": 6.75,
+        "p25_m": 16.75,
+        "p50_m": 23.23,
+        "p75_m": 31.53,
+        "cv_mae_m": 6.0,
+        "cv_band_containment_pct": 50.0,
+        "med_speed_cm_s": 173.0
+      },
+      {
+        "ability": "incendiary",
+        "agent": "brimstone",
+        "n_matched": 28785,
+        "med_cos": 0.9943,
+        "med_angle_deg": 6.11,
+        "p25_m": 16.73,
+        "p50_m": 22.4,
+        "p75_m": 29.77,
+        "cv_mae_m": 5.68,
+        "cv_band_containment_pct": 49.4,
+        "med_speed_cm_s": 190.8
+      },
+      {
+        "ability": "blaze",
+        "agent": "phoenix",
+        "n_matched": 8181,
+        "med_cos": 0.9942,
+        "med_angle_deg": 6.18,
+        "p25_m": 10.71,
+        "p50_m": 14.0,
+        "p75_m": 17.5,
+        "cv_mae_m": 3.79,
+        "cv_band_containment_pct": 49.5,
+        "med_speed_cm_s": 364.4
+      },
+      {
+        "ability": "shock-bolt",
+        "agent": "sova",
+        "n_matched": 4580,
+        "med_cos": 0.9911,
+        "med_angle_deg": 7.66,
+        "p25_m": 16.02,
+        "p50_m": 21.62,
+        "p75_m": 28.73,
+        "cv_mae_m": 7.0,
+        "cv_band_containment_pct": 50.2,
+        "med_speed_cm_s": 249.3
+      },
+      {
+        "ability": "mosh-pit",
+        "agent": "gekko",
+        "n_matched": 3280,
+        "med_cos": 0.9922,
+        "med_angle_deg": 7.15,
+        "p25_m": 16.49,
+        "p50_m": 21.73,
+        "p75_m": 28.51,
+        "cv_mae_m": 4.58,
+        "cv_band_containment_pct": 48.8,
+        "med_speed_cm_s": 298.1
+      },
+      {
+        "ability": "razorvine",
+        "agent": "vyse",
+        "n_matched": 1840,
+        "med_cos": 0.9903,
+        "med_angle_deg": 7.99,
+        "p25_m": 19.13,
+        "p50_m": 25.26,
+        "p75_m": 32.23,
+        "cv_mae_m": 6.87,
+        "cv_band_containment_pct": 49.9,
+        "med_speed_cm_s": 189.6
+      },
+      {
+        "ability": "frag-ment",
+        "agent": "kayo",
+        "n_matched": 1172,
+        "med_cos": 0.9923,
+        "med_angle_deg": 7.11,
+        "p25_m": 14.78,
+        "p50_m": 19.5,
+        "p75_m": 25.66,
+        "cv_mae_m": 4.61,
+        "cv_band_containment_pct": 49.6,
+        "med_speed_cm_s": 320.8
+      },
+      {
+        "ability": "aftershock",
+        "agent": "breach",
+        "n_matched": 973,
+        "med_cos": 0.9961,
+        "med_angle_deg": 5.04,
+        "p25_m": 14.95,
+        "p50_m": 20.1,
+        "p75_m": 26.14,
+        "cv_mae_m": 6.07,
+        "cv_band_containment_pct": 49.5,
+        "med_speed_cm_s": 272.7
+      },
+      {
+        "ability": "special-delivery",
+        "agent": "tejo",
+        "n_matched": 350,
+        "med_cos": 0.9916,
+        "med_angle_deg": 7.45,
+        "p25_m": 13.55,
+        "p50_m": 19.35,
+        "p75_m": 25.64,
+        "cv_mae_m": 6.27,
+        "cv_band_containment_pct": 50.3,
+        "med_speed_cm_s": 292.0
+      }
+    ],
+    "downgraded_a_to_c": [
+      {
+        "ability": "gravnet",
+        "agent": "deadlock",
+        "n_matched": 0,
+        "reason": "0 matched 5Hz damage hits; auto-downgraded A -> C (ray only)."
+      },
+      {
+        "ability": "paint-shells",
+        "agent": "raze",
+        "n_matched": 6823,
+        "med_angle_deg": 10.86,
+        "reason": "med_angle=10.86 deg >= 10.0 deg; auto-downgraded A -> C (aim ray only)."
+      },
+      {
+        "ability": "poison-cloud",
+        "agent": "viper",
+        "n_matched": 0,
+        "reason": "0 matched 5Hz damage hits; auto-downgraded A -> C (ray only)."
+      },
+      {
+        "ability": "saturate",
+        "agent": "waylay",
+        "n_matched": 0,
+        "reason": "0 matched 5Hz damage hits; auto-downgraded A -> C (ray only)."
+      },
+      {
+        "ability": "seize",
+        "agent": "fade",
+        "n_matched": 0,
+        "reason": "0 matched 5Hz damage hits; auto-downgraded A -> C (ray only)."
+      },
+      {
+        "ability": "slow-orb",
+        "agent": "sage",
+        "n_matched": 0,
+        "reason": "0 matched 5Hz damage hits; auto-downgraded A -> C (ray only)."
+      }
+    ],
+    "class_d_refused_table": [
+      {
+        "ability": "dark-cover",
+        "agent": "omen",
+        "total_casts": 125099,
+        "med_speed_cm_s": 120.6,
+        "zero_speed_pct": 15.4,
+        "refusal_note": "Phased-overlay smoke placement while moving; target distance decoupled from 3D view ray."
+      },
+      {
+        "ability": "stars",
+        "agent": "astra",
+        "total_casts": 71181,
+        "med_speed_cm_s": 0.0,
+        "zero_speed_pct": 70.0,
+        "refusal_note": "Astral Form map-UI star placement; decoupled from 3D view ray."
+      },
+      {
+        "ability": "nebula-dissipate",
+        "agent": "astra",
+        "total_casts": 27499,
+        "med_speed_cm_s": 240.8,
+        "zero_speed_pct": 16.3,
+        "refusal_note": "Remote star smoke/recall activation while moving; target location decoupled from caster 3D view ray."
+      },
+      {
+        "ability": "guided-salvo",
+        "agent": "tejo",
+        "total_casts": 21181,
+        "med_speed_cm_s": 158.1,
+        "zero_speed_pct": 15.3,
+        "refusal_note": "Tactical map-UI missile selection while moving; decoupled from 3D view ray."
+      },
+      {
+        "ability": "sky-smoke",
+        "agent": "brimstone",
+        "total_casts": 18660,
+        "med_speed_cm_s": 116.9,
+        "zero_speed_pct": 23.3,
+        "refusal_note": "Wrist-pad tactical map smoke selection while moving; decoupled from 3D view ray."
+      },
+      {
+        "ability": "ruse",
+        "agent": "clove",
+        "total_casts": 7719,
+        "med_speed_cm_s": 126.4,
+        "zero_speed_pct": 25.2,
+        "refusal_note": "Tactical map-UI smoke placement (castable while moving or dead); decoupled from 3D view ray."
+      },
+      {
+        "ability": "nova-pulse",
+        "agent": "astra",
+        "total_casts": 5091,
+        "med_speed_cm_s": 280.0,
+        "zero_speed_pct": 21.2,
+        "refusal_note": "Remote detonation on placed star; decoupled from caster 3D view ray."
+      },
+      {
+        "ability": "gravity-well",
+        "agent": "astra",
+        "total_casts": 4433,
+        "med_speed_cm_s": 270.3,
+        "zero_speed_pct": 19.8,
+        "refusal_note": "Remote pull on placed star; decoupled from caster 3D view ray."
+      },
+      {
+        "ability": "from-the-shadows",
+        "agent": "omen",
+        "total_casts": 4370,
+        "med_speed_cm_s": 0.0,
+        "zero_speed_pct": 88.4,
+        "refusal_note": "Tactical map-click global teleport; decoupled from 3D view ray."
+      },
+      {
+        "ability": "neural-theft",
+        "agent": "cypher",
+        "total_casts": 2559,
+        "med_speed_cm_s": 376.8,
+        "zero_speed_pct": 1.6,
+        "refusal_note": "Global reveal from enemy corpse; non-ballistic."
+      },
+      {
+        "ability": "armageddon",
+        "agent": "tejo",
+        "total_casts": 1819,
+        "med_speed_cm_s": 213.5,
+        "zero_speed_pct": 15.2,
+        "refusal_note": "Tactical map-UI strike lane; decoupled from 3D view ray."
+      },
+      {
+        "ability": "orbital-strike",
+        "agent": "brimstone",
+        "total_casts": 919,
+        "med_speed_cm_s": 32.5,
+        "zero_speed_pct": 39.5,
+        "refusal_note": "Wrist-pad tactical map strike; decoupled from 3D view ray."
+      },
+      {
+        "ability": "astral-form",
+        "agent": "astra",
+        "total_casts": 0,
+        "med_speed_cm_s": 0.0,
+        "zero_speed_pct": 0.0,
+        "refusal_note": "Astral Form overlay toggle; decoupled from 3D view ray."
+      },
+      {
+        "ability": "cosmic-divide",
+        "agent": "astra",
+        "total_casts": 0,
+        "med_speed_cm_s": 0.0,
+        "zero_speed_pct": 0.0,
+        "refusal_note": "Global Astral Form map wall; target endpoints decoupled from 3D view ray."
+      },
+      {
+        "ability": "nebula",
+        "agent": "astra",
+        "total_casts": 0,
+        "med_speed_cm_s": 0.0,
+        "zero_speed_pct": 0.0,
+        "refusal_note": "Remote smoke on placed star; decoupled from caster 3D view ray."
+      },
+      {
+        "ability": "seek-and-destroy",
+        "agent": "cypher",
+        "total_casts": 0,
+        "med_speed_cm_s": 0.0,
+        "zero_speed_pct": 0.0,
+        "refusal_note": "Non-ballistic global reveal."
+      }
+    ],
+    "high_tide_ray_verification": {
+      "ability": "high-tide",
+      "class": "C_RAY_LINEUP",
+      "total_casts": 2007,
+      "med_speed_cm_s": 251.0
+    },
+    "class_counts": {
+      "A_BALLISTIC_CORRIDOR": 11,
+      "B_PLACEABLE_ANCHOR": 15,
+      "C_RAY_LINEUP": 76,
+      "D_OVERLAY_REFUSED": 16
+    }
+  },
+  "hero_flyquest_haven": {
+    "team_id": "52324",
+    "team_name": "FlyQuest Red",
+    "map": "haven",
+    "valid_games": 12,
+    "def_fb_rounds": 92,
+    "card01": {
+      "anchor_rounds": 140,
+      "primary_site": "B",
+      "primary_site_label": "Site B",
+      "primary_count": 82,
+      "primary_pct": 58.6,
+      "primary_ci95": [
+        50.3,
+        66.4
+      ],
+      "league_median_pct": 59.6,
+      "deviation_vs_league_pp": -1.0,
+      "sites": [
+        {
+          "site": "A",
+          "label": "Site A",
+          "count": 2,
+          "pct": 1.4,
+          "ci95": [
+            0.4,
+            5.1
+          ]
+        },
+        {
+          "site": "B",
+          "label": "Site B",
+          "count": 82,
+          "pct": 58.6,
+          "ci95": [
+            50.3,
+            66.4
+          ]
+        },
+        {
+          "site": "C",
+          "label": "Site C",
+          "count": 56,
+          "pct": 40.0,
+          "ci95": [
+            32.3,
+            48.3
+          ]
+        }
+      ],
+      "anchor_clusters": [
+        {
+          "site": "A",
+          "label": "Site A",
+          "svg_x": 416.3,
+          "svg_y": 197.5,
+          "cast_count": 3,
+          "round_share_pct": 1.4
+        },
+        {
+          "site": "B",
+          "label": "Site B",
+          "svg_x": 428.4,
+          "svg_y": 504.2,
+          "cast_count": 131,
+          "round_share_pct": 58.6
+        },
+        {
+          "site": "C",
+          "label": "Site C",
+          "svg_x": 447.3,
+          "svg_y": 794.2,
+          "cast_count": 216,
+          "round_share_pct": 40.0
+        }
+      ]
+    }
+  },
+  "c9_self_scout": {
+    "79_haven": {
+      "team_name": "Cloud9",
+      "map": "haven",
+      "film_tier": "HIGH_FILM",
+      "valid_games": 8,
+      "card01_primary_pct": 62.3,
+      "card01_primary_count": 48,
+      "card01_anchor_rounds": 77,
+      "team_carriers": [
+        {
+          "player": "OXY",
+          "agent": "jett",
+          "operator_rounds": 62,
+          "outlaw_rounds": 16,
+          "operator_share_pct": 64.6,
+          "outlaw_share_pct": 29.6
+        },
+        {
+          "player": "OXY",
+          "agent": "raze",
+          "operator_rounds": 11,
+          "outlaw_rounds": 14,
+          "operator_share_pct": 11.5,
+          "outlaw_share_pct": 25.9
+        },
+        {
+          "player": "OXY",
+          "agent": "yoru",
+          "operator_rounds": 13,
+          "outlaw_rounds": 8,
+          "operator_share_pct": 13.5,
+          "outlaw_share_pct": 14.8
+        }
+      ]
+    },
+    "79_summit": {
+      "team_name": "Cloud9",
+      "map": "summit",
+      "film_tier": "REFUSED",
+      "valid_games": 0,
+      "card01_primary_pct": null,
+      "card01_primary_count": null,
+      "card01_anchor_rounds": null,
+      "team_carriers": [
+        {
+          "player": "OXY",
+          "agent": "jett",
+          "operator_rounds": 62,
+          "outlaw_rounds": 16,
+          "operator_share_pct": 64.6,
+          "outlaw_share_pct": 29.6
+        },
+        {
+          "player": "OXY",
+          "agent": "raze",
+          "operator_rounds": 11,
+          "outlaw_rounds": 14,
+          "operator_share_pct": 11.5,
+          "outlaw_share_pct": 25.9
+        },
+        {
+          "player": "OXY",
+          "agent": "yoru",
+          "operator_rounds": 13,
+          "outlaw_rounds": 8,
+          "operator_share_pct": 13.5,
+          "outlaw_share_pct": 14.8
+        }
+      ]
+    },
+    "3429_haven": {
+      "team_name": "Cloud9 GC",
+      "map": "haven",
+      "film_tier": "MEDIUM_FILM",
+      "valid_games": 4,
+      "card01_primary_pct": 91.4,
+      "card01_primary_count": 32,
+      "card01_anchor_rounds": 35,
+      "team_carriers": [
+        {
+          "player": "marceline",
+          "agent": "neon",
+          "operator_rounds": 57,
+          "outlaw_rounds": 6,
+          "operator_share_pct": 81.4,
+          "outlaw_share_pct": 60.0
+        },
+        {
+          "player": "yunie",
+          "agent": "yoru",
+          "operator_rounds": 7,
+          "outlaw_rounds": 1,
+          "operator_share_pct": 10.0,
+          "outlaw_share_pct": 10.0
+        },
+        {
+          "player": "yunie",
+          "agent": "vyse",
+          "operator_rounds": 5,
+          "outlaw_rounds": 2,
+          "operator_share_pct": 7.1,
+          "outlaw_share_pct": 20.0
+        }
+      ]
+    },
+    "3429_summit": {
+      "team_name": "Cloud9 GC",
+      "map": "summit",
+      "film_tier": "REFUSED",
+      "valid_games": 3,
+      "card01_primary_pct": null,
+      "card01_primary_count": null,
+      "card01_anchor_rounds": null,
+      "team_carriers": [
+        {
+          "player": "marceline",
+          "agent": "neon",
+          "operator_rounds": 57,
+          "outlaw_rounds": 6,
+          "operator_share_pct": 81.4,
+          "outlaw_share_pct": 60.0
+        },
+        {
+          "player": "yunie",
+          "agent": "yoru",
+          "operator_rounds": 7,
+          "outlaw_rounds": 1,
+          "operator_share_pct": 10.0,
+          "outlaw_share_pct": 10.0
+        },
+        {
+          "player": "yunie",
+          "agent": "vyse",
+          "operator_rounds": 5,
+          "outlaw_rounds": 2,
+          "operator_share_pct": 7.1,
+          "outlaw_share_pct": 20.0
+        }
+      ]
+    }
+  },
+  "killed_hypotheses": [
+    {
+      "id": "KILL-01",
+      "hypothesis": "in_grid: false supplement rows recover hidden buy-phase Sentinel setups",
+      "empirical_result": "100% of sampled in_grid: false rows occurred inside [-2.0s, +1.5s] around round_started_freezetime (inter-round signature recharge resets); 0 active buy-phase anchors.",
+      "action_taken": "Scrubbed all [-2.0s, +1.5s] inter-round resets and sourced off-camera buy-phase setups cleanly from freezetime in_grid: true casts."
+    },
+    {
+      "id": "KILL-02",
+      "hypothesis": "Raw GRID 2D vs 3D supplement lag is a constant ~7.9m offset interpolatable across gaps",
+      "empirical_result": "True median lag is 0.72-1.07m (7.9m was a single Neon sprint outlier); VCT Americas 2025 runs at 1Hz (1200ms gaps) where linear interpolation draws ghosts through walls.",
+      "action_taken": "Banned cross-gap interpolation; locked nearest-frame snap (<=500ms 5Hz / <=1200ms 1Hz) and promoted 1Hz vs 5Hz to a visible UI precision pill."
+    },
+    {
+      "id": "KILL-03",
+      "hypothesis": "Naive first-contact speed (0-15s vs 15-30s vs 30s+) predicts round wins against Sentinel setups",
+      "empirical_result": "Flat win rates on Haven full-buy rounds (52.0% vs 52.8% vs 52.0%, p = 0.63).",
+      "action_taken": "Deleted the contact-speed card before frontend build; replaced with de-biased Sentinel site concentration and Operator NetWorth triggers."
+    },
+    {
+      "id": "KILL-04",
+      "hypothesis": "All abilities (including Map-UI smokes) support universal 3D ballistic landing dots at 0 cm/s",
+      "empirical_result": "Only Astra stars is stationary (0.0 cm/s median); Omen dark-cover, Brimstone sky-smoke, and Clove ruse cast via overlay while moving, decoupling target click from 3D view ray; Harbor high-tide moves forward along the camera ray while moving (measured live in Physics Contract).",
+      "action_taken": "Built the compile-time 4-Class Physics Honesty Contract: D_OVERLAY_REFUSED withholds landing zones; Harbor high-tide locked to C_RAY_LINEUP."
+    },
+    {
+      "id": "KILL-05",
+      "hypothesis": "Calling 'avoid buy-phase Sentinel site' at freeze-time yields an unconditional intent-to-treat round-win lift",
+      "empirical_result": "All-FB first-contact away from Sentinel anchor is FLAT (-0.4 pp, p=0.528977, n=20671). The +3.5 pp lift (p=1.6e-05; 3-site +4.1 pp) appears strictly conditional on surviving to plant >20m away (post-plant collider conditioning).",
+      "action_taken": "Card 01 leads with flat intent-to-treat first-contact and labels the +3.5/+4.1 pp lift strictly as conditional post-plant conversion."
+    }
+  ],
+  "cad_max_centroid_error_m": 19.09,
+  "bundle_bytes": {
+    "raw": 2667598,
+    "gzip": 293607
+  }
+}

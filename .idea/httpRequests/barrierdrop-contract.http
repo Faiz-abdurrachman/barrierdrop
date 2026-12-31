@@ -1,0 +1,116 @@
+### Barrierdrop Live Edge Contract Suite (12 Assertions)
+### Executable in WebStorm 2026.3.2 HTTP Client GUI AND JetBrains ijhttp CLI (`ijhttp -e prod .idea/httpRequests/barrierdrop-contract.http`)
+
+### 1. Root HTML & Strict CSP / Trusted Types / Security Headers
+GET {{baseUrl}}/
+
+> {%
+    client.test("1. Root returns HTTP 200", function() {
+        client.assert(response.status === 200, "Expected 200, got " + response.status);
+    });
+    client.test("2. Strict CSP with Trusted Types and style-src-attr none", function() {
+        const csp = response.headers.valueOf("Content-Security-Policy") || "";
+        client.assert(csp.includes("require-trusted-types-for 'script'"), "Missing Trusted Types in CSP: " + csp);
+        client.assert(csp.includes("frame-ancestors 'none'"), "Missing frame-ancestors none");
+        client.assert(csp.includes("style-src-attr 'none'"), "Missing style-src-attr none");
+    });
+    client.test("3. Security headers nosniff and no-referrer active", function() {
+        client.assert((response.headers.valueOf("X-Content-Type-Options") || "").toLowerCase() === "nosniff", "Missing nosniff");
+        client.assert((response.headers.valueOf("Referrer-Policy") || "").toLowerCase() === "no-referrer", "Missing no-referrer");
+    });
+%}
+
+### 2. Manifest Lineage, 13 Maps, Summit Refusal & < 512 KB Gzip Budget
+GET {{baseUrl}}/data/manifest.json
+
+> {%
+    client.test("4. Manifest covers full 857 raw series and 13 CAD maps", function() {
+        client.assert(response.status === 200, "Expected 200");
+        const m = response.body;
+        client.assert(m.corpus_summary.raw_val_series >= 850, "Expected ~857 raw series, got " + m.corpus_summary.raw_val_series);
+        client.assert(m.corpus_summary.valid_series_processed >= 800, "Expected ~817 valid series");
+        client.assert(m.maps.length === 13, "Expected 13 maps, got " + m.maps.length);
+        client.assert(m.bundle_bytes.gzip <= 524288, "Bundle exceeds 512 KB gz cap");
+    });
+    client.test("5. Summit (n=3) explicitly flagged hard_refused_map and observed_corridors_only", function() {
+        const summit = response.body.maps.find(x => x.map_name === "summit");
+        client.assert(summit !== undefined, "Missing summit in manifest");
+        client.assert(summit.hard_refused_map === true, "Summit must be hard_refused_map");
+        client.assert(summit.observed_corridors_only === true, "Summit must be observed_corridors_only");
+    });
+%}
+
+### 3. Audit Metrics: 717 Expanding Folds, 4-Class Physics & Zero Raw GRID Files
+GET {{baseUrl}}/data/audit_metrics.json
+
+> {%
+    client.test("6. Expanding chronological walk-forward exceeds Holdfast 555 folds", function() {
+        client.assert(response.status === 200, "Expected 200");
+        const wf = response.body.walkforward;
+        client.assert(wf.expanding_folds >= 700, "Expected >=700 folds, got " + wf.expanding_folds);
+        client.assert(wf.expanding_717.task_b_op_overall.bss_vs_climatology > 0, "Expected Task B BSS > 0");
+    });
+    client.test("7. Physics honesty contract populated with Class D refusals & high-tide in C_RAY_LINEUP", function() {
+        const ph = response.body.physics;
+        client.assert(ph.total_verified_class_a_hits > 10000, "Expected >10,000 verified Class A damage hits");
+        client.assert(ph.class_d_refused_table.length >= 5, "Expected populated Class D refusal table");
+        client.assert(ph.high_tide_ray_verification.class === "C_RAY_LINEUP", "high-tide must be C_RAY_LINEUP");
+    });
+    client.test("8. License attestation confirms zero raw GRID files & zero Riot minimap PNGs", function() {
+        const lic = response.body.license_attestation;
+        client.assert(lic.raw_grid_files_committed === 0, "Raw GRID files must be 0");
+        client.assert(lic.riot_minimap_pngs_used === 0, "Riot PNGs must be 0");
+    });
+%}
+
+### 4. Hero Brief (FlyQuest Red 52324) & C9 Self-Scout (Cloud9 GC 3429 & Cloud9 79)
+GET {{baseUrl}}/data/teams/52324.json
+
+> {%
+    client.test("9. Hero FlyQuest Red Haven 5Hz brief valid with <= 5 flat VOD pointers", function() {
+        client.assert(response.status === 200, "Expected 200");
+        const h = response.body.maps.haven;
+        client.assert(h !== undefined && h.telemetry_hz === "5Hz", "Expected FlyQuest Red Haven 5Hz");
+        client.assert(h.card01_sentinel !== null, "Expected Card 01 populated");
+        client.assert(h.key_vod_rounds.length <= 5, "Max 5 VOD rounds");
+        client.assert(JSON.stringify(h).indexOf("early_casts_0_20s") === -1, "Banned key leak!");
+    });
+%}
+
+### 5. Cloud9 GC (3429): Haven Self-Tell Present & Summit Hard-Refused
+GET {{baseUrl}}/data/teams/3429.json
+
+> {%
+    client.test("10. Cloud9 GC Haven active & Summit hard-refused (null rules)", function() {
+        client.assert(response.status === 200, "Expected 200");
+        const m = response.body.maps;
+        client.assert(m.haven && m.haven.card01_sentinel !== null, "Expected C9 GC Haven active");
+        client.assert(m.summit && m.summit.film_tier === "REFUSED", "Expected C9 GC Summit REFUSED");
+        client.assert(m.summit.card01_sentinel === null, "Refused Summit must withhold Card 01");
+    });
+%}
+
+### 6. CAD Geometry JSON Allowlist Check (Haven)
+GET {{baseUrl}}/data/maps/haven.json
+
+> {%
+    client.test("11. Haven CAD JSON has grounded Site A/B/C hulls and safe SVG path strings", function() {
+        client.assert(response.status === 200, "Expected 200");
+        const cad = response.body;
+        client.assert(cad.site_hulls.length === 3, "Haven must have 3 sites");
+        const re = /^[MLHVZ0-9.,\s-]+$/i;
+        for (const d of cad.floor_paths) {
+            client.assert(re.test(d), "Unsafe path string detected");
+        }
+    });
+%}
+
+### 7. Anti-Redistribution Probe (Raw GRID Paths MUST NOT Exist!)
+GET {{baseUrl}}/meta/games.csv
+
+> {%
+    client.test("12. Raw GRID metadata path is NOT served on edge (no CSV content)", function() {
+        const body = typeof response.body === "string" ? response.body : JSON.stringify(response.body || "");
+        client.assert(response.status === 404 || !body.includes("session_valid"), "Raw GRID CSV must never be served!");
+    });
+%}

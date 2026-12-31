@@ -1,0 +1,709 @@
+{
+  "_meta": {
+    "source": "Mathematical affine minimap transforms & Site A/B/C centroid coordinates extracted from valorant-api.com/v1/maps (ZERO copyrighted Riot minimap PNGs or imagery).",
+    "formula": {
+      "norm_x": "world_y * xMultiplier + xScalarToAdd",
+      "norm_y": "world_x * yMultiplier + yScalarToAdd",
+      "svg_x": "norm_x * 1000.0",
+      "svg_y": "norm_y * 1000.0"
+    },
+    "cad_grid_cm": 60,
+    "observed_corridor_threshold_games": 15,
+    "hard_refusal_threshold_games": 10
+  },
+  "maps": {
+    "ascent": {
+      "display_name": "Ascent",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7e-05,
+      "y_multiplier": -7e-05,
+      "x_scalar_to_add": 0.813895,
+      "y_scalar_to_add": 0.573242,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 6153.6,
+          "world_y": -6626.2
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": -2344.1,
+          "world_y": -7548.5
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 6153.6,
+          "world_y": -6626.2
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": -2344.1,
+          "world_y": -7548.5
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 1632.6,
+          "world_y": -5103.8
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 60.0,
+          "world_y": 50.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 1995.2,
+          "world_y": -9744.9
+        }
+      ]
+    },
+    "split": {
+      "display_name": "Split",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7.8e-05,
+      "y_multiplier": -7.8e-05,
+      "x_scalar_to_add": 0.842188,
+      "y_scalar_to_add": 0.697578,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 6588.7,
+          "world_y": -6761.1
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": -2167.2,
+          "world_y": -6264.8
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 6588.7,
+          "world_y": -6761.1
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": -2167.2,
+          "world_y": -6264.8
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 2063.8,
+          "world_y": -4410.9
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 1902.0,
+          "world_y": 59.6
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 2142.4,
+          "world_y": -8965.0
+        }
+      ]
+    },
+    "fracture": {
+      "display_name": "Fracture",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7.8e-05,
+      "y_multiplier": -7.8e-05,
+      "x_scalar_to_add": 0.556952,
+      "y_scalar_to_add": 1.155886,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 8125.8,
+          "world_y": 3373.8
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 8178.0,
+          "world_y": -5942.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 8125.8,
+          "world_y": 3373.8
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 8178.0,
+          "world_y": -5942.0
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 4345.6,
+          "world_y": -948.5
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 9156.0,
+          "world_y": -677.0
+        }
+      ]
+    },
+    "bind": {
+      "display_name": "Bind",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 5.9e-05,
+      "y_multiplier": -5.9e-05,
+      "x_scalar_to_add": 0.576941,
+      "y_scalar_to_add": 0.967566,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 10747.9,
+          "world_y": 2664.4
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 11108.1,
+          "world_y": -4831.5
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 10747.9,
+          "world_y": 2664.4
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 11108.1,
+          "world_y": -4831.5
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 161.6,
+          "world_y": 77.5
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 14641.9,
+          "world_y": -1017.7
+        }
+      ]
+    },
+    "breeze": {
+      "display_name": "Breeze",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7e-05,
+      "y_multiplier": -7e-05,
+      "x_scalar_to_add": 0.465123,
+      "y_scalar_to_add": 0.833078,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 4825.0,
+          "world_y": 6325.0
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 6450.0,
+          "world_y": -5650.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 4825.0,
+          "world_y": 6325.0
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 6450.0,
+          "world_y": -5650.0
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 4650.9,
+          "world_y": 705.9
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": -575.0,
+          "world_y": -450.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 8900.0,
+          "world_y": 3525.0
+        }
+      ]
+    },
+    "abyss": {
+      "display_name": "Abyss",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 8.1e-05,
+      "y_multiplier": -8.1e-05,
+      "x_scalar_to_add": 0.5,
+      "y_scalar_to_add": 0.5,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 4300.0,
+          "world_y": -200.0
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": -4425.0,
+          "world_y": -1175.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 4300.0,
+          "world_y": -200.0
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": -4425.0,
+          "world_y": -1175.0
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": -210.0,
+          "world_y": -160.0
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 950.0,
+          "world_y": 4950.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 950.0,
+          "world_y": -5275.0
+        }
+      ]
+    },
+    "lotus": {
+      "display_name": "Lotus",
+      "site_count": 3,
+      "is_three_site": true,
+      "x_multiplier": 7.2e-05,
+      "y_multiplier": -7.2e-05,
+      "x_scalar_to_add": 0.454789,
+      "y_scalar_to_add": 0.917752,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 7735.5,
+          "world_y": 5557.3
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 6368.0,
+          "world_y": 668.2
+        },
+        "C": {
+          "label": "Site C",
+          "world_x": 6676.7,
+          "world_y": -4265.9
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 7735.5,
+          "world_y": 5557.3
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 6368.0,
+          "world_y": 668.2
+        },
+        {
+          "id": "SITE_C",
+          "label": "Site C",
+          "world_x": 6676.7,
+          "world_y": -4265.9
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 1401.3,
+          "world_y": 777.3
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 9686.8,
+          "world_y": 1697.8
+        }
+      ]
+    },
+    "sunset": {
+      "display_name": "Sunset",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7.8e-05,
+      "y_multiplier": -7.8e-05,
+      "x_scalar_to_add": 0.5,
+      "y_scalar_to_add": 0.515625,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 1000.0,
+          "world_y": 3200.0
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": -600.0,
+          "world_y": -5850.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 1000.0,
+          "world_y": 3200.0
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": -600.0,
+          "world_y": -5850.0
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": -550.0,
+          "world_y": -1206.2
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": -6025.0,
+          "world_y": -400.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 3805.5,
+          "world_y": -1989.1
+        }
+      ]
+    },
+    "pearl": {
+      "display_name": "Pearl",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7.8e-05,
+      "y_multiplier": -7.8e-05,
+      "x_scalar_to_add": 0.480469,
+      "y_scalar_to_add": 0.916016,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 6613.8,
+          "world_y": 5569.5
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 5800.0,
+          "world_y": -2850.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 6613.8,
+          "world_y": 5569.5
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 5800.0,
+          "world_y": -2850.0
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 3274.7,
+          "world_y": 269.5
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": -550.0,
+          "world_y": -600.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 11092.5,
+          "world_y": 378.8
+        }
+      ]
+    },
+    "summit": {
+      "display_name": "Summit",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7.5e-05,
+      "y_multiplier": -7.5e-05,
+      "x_scalar_to_add": 0.047401,
+      "y_scalar_to_add": 0.978891,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 7675.0,
+          "world_y": 11600.0
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 8550.0,
+          "world_y": 1375.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 7675.0,
+          "world_y": 11600.0
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 8550.0,
+          "world_y": 1375.0
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 6222.7,
+          "world_y": 6072.3
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 1100.0,
+          "world_y": -100.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 12075.0,
+          "world_y": 6175.0
+        }
+      ]
+    },
+    "icebox": {
+      "display_name": "Icebox",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7.2e-05,
+      "y_multiplier": -7.2e-05,
+      "x_scalar_to_add": 0.460214,
+      "y_scalar_to_add": 0.304687,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": -6400.0,
+          "world_y": 3200.0
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 1725.0,
+          "world_y": 2575.0
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": -6400.0,
+          "world_y": 3200.0
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 1725.0,
+          "world_y": 2575.0
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": -3550.0,
+          "world_y": 1891.7
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": -3925.0,
+          "world_y": -4450.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": -3750.0,
+          "world_y": 7075.0
+        }
+      ]
+    },
+    "corrode": {
+      "display_name": "Corrode",
+      "site_count": 2,
+      "is_three_site": false,
+      "x_multiplier": 7e-05,
+      "y_multiplier": -7e-05,
+      "x_scalar_to_add": 0.526158,
+      "y_scalar_to_add": 0.5,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 3458.3,
+          "world_y": -1824.5
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": -2716.7,
+          "world_y": -1174.5
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 3458.3,
+          "world_y": -1824.5
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": -2716.7,
+          "world_y": -1174.5
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 133.3,
+          "world_y": -1555.8
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": -25.0,
+          "world_y": 5675.0
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 8.3,
+          "world_y": -5749.5
+        }
+      ]
+    },
+    "haven": {
+      "display_name": "Haven",
+      "site_count": 3,
+      "is_three_site": true,
+      "x_multiplier": 7.5e-05,
+      "y_multiplier": -7.5e-05,
+      "x_scalar_to_add": 1.09345,
+      "y_scalar_to_add": 0.642728,
+      "sites": {
+        "A": {
+          "label": "Site A",
+          "world_x": 6309.3,
+          "world_y": -9225.7
+        },
+        "B": {
+          "label": "Site B",
+          "world_x": 1884.7,
+          "world_y": -9231.3
+        },
+        "C": {
+          "label": "Site C",
+          "world_x": -2378.1,
+          "world_y": -9010.6
+        }
+      },
+      "neutral_sectors": [
+        {
+          "id": "SITE_A",
+          "label": "Site A",
+          "world_x": 6309.3,
+          "world_y": -9225.7
+        },
+        {
+          "id": "SITE_B",
+          "label": "Site B",
+          "world_x": 1884.7,
+          "world_y": -9231.3
+        },
+        {
+          "id": "SITE_C",
+          "label": "Site C",
+          "world_x": -2378.1,
+          "world_y": -9010.6
+        },
+        {
+          "id": "MID",
+          "label": "Mid",
+          "world_x": 1307.8,
+          "world_y": -6181.2
+        },
+        {
+          "id": "ATK_SPAWN",
+          "label": "Atk Spawn",
+          "world_x": 1741.8,
+          "world_y": -2642.8
+        },
+        {
+          "id": "DEF_SPAWN",
+          "label": "Def Spawn",
+          "world_x": 2946.3,
+          "world_y": -12714.7
+        }
+      ]
+    }
+  }
+}

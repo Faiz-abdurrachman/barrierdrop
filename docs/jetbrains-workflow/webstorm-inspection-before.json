@@ -1,0 +1,87 @@
+{
+  "tool": "WebStorm 2026.3.2 (build WS-263.9005.87)",
+  "profile": ".idea/inspectionProfiles/Project_Default.xml",
+  "scope": "web/src (13 TypeScript/React/CSS files)",
+  "inspections_with_output": [
+    "CssNonIntegerLengthInPixels",
+    "CssUnusedSymbol",
+    "JSUnusedGlobalSymbols"
+  ],
+  "total_findings": 10,
+  "by_severity": {
+    "WARNING": 9,
+    "WEAK WARNING": 1
+  },
+  "findings": [
+    {
+      "inspection": "CssNonIntegerLengthInPixels",
+      "severity": "WEAK WARNING",
+      "file": "web/src/styles.css",
+      "line": 115,
+      "description": "Float px values may render differently on different browsers"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 55,
+      "description": "Selector tabular-nums is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 138,
+      "description": "Selector cad-layer-3 is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 143,
+      "description": "Selector cad-layer-3 is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 148,
+      "description": "Selector cad-layer-3 is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 163,
+      "description": "Selector cad-layer-3 is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 226,
+      "description": "Selector meter-fill-cyan is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 230,
+      "description": "Selector meter-fill-amber is never used"
+    },
+    {
+      "inspection": "CssUnusedSymbol",
+      "severity": "WARNING",
+      "file": "web/src/styles.css",
+      "line": 234,
+      "description": "Selector meter-fill-muted is never used"
+    },
+    {
+      "inspection": "JSUnusedGlobalSymbols",
+      "severity": "WARNING",
+      "file": "web/src/types/schema.ts",
+      "line": 203,
+      "description": "Unused type alias AbilityRenderRecord"
+    }
+  ]
+}
