@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AlertTriangle, ArrowRight, Ban, ChevronDown, ChevronUp, ShieldAlert } from 'lucide-react';
 import type { LeaguePrecedentData, TeamMapBrief } from '../types/schema';
+import { formatAbility, formatAgentName, formatCredBand } from '../lib/valorant';
+import { SniperRifleIcon, SpikeBeaconIcon, ValorantRoleIcon } from './ValorantIcons';
 import { SvgMeterBar } from './SvgMeterBar';
 import { playSfx } from '../lib/sfx';
 
@@ -69,7 +71,7 @@ export function BriefCards({
                 playSfx('tab');
                 onJumpMap(brief.redirect_map!);
               }}
-              className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--signal-crimson)] px-5 text-sm font-bold text-[var(--paper-card)] transition-colors hover:bg-[var(--signal-crimson-dark)]"
+              className="brush-ribbon-crimson mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-6 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
             >
               <span>Switch to highest-film map ({brief.redirect_map.toUpperCase()})</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -77,8 +79,8 @@ export function BriefCards({
           )}
         </section>
 
-        <div className="rounded-2xl bg-[var(--paper-inset)] p-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
-          Percentages, aim corridors, and win-rate deltas stay locked below 10 corpus map games, 2 team games, or 8 full-buy defense rounds. Raw VOD timestamps remain accessible below.
+        <div className="rounded-2xl bg-[var(--paper-card)]/85 p-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          Percentages, aim corridors, and win-rate deltas stay locked below 10 corpus map games, 2 team games, or 8 full-buy defense rounds. Raw VOD jump slots remain accessible below.
         </div>
       </div>
     );
@@ -105,7 +107,7 @@ export function BriefCards({
           className={`flex items-start gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs ${
             isLowFilm
               ? 'bg-[var(--signal-crimson-soft)] text-[var(--signal-crimson-dark)]'
-              : 'bg-[var(--paper-inset)] text-[var(--ink-secondary)]'
+              : 'bg-[var(--paper-card)]/90 text-[var(--ink-secondary)]'
           }`}
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
@@ -133,9 +135,15 @@ export function BriefCards({
           }`}
         >
           <div className="flex items-start justify-between gap-3">
-            <h2 className="text-xs font-bold text-[var(--c9-cyan-dark)]">
-              01 · Buy-Phase Sentinel Anchor
-            </h2>
+            <div>
+              <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--c9-cyan-dark)]">
+                <ValorantRoleIcon role="Sentinel" className="h-3.5 w-3.5 shrink-0" />
+                <span>01 · Buy-Phase Sentinel Anchor</span>
+              </h2>
+              <div className="mt-0.5 font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Buy Phase 0:30 · Alarmbot / Trapwire / Turret
+              </div>
+            </div>
             <div className="shrink-0 whitespace-nowrap text-right">
               <span className="font-display text-2xl font-extrabold leading-none text-[var(--ink-text)]">
                 {isLowFilm ? `${c1.primary_count}/${c1.anchor_rounds}` : `${c1.primary_pct.toFixed(1)}%`}
@@ -146,7 +154,7 @@ export function BriefCards({
             </div>
           </div>
 
-          <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+          <p className="mt-2 text-sm text-[var(--ink-secondary)]">
             Stacks buy-phase traps on{' '}
             <strong className="font-bold text-[var(--ink-text)]">{c1.primary_site_label}</strong> in{' '}
             {c1.primary_count} of {c1.anchor_rounds} defense rounds.
@@ -159,10 +167,13 @@ export function BriefCards({
                 .map((s) => (
                   <div
                     key={`gap-${s.site}`}
-                    className="inline-flex items-center rounded-full bg-[var(--signal-crimson-soft)] px-3 py-1 font-mono-num text-[11px] font-bold text-[var(--signal-crimson-dark)]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--signal-crimson-soft)] px-3 py-1 font-mono-num text-[11px] font-bold text-[var(--signal-crimson-dark)]"
                   >
-                    Un-anchored gap: {s.label} un-anchored {(100 - s.pct).toFixed(1)}% ({s.count}/
-                    {c1.anchor_rounds} def rds)
+                    <SpikeBeaconIcon className="h-3 w-3 shrink-0" />
+                    <span>
+                      Un-anchored gap: {s.label} un-anchored {(100 - s.pct).toFixed(1)}% ({s.count}/
+                      {c1.anchor_rounds} def rds)
+                    </span>
                   </div>
                 ))}
 
@@ -179,7 +190,7 @@ export function BriefCards({
               const isDom = s.site === c1.primary_site;
               return (
                 <div key={s.site} className="grid grid-cols-[54px_1fr_56px] items-center gap-2.5 text-xs">
-                  <span className="font-medium text-[var(--ink-text)]">{s.label}</span>
+                  <span className="font-semibold text-[var(--ink-text)]">{s.label}</span>
                   <SvgMeterBar
                     pct={s.pct}
                     tone={isDom ? 'cyan' : 'navy'}
@@ -194,7 +205,6 @@ export function BriefCards({
             })}
           </div>
 
-          {/* Progressive Disclosure: Keep deep stats 1 click away so card stays clean */}
           <div className="mt-3 border-t border-[var(--border-bone)] pt-2.5">
             <button
               type="button"
@@ -240,10 +250,16 @@ export function BriefCards({
               : 'border border-[var(--border-bone)] hover:border-[var(--border-bone-strong)]'
           }`}
         >
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xs font-bold text-[var(--signal-crimson-dark)]">
-              02 · 0-20s Calibrated Aim Corridor
-            </h2>
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--signal-crimson-dark)]">
+                <ValorantRoleIcon role="Initiator" className="h-3.5 w-3.5 shrink-0" />
+                <span>02 · 0-20s Calibrated Aim Corridor</span>
+              </h2>
+              <div className="mt-0.5 font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Round Clock 1:40 - 1:20 · Opening Utility Rays
+              </div>
+            </div>
             <span className="font-mono-num text-[11px] font-semibold text-[var(--ink-muted)]">
               {c2.corridors[0]?.cv_mae_m != null ? `CV ±${c2.corridors[0].cv_mae_m}m` : brief.telemetry_hz}
             </span>
@@ -251,35 +267,39 @@ export function BriefCards({
 
           {c2.corridors.length > 0 ? (
             <div className="mt-2.5 space-y-2">
-              {c2.corridors.slice(0, 2).map((cor) => (
-                <div
-                  key={cor.ability}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-[var(--paper-inset)] px-3.5 py-2.5 text-xs"
-                >
-                  <div>
-                    <div className="font-mono-num font-bold text-[var(--ink-text)]">
-                      {cor.ability}{' '}
-                      <span className="font-normal text-[var(--ink-muted)]">
-                        · {cor.origin_sector} ({cor.cast_count})
-                      </span>
+              {c2.corridors.slice(0, 2).map((cor) => {
+                const meta = formatAbility(cor.ability);
+                return (
+                  <div
+                    key={cor.ability}
+                    className="flex items-center justify-between gap-2 rounded-xl bg-[var(--paper-inset)] px-3.5 py-2.5 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5 font-bold text-[var(--ink-text)]">
+                        <ValorantRoleIcon role={meta.role} className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson-dark)]" />
+                        <span>{meta.name}</span>
+                        <span className="font-mono-num text-[11px] font-medium text-[var(--ink-muted)]">
+                          · {meta.agent} · {cor.origin_sector} ({cor.cast_count})
+                        </span>
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+                        {cor.physics_class === 'A_BALLISTIC_CORRIDOR'
+                          ? `Band ${cor.p25_m}m-${cor.p75_m}m · ${cor.med_angle_deg}° ballistic cone`
+                          : 'Directional cast ray only (no landing guess)'}
+                      </div>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
-                      {cor.physics_class === 'A_BALLISTIC_CORRIDOR'
-                        ? `Band ${cor.p25_m}m-${cor.p75_m}m · ${cor.med_angle_deg}° cone`
-                        : 'Directional cast ray only (no landing guess)'}
-                    </div>
+                    <span className="shrink-0 rounded-full bg-[var(--obsidian)] px-2.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--light-text)]">
+                      {cor.kinematic_tag === 'STATIONARY_LINEUP'
+                        ? 'STATIC'
+                        : cor.kinematic_tag === 'RUN_THROW'
+                          ? 'RUN-THROW'
+                          : cor.kinematic_tag === '1HZ_UNSTRATIFIED'
+                            ? '1HZ'
+                            : 'MOVING'}
+                    </span>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[var(--obsidian)] px-2.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--light-text)]">
-                    {cor.kinematic_tag === 'STATIONARY_LINEUP'
-                      ? 'STATIC'
-                      : cor.kinematic_tag === 'RUN_THROW'
-                        ? 'RUN-THROW'
-                        : cor.kinematic_tag === '1HZ_UNSTRATIFIED'
-                          ? '1HZ'
-                          : 'MOVING'}
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
@@ -302,7 +322,8 @@ export function BriefCards({
                 <span className="inline-flex items-center gap-1.5">
                   <Ban className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
                   <span>
-                    Overlay-Decoupled Refused ({c2.refused_overlays.map((r) => r.ability).join(', ')})
+                    Overlay-Decoupled Refused (
+                    {c2.refused_overlays.map((r) => formatAbility(r.ability).name).join(', ')})
                   </span>
                 </span>
                 {showRefusalDetail ? (
@@ -313,7 +334,7 @@ export function BriefCards({
               </button>
               {showRefusalDetail && (
                 <p className="mt-2 rounded-lg bg-[var(--paper-card)] p-2.5 leading-relaxed text-[var(--ink-secondary)]">
-                  Map-overlay abilities (Astra stars, Omen dark-cover, Clove ruse, Brimstone sky-smoke) decouple from the player 3D view ray. Barrierdrop plots hollow cast-origin rings and withholds landing guesses.
+                  Map-overlay abilities (Astra Stars, Omen Dark Cover, Clove Ruse, Brimstone Sky Smoke, Tejo Guided Salvo) decouple from the player 3D view ray. Barrierdrop plots hollow cast-origin rings and withholds landing guesses.
                 </p>
               )}
             </div>
@@ -334,12 +355,18 @@ export function BriefCards({
           }`}
         >
           <div className="flex items-start justify-between gap-2">
-            <h2 className="text-xs font-bold text-[var(--signal-crimson-dark)]">
-              03 · Operator Trigger &amp; 0-20s Window
-            </h2>
-            <span className="font-display text-2xl font-extrabold leading-none text-[var(--ink-text)]">
+            <div>
+              <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--signal-crimson-dark)]">
+                <SniperRifleIcon className="h-3.5 w-6 shrink-0" />
+                <span>03 · Operator Trigger &amp; 0-20s Window</span>
+              </h2>
+              <div className="mt-0.5 font-mono-num text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                Operator 4,700¤ · Outlaw 2,400¤ · Team Economy Curve
+              </div>
+            </div>
+            <span className="shrink-0 whitespace-nowrap font-display text-2xl font-extrabold leading-none text-[var(--ink-text)]">
               {(c3.networth_curve[3]?.rate_pct ?? 0).toFixed(1)}%{' '}
-              <span className="font-mono-num text-[11px] font-medium text-[var(--ink-muted)]">at $35k+</span>
+              <span className="font-mono-num text-[11px] font-medium text-[var(--ink-muted)]">at 35k+¤</span>
             </span>
           </div>
 
@@ -350,7 +377,7 @@ export function BriefCards({
                   key={`${p.player}-${p.agent}`}
                   className="rounded-full bg-[var(--paper-inset)] px-3 py-1 font-mono-num text-[var(--ink-secondary)]"
                 >
-                  <strong className="font-bold text-[var(--ink-text)]">{p.player}</strong> ({p.agent}:{' '}
+                  <strong className="font-bold text-[var(--ink-text)]">{p.player}</strong> ({formatAgentName(p.agent)}:{' '}
                   {p.operator_rounds} Op
                   {p.outlaw_rounds > 0 ? ` / ${p.outlaw_rounds} Outlaw` : ''})
                 </span>
@@ -358,25 +385,30 @@ export function BriefCards({
             </div>
           )}
 
-          {/* 4-Step Defender NetWorth Curve */}
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {c3.networth_curve.map((b, idx) => (
-              <div key={b.band} className="space-y-1">
-                <div className="flex items-baseline justify-between font-mono-num text-[10px]">
-                  <span className="font-medium text-[var(--ink-muted)]">{b.band}</span>
-                  <span className="font-bold text-[var(--ink-text)]">{b.rate_pct.toFixed(0)}%</span>
+          {/* 4-Step Defender VALORANT Credit Curve */}
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {c3.networth_curve.map((b, idx) => {
+              const cred = formatCredBand(b.band);
+              return (
+                <div key={b.band} className="space-y-1">
+                  <div className="flex items-baseline justify-between gap-1 font-mono-num text-[11px]">
+                    <span className="truncate font-bold text-[var(--ink-secondary)]">{cred.tierLabel}</span>
+                    <span className="shrink-0 font-bold text-[var(--ink-text)]">{b.rate_pct.toFixed(0)}%</span>
+                  </div>
+                  <div className="font-mono-num text-[9.5px] leading-none text-[var(--ink-muted)]">
+                    {cred.shortCred}
+                  </div>
+                  <SvgMeterBar
+                    pct={b.rate_pct}
+                    tone={idx >= 2 ? 'crimson' : 'navy'}
+                    lowFilm={isLowFilm}
+                    label={`${cred.tierLabel} ${cred.shortCred}`}
+                  />
                 </div>
-                <SvgMeterBar
-                  pct={b.rate_pct}
-                  tone={idx >= 2 ? 'crimson' : 'navy'}
-                  lowFilm={isLowFilm}
-                  label={b.band}
-                />
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Clean 1-line 0-20s Op Swing + Collapsible Statistical Caveat */}
           <div className="mt-3 border-t border-[var(--border-bone)] pt-2.5">
             <button
               type="button"

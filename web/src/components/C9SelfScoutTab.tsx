@@ -10,6 +10,7 @@ import type {
 import { BlueprintCanvas } from './BlueprintCanvas';
 import { BriefCards } from './BriefCards';
 import { playSfx } from '../lib/sfx';
+import { formatAgentName } from '../lib/valorant';
 
 interface C9SelfScoutTabProps {
   roster: 'c9_gc' | 'c9_vct';
@@ -50,14 +51,14 @@ export function C9SelfScoutTab({
     if (roster === 'c9_gc' && c1) {
       const carriersStr = topCarriers
         .slice(0, 2)
-        .map((c) => `${c.player} (${c.agent} ${c.operator_rounds} Op/${c.outlaw_rounds} Outlaw)`)
+        .map((c) => `${c.player} (${formatAgentName(c.agent)} ${c.operator_rounds} Op/${c.outlaw_rounds} Outlaw)`)
         .join(' and ');
       return `C9 GC Self-Tell (${brief?.display_name}): ${c1.primary_pct.toFixed(1)}% (${c1.primary_count}/${c1.anchor_rounds}) buy-phase Sentinel anchors stack on ${c1.primary_site_label}; sniper economy splits across ${carriersStr}.`;
     }
     if (c1) {
       const top = topCarriers[0];
       const carrierNote = top
-        ? `${top.player} carries ${top.operator_share_pct?.toFixed(1) ?? '0'}% of Operator rounds on ${top.agent}`
+        ? `${top.player} carries ${top.operator_share_pct?.toFixed(1) ?? '0'}% of Operator rounds on ${formatAgentName(top.agent)}`
         : 'single-AWPer concentration tracked';
       return `C9 VCT Self-Tell (${brief?.display_name} · ${brief?.telemetry_hz}): ${c1.primary_pct.toFixed(1)}% (${c1.primary_count}/${c1.anchor_rounds}) Sentinel concentration on ${c1.primary_site_label}; ${carrierNote}.`;
     }
@@ -66,8 +67,8 @@ export function C9SelfScoutTab({
 
   return (
     <div className="space-y-5">
-      {/* Clean Soft-Rounded Roster Switcher & Pill Map Bar */}
-      <div className="dark-panel rounded-3xl p-4 sm:p-5">
+      {/* Cohesive Obsidian-Mist Roster Switcher & Map Selector */}
+      <div className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-4 shadow-xl sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-full border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] p-1">
             <button
@@ -78,7 +79,7 @@ export function C9SelfScoutTab({
               }}
               className={`min-h-[38px] rounded-full px-4 text-xs font-bold transition-colors ${
                 roster === 'c9_gc'
-                  ? 'bg-[var(--mint)] text-[var(--mint-ink)]'
+                  ? 'bg-[var(--mint-brush)] text-[var(--mint-ink)]'
                   : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
               }`}
             >
@@ -108,15 +109,16 @@ export function C9SelfScoutTab({
                 <button
                   key={m.map_name}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     playSfx(refused ? 'refused' : 'click');
                     onSelectMap(m.map_name);
                   }}
-                  className={`min-h-[38px] rounded-full border px-3.5 font-mono-num text-xs font-semibold transition-colors ${
+                  className={`min-h-[38px] rounded-full border px-3.5 font-mono-num text-xs font-semibold transition-colors duration-75 ${
                     active && refused
                       ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson)] text-[var(--paper-card)]'
                       : active
-                        ? 'border-[var(--mint)] bg-[var(--mint)]/15 text-[var(--mint)]'
+                        ? 'border-[var(--mint-brush)] bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]'
                         : refused
                           ? 'border-[var(--signal-crimson)]/40 bg-[var(--obsidian-deep)] text-[var(--light-secondary)] hover:border-[var(--signal-crimson)]'
                           : 'border-[var(--border-dark)] bg-[var(--obsidian-deep)] text-[var(--light-secondary)] hover:border-[var(--border-dark-strong)]'
@@ -131,15 +133,15 @@ export function C9SelfScoutTab({
 
         {/* Clean High-Contrast Self-Tell Alert Strip */}
         <div
-          className={`mt-4 flex items-start gap-2.5 rounded-2xl px-4 py-3 text-xs ${
+          className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs ${
             brief?.film_tier === 'REFUSED'
-              ? 'bg-[var(--signal-crimson)]/15 text-[var(--light-text)]'
-              : 'bg-[var(--mint)]/10 text-[var(--light-text)]'
+              ? 'border-[var(--signal-crimson)]/40 bg-[var(--signal-crimson)]/15 text-[var(--light-text)]'
+              : 'border-[var(--mint-brush)]/25 bg-[var(--obsidian-deep)]/75 text-[var(--light-text)]'
           }`}
         >
           <AlertTriangle
             className={`mt-0.5 h-4 w-4 shrink-0 ${
-              brief?.film_tier === 'REFUSED' ? 'text-[var(--signal-crimson)]' : 'text-[var(--mint)]'
+              brief?.film_tier === 'REFUSED' ? 'text-[var(--signal-crimson)]' : 'text-[var(--mint-brush)]'
             }`}
             aria-hidden="true"
           />
@@ -147,11 +149,11 @@ export function C9SelfScoutTab({
         </div>
       </div>
 
-      {/* Split War-Table Map + Warm Alabaster Self-Scout Brief */}
+      {/* Split War-Table Map + Weathered Parchment Self-Scout Brief */}
       {cad && brief ? (
         <>
           <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-            <div className="aspect-square max-h-[560px] overflow-hidden rounded-3xl border border-[var(--border-dark-strong)] bg-[var(--cad-ground)] shadow-xl lg:aspect-auto lg:h-[580px]">
+            <div className="aspect-square min-h-[340px] overflow-hidden rounded-3xl border border-[var(--border-dark-strong)] bg-[var(--cad-ground)] shadow-xl lg:aspect-auto lg:h-[620px]">
               <BlueprintCanvas
                 cad={cad}
                 brief={brief}
@@ -162,12 +164,12 @@ export function C9SelfScoutTab({
               />
             </div>
 
-            <div className="rounded-3xl bg-[var(--alabaster)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
+            <div className="parchment-surface rounded-3xl border border-[var(--border-bone-strong)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
               <div className="mb-4 flex items-baseline justify-between gap-2">
-                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink-text)]">
+                <h2 className="font-epic text-2xl font-extrabold uppercase tracking-[0.04em] text-[var(--ink-text)]">
                   Self-Scout Brief
                 </h2>
-                <span className="rounded-full bg-[var(--paper-inset)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)]">
+                <span className="rounded-full bg-[var(--paper-card)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)] shadow-2xs">
                   {team.team_name} · {brief.display_name}
                 </span>
               </div>

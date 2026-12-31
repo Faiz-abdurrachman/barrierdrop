@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { CheckCircle2, FileWarning, ShieldCheck } from 'lucide-react';
 import type { AuditMetricsData, LeaguePrecedentData } from '../types/schema';
 import { playSfx } from '../lib/sfx';
+import { formatAbility, formatAgentName } from '../lib/valorant';
 
 interface AuditEvidenceTabProps {
   audit: AuditMetricsData;
@@ -20,18 +21,18 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
 
   return (
     <div className="space-y-5">
-      {/* CLEAN AUDIT LAB HEADER & SOFT-PILL 4-TAB BAR */}
-      <div className="dark-panel rounded-3xl p-5 md:p-6">
+      {/* COHESIVE OBSIDIAN-MIST AUDIT LAB HEADER & PAINTED BRUSH 4-TAB BAR */}
+      <div className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-5 shadow-xl md:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--light-text)] md:text-3xl">
+            <h1 className="font-epic text-2xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] md:text-3xl">
               Physics Contract, Hygiene &amp; {wf.expanding_folds}-Fold Validation
             </h1>
             <p className="mt-1 text-xs text-[var(--light-secondary)]">
               Every rule, walk-forward fold, and disproven hypothesis verified directly from official GRID feeds.
             </p>
           </div>
-          <div className="rounded-full bg-[var(--obsidian-deep)] px-3.5 py-1.5 font-mono-num text-[11px] text-[var(--mint)]">
+          <div className="rounded-full border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3.5 py-1.5 font-mono-num text-[11px] text-[var(--mint-brush)]">
             {audit.corpus.raw_val_series} raw → {audit.corpus.valid_series_processed} valid series ·{' '}
             {audit.corpus.valid_finished_games.toLocaleString()}g · {audit.corpus.valid_rounds_parsed.toLocaleString()} rounds
           </div>
@@ -40,7 +41,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         <div
           role="tablist"
           aria-label="Audit evidence sections"
-          className="mt-4 flex flex-wrap gap-1.5"
+          className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-dark)] pt-3"
         >
           {(
             [
@@ -55,14 +56,16 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
               role="tab"
               type="button"
               aria-selected={subTab === id}
+              data-active={subTab === id ? 'true' : 'false'}
+              data-tone={id === 'killed' ? 'crimson' : 'mint'}
               onClick={() => {
                 playSfx('click');
                 setSubTab(id);
               }}
-              className={`min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors ${
+              className={`nav-brush-link text-xs font-bold ${
                 subTab === id
-                  ? 'bg-[var(--light-text)] text-[var(--obsidian-deep)] shadow-sm'
-                  : 'bg-[var(--obsidian-deep)]/70 text-[var(--light-secondary)] hover:text-[var(--light-text)]'
+                  ? 'text-[var(--light-text)]'
+                  : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
               }`}
             >
               {label}
@@ -71,8 +74,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         </div>
       </div>
 
-      {/* CLEAN WARM ALABASTER AUDIT REPORT BODY */}
-      <div className="rounded-3xl bg-[var(--alabaster)] p-5 text-[var(--ink-text)] shadow-xl md:p-7">
+      {/* WEATHERED PARCHMENT AUDIT REPORT BODY */}
+      <div className="parchment-surface rounded-3xl border border-[var(--border-bone-strong)] p-5 text-[var(--ink-text)] shadow-xl md:p-7">
         {/* SUB-TAB 1: 4-CLASS PHYSICS HONESTY CONTRACT */}
         {subTab === 'physics' && (
           <div className="space-y-6">
@@ -125,8 +128,10 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                   <tbody className="divide-y divide-[var(--border-bone)] text-[var(--ink-secondary)]">
                     {audit.physics.class_a_table.map((row) => (
                       <tr key={row.ability} className="hover:bg-[var(--bone-inset)]/60">
-                        <td className="py-2 pr-3 font-bold text-[var(--ink-text)]">{row.ability}</td>
-                        <td className="py-2 pr-3">{row.agent}</td>
+                        <td className="py-2 pr-3 font-bold text-[var(--ink-text)]">
+                          {formatAbility(row.ability).name}
+                        </td>
+                        <td className="py-2 pr-3">{formatAgentName(row.agent)}</td>
                         <td className="py-2 pr-3 text-right">{row.n_matched.toLocaleString()}</td>
                         <td className="py-2 pr-3 text-right font-semibold text-[var(--c9-cyan-dark)]">
                           {row.med_cos.toFixed(4)}
@@ -172,8 +177,10 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                   <tbody className="divide-y divide-[var(--border-bone)] text-[var(--ink-secondary)]">
                     {audit.physics.class_d_refused_table.slice(0, 8).map((row) => (
                       <tr key={row.ability} className="hover:bg-[var(--bone-inset)]/60">
-                        <td className="py-2 pr-3 font-bold text-[var(--ink-text)]">{row.ability}</td>
-                        <td className="py-2 pr-3">{row.agent}</td>
+                        <td className="py-2 pr-3 font-bold text-[var(--ink-text)]">
+                          {formatAbility(row.ability).name}
+                        </td>
+                        <td className="py-2 pr-3">{formatAgentName(row.agent)}</td>
                         <td className="py-2 pr-3 text-right">{row.total_casts.toLocaleString()}</td>
                         <td className="py-2 pr-3 text-right">{row.med_speed_cm_s} cm/s</td>
                         <td className="py-2 pr-3 text-right">{row.zero_speed_pct}%</td>

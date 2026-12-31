@@ -311,51 +311,84 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--obsidian-deep)] text-[var(--light-text)]">
-      {/* SLEEK, FAST, MINIMAL FLOATING NAVBAR (Audited & Decluttered) */}
+      {/* ADAPTIVE PAINTED-BRUSH NAVBAR (Storytelling Mode on / vs War-Table Mode on /brief, /self-scout, /audit) */}
       <header className="no-print nav-glass sticky top-0 z-40">
-        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 md:px-8">
+        <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-3 px-4 md:px-8">
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-left"
+            className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-left"
             aria-label="Barrierdrop home"
           >
-            <BarrierdropCrest className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
-            <span className="font-display text-lg font-extrabold tracking-tight text-[var(--light-text)]">
-              Barrierdrop
-            </span>
+            <BarrierdropCrest className="h-8 w-8 shrink-0 transition-transform duration-150 group-hover:scale-105" />
+            <div className="flex flex-col leading-none">
+              <span className="font-epic text-base font-extrabold uppercase tracking-[0.1em] text-[var(--light-text)] sm:text-lg">
+                Barrierdrop
+              </span>
+              {route !== 'home' && (
+                <span className="mt-0.5 font-mono-num text-[9px] font-semibold uppercase tracking-[0.16em] text-[var(--mint-brush)]">
+                  War-Table App
+                </span>
+              )}
+            </div>
           </button>
 
-          {/* Clean Centered Soft-Pill Navigation Dock */}
-          <nav
-            className="hidden items-center gap-1 rounded-full border border-[var(--border-dark)] bg-[var(--obsidian-elev)]/80 p-1 md:flex"
-            aria-label="Primary sections"
-          >
-            {(
-              [
-                ['home', 'Overview'],
-                ['brief', '3-Rule Brief'],
-                ['self-scout', 'C9 Self-Scout'],
-                ['audit', 'Audit Evidence'],
-              ] as const
-            ).map(([id, label]) => (
+          {/* Adaptive Center Navigation with Painted Ink Brush Underlines (Zero Generic White Pills!) */}
+          {route === 'home' ? (
+            <nav className="hidden items-center gap-1 md:flex" aria-label="Story sections">
+              {(
+                [
+                  ['#blind-spot', 'Why It Exists'],
+                  ['#how-it-works', 'How It Works'],
+                  ['#tactical-guides', 'Tactical Guides'],
+                  ['#battlegrounds', 'Arenas'],
+                ] as const
+              ).map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  onClick={() => playSfx('click')}
+                  className="nav-brush-link text-xs font-bold uppercase tracking-[0.08em] text-[var(--light-secondary)] hover:text-[var(--light-text)]"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          ) : (
+            <nav className="hidden items-center gap-2 md:flex" aria-label="Primary sections">
               <button
-                key={id}
                 type="button"
-                onClick={() => navigate(id)}
-                className={`min-h-[36px] rounded-full px-4 text-xs font-semibold transition-colors duration-75 ${
-                  route === id
-                    ? 'bg-[var(--light-text)] text-[var(--obsidian-deep)] shadow-sm'
-                    : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
-                }`}
+                onClick={() => navigate('home')}
+                className="nav-brush-link text-xs font-bold uppercase tracking-[0.08em] text-[var(--light-muted)] hover:text-[var(--light-text)]"
               >
-                {label}
+                Overview
               </button>
-            ))}
-          </nav>
+              {(
+                [
+                  ['brief', '3-Rule Brief'],
+                  ['self-scout', 'C9 Self-Scout'],
+                  ['audit', 'Audit Evidence'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  data-active={route === id ? 'true' : 'false'}
+                  onClick={() => navigate(id)}
+                  className={`nav-brush-link text-xs font-bold uppercase tracking-[0.08em] ${
+                    route === id
+                      ? 'text-[var(--light-text)]'
+                      : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+          )}
 
-          {/* Minimal Right Actions: Audio Icon + Single Rounded Primary CTA */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* Right Actions: Audio Cue Toggle + Compact Painted Brush CTA */}
+          <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={handleToggleSfx}
@@ -364,7 +397,7 @@ export function App() {
               title={sfxOn ? 'Sound cues on' : 'Sound cues off'}
               className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
                 sfxOn
-                  ? 'border-[var(--mint)] bg-[var(--mint)]/15 text-[var(--mint)]'
+                  ? 'border-[var(--mint-brush)] bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]'
                   : 'border-[var(--border-dark-strong)] text-[var(--light-secondary)] hover:border-[var(--light-text)] hover:text-[var(--light-text)]'
               }`}
             >
@@ -379,10 +412,10 @@ export function App() {
               <button
                 type="button"
                 onClick={() => navigate('brief')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--mint)] px-4 text-xs font-bold text-[var(--mint-ink)] transition-colors hover:bg-[var(--mint-hover)] sm:px-5"
+                className="brush-chip-mint inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap px-5 font-epic text-xs font-extrabold uppercase tracking-[0.1em] sm:px-6"
               >
-                <span className="sm:hidden">Live Brief</span>
-                <span className="hidden sm:inline">Open Live Brief</span>
+                <span className="sm:hidden">Launch App</span>
+                <span className="hidden sm:inline">Launch War-Table</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             ) : (
@@ -393,7 +426,7 @@ export function App() {
                     playSfx('click');
                     setShowExportMenu((v) => !v);
                   }}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--mint)] px-4 text-xs font-bold text-[var(--mint-ink)] transition-colors hover:bg-[var(--mint-hover)] sm:px-5"
+                  className="brush-chip-mint inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap px-5 font-epic text-xs font-extrabold uppercase tracking-[0.1em] sm:px-6"
                 >
                   {copiedBrief ? (
                     <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -410,7 +443,7 @@ export function App() {
                       onClick={handleCopyDiscord}
                       className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian)]"
                     >
-                      <Copy className="h-4 w-4 text-[var(--mint)]" aria-hidden="true" />
+                      <Copy className="h-4 w-4 text-[var(--mint-brush)]" aria-hidden="true" />
                       <span>Copy Discord Summary</span>
                     </button>
                     <button
@@ -429,7 +462,7 @@ export function App() {
         </div>
       </header>
 
-      {/* ROUTE 0: CLEAN OVERVIEW & USER FLOW LANDING (/) */}
+      {/* ROUTE 0: PURE STORYTELLING LANDING PAGE (/) */}
       {route === 'home' && (
         <main className="no-print pb-16 md:pb-0">
           <LandingShowcase
@@ -457,112 +490,153 @@ export function App() {
         </main>
       )}
 
-      {/* WORKSPACE ROUTES (/brief, /self-scout, /audit) */}
+      {/* DEDICATED WAR-TABLE WORKSPACE ROUTES (/brief, /self-scout, /audit) */}
       {route !== 'home' && (
         <main
           ref={workspaceRef}
-          className="no-print mx-auto max-w-[1360px] px-4 pb-24 pt-5 md:px-8 md:pb-12"
+          className="no-print mx-auto max-w-[1380px] px-4 pb-24 pt-5 md:px-8 md:pb-12"
         >
           {/* ROUTE 1: 3-RULE MATCH BRIEF (/brief) */}
           {route === 'brief' && (
             <div className="space-y-5">
-              {/* Clean Soft-Rounded Matchup Control Toolbar */}
-              <div className="dark-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
-                <div className="grid w-full grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
-                  <label className="flex items-center gap-2 text-xs font-semibold text-[var(--light-secondary)]">
-                    <span className="shrink-0">Team</span>
-                    <select
-                      aria-label="Select target team"
-                      value={selectedTeamId}
-                      onChange={(e) => handleSelectTeam(e.target.value)}
-                      className="min-h-[42px] w-full rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] px-3 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint)] sm:w-auto"
-                    >
-                      {manifest.teams.map((t) => (
-                        <option key={t.team_id} value={t.team_id}>
-                          {t.team_name} ({t.valid_games_total}g · {t.primary_hz})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-
-                  <label className="flex items-center gap-2 text-xs font-semibold text-[var(--light-secondary)]">
-                    <span className="shrink-0">Map</span>
-                    <select
-                      aria-label="Select map"
-                      value={selectedMap}
-                      onChange={(e) => {
-                        playSfx('click');
-                        setSelectedMap(e.target.value);
-                        setActiveRule('all');
-                      }}
-                      className="min-h-[42px] w-full rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] px-3 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint)] sm:w-auto"
-                    >
-                      {manifest.maps.map((m) => {
-                        const tMap = teamData.maps[m.map_name];
-                        const suffix = m.hard_refused_map
-                          ? `Refused · ${m.valid_games}g`
-                          : tMap
-                            ? `${tMap.valid_games}g · ${tMap.film_tier.replace('_FILM', '')}`
-                            : '0g';
-                        return (
-                          <option key={m.map_name} value={m.map_name}>
-                            {m.display_name} ({suffix})
+              {/* Cohesive Obsidian-Mist Matchup Control Bar + VALORANT Round Phase Timeline */}
+              <div className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-4 shadow-xl sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="grid w-full grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+                    <label className="flex items-center gap-2 text-xs font-semibold text-[var(--light-secondary)]">
+                      <span className="shrink-0 font-mono-num uppercase tracking-wider text-[11px] text-[var(--mint-brush)]">
+                        Team
+                      </span>
+                      <select
+                        aria-label="Select target team"
+                        value={selectedTeamId}
+                        onChange={(e) => handleSelectTeam(e.target.value)}
+                        className="min-h-[42px] w-full rounded-xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)] sm:w-auto"
+                      >
+                        {manifest.teams.map((t) => (
+                          <option key={t.team_id} value={t.team_id}>
+                            {t.team_name} ({t.valid_games_total}g · {t.primary_hz})
                           </option>
-                        );
-                      })}
-                    </select>
-                  </label>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="flex items-center gap-2 text-xs font-semibold text-[var(--light-secondary)]">
+                      <span className="shrink-0 font-mono-num uppercase tracking-wider text-[11px] text-[var(--mint-brush)]">
+                        Map
+                      </span>
+                      <select
+                        aria-label="Select map"
+                        value={selectedMap}
+                        onChange={(e) => {
+                          playSfx('click');
+                          setSelectedMap(e.target.value);
+                          setActiveRule('all');
+                        }}
+                        className="min-h-[42px] w-full rounded-xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)] sm:w-auto"
+                      >
+                        {manifest.maps.map((m) => {
+                          const tMap = teamData.maps[m.map_name];
+                          const suffix = m.hard_refused_map
+                            ? `Refused · ${m.valid_games}g`
+                            : tMap
+                              ? `${tMap.valid_games}g · ${tMap.film_tier.replace('_FILM', '')}`
+                              : '0g';
+                          return (
+                            <option key={m.map_name} value={m.map_name}>
+                              {m.display_name} ({suffix})
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </label>
+                  </div>
+
+                  {/* Tactical Map Layer Toggles */}
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSfx('click');
+                        setShowLayer1((v) => !v);
+                      }}
+                      className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+                        showLayer1
+                          ? 'border-[var(--mint-brush)] bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]'
+                          : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                      }`}
+                    >
+                      Buy-Phase Sentinel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSfx('click');
+                        setShowLayer2((v) => !v);
+                      }}
+                      className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+                        showLayer2
+                          ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson)]/15 text-[#ff868d]'
+                          : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                      }`}
+                    >
+                      0-20s Corridors &amp; Op
+                    </button>
+                  </div>
                 </div>
 
-                {/* Clean Pill Map Layer Toggles */}
-                <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSfx('click');
-                      setShowLayer1((v) => !v);
-                    }}
-                    className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition-colors ${
-                      showLayer1
-                        ? 'border-[var(--mint)] bg-[var(--mint)]/15 text-[var(--mint)]'
-                        : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
-                    }`}
-                  >
-                    Buy-Phase Sentinel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSfx('click');
-                      setShowLayer2((v) => !v);
-                    }}
-                    className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition-colors ${
-                      showLayer2
-                        ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson)]/15 text-[#ff868d]'
-                        : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
-                    }`}
-                  >
-                    0-20s Corridors &amp; Op
-                  </button>
+                {/* Authentic VALORANT Round Phase Timeline (Single-line scrollable on mobile, inline on desktop) */}
+                <div className="mt-3 flex flex-col gap-1.5 border-t border-[var(--border-dark)] pt-2.5 sm:flex-row sm:items-center sm:gap-2">
+                  <span className="shrink-0 font-mono-num text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--light-muted)]">
+                    VALORANT Round Clock
+                  </span>
+                  <div className="flex flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+                    {(
+                      [
+                        ['all', 'Full Round (All 3)', 'mint'],
+                        ['1', 'Buy Phase 0:30 · Traps', 'mint'],
+                        ['2', 'Barrier Drop 1:40-1:20 · Util', 'crimson'],
+                        ['3', 'Op Window · 35k+¤ Bank', 'crimson'],
+                      ] as const
+                    ).map(([id, label, tone]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        data-active={activeRule === id ? 'true' : 'false'}
+                        data-tone={tone}
+                        onClick={() => {
+                          playSfx('click');
+                          setActiveRule(id);
+                        }}
+                        className={`nav-brush-link min-h-[34px] shrink-0 whitespace-nowrap px-2.5 font-mono-num text-[11px] font-bold ${
+                          activeRule === id
+                            ? 'text-[var(--light-text)]'
+                            : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* PRIMARY SPLIT: Interactive 60cm Map (55%) + Clean Warm Alabaster Coach Brief (45%) */}
+              {/* PRIMARY SPLIT: Interactive Realistic 60cm Map (55%) + Weathered Parchment Coach Brief (45%) */}
               <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
                 <div className="flex flex-col overflow-hidden rounded-3xl border border-[var(--border-dark-strong)] bg-[var(--cad-ground)] shadow-xl">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-dark)] bg-[var(--obsidian-elev)]/80 px-5 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-dark)] bg-[var(--obsidian-elev)]/85 px-5 py-3">
                     <div>
-                      <div className="font-display text-base font-bold text-[var(--light-text)]">
+                      <div className="font-epic text-base font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)]">
                         {teamData.team_name} · {activeMapMeta?.display_name ?? selectedMap}
                       </div>
                       <div className="font-mono-num text-[11px] text-[var(--light-muted)]">
                         {currentBrief
                           ? `${currentBrief.valid_games} games · ${currentBrief.def_fb_rounds} full-buy defense rounds`
-                          : 'Original 60cm map'}
+                          : 'Original 60cm VALORANT map'}
                       </div>
                     </div>
 
-                    {/* Telemetry sampling chip neatly placed inside map header */}
+                    {/* Telemetry sampling chip inside map header */}
                     <div className="relative">
                       <button
                         type="button"
@@ -572,7 +646,7 @@ export function App() {
                         }}
                         className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 font-mono-num text-[11px] font-semibold ${
                           activeHz === '5Hz'
-                            ? 'border-[var(--mint)]/50 bg-[var(--mint)]/10 text-[var(--mint)]'
+                            ? 'border-[var(--mint-brush)]/50 bg-[var(--mint-brush)]/10 text-[var(--mint-brush)]'
                             : 'border-[var(--signal-crimson)]/60 bg-[var(--signal-crimson)]/10 text-[#ff868d]'
                         }`}
                       >
@@ -589,7 +663,7 @@ export function App() {
                     </div>
                   </div>
 
-                  <div className="aspect-square max-h-[560px] lg:aspect-auto lg:h-[580px]">
+                  <div className="aspect-square min-h-[340px] lg:aspect-auto lg:h-[620px]">
                     <BlueprintCanvas
                       cad={cadData}
                       brief={currentBrief}
@@ -602,18 +676,18 @@ export function App() {
                   </div>
                 </div>
 
-                {/* Right Column: Clean Warm Alabaster 3-Rule Coach Brief */}
-                <div className="rounded-3xl bg-[var(--alabaster)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
+                {/* Right Column: Weathered Parchment 3-Rule Coach Brief (Cohesive with Landing Page!) */}
+                <div className="parchment-surface rounded-3xl border border-[var(--border-bone-strong)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
                   <div className="mb-4 flex items-center justify-between gap-2">
                     <div>
-                      <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink-text)]">
+                      <h1 className="font-epic text-2xl font-extrabold uppercase tracking-[0.04em] text-[var(--ink-text)]">
                         3-Rule Coach Brief
                       </h1>
-                      <p className="text-xs text-[var(--ink-muted)]">
-                        Hover or click any rule to highlight it on the map.
+                      <p className="text-xs text-[var(--ink-secondary)]">
+                        Tap any rule to isolate it on the map.
                       </p>
                     </div>
-                    <span className="rounded-full bg-[var(--paper-inset)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)]">
+                    <span className="rounded-full bg-[var(--paper-card)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)] shadow-2xs">
                       {activeRule === 'all' ? 'All 3 active' : `Rule 0${activeRule} focus`}
                     </span>
                   </div>
@@ -647,7 +721,7 @@ export function App() {
                           playSfx('click');
                           setSelectedMap(teamData.default_map);
                         }}
-                        className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--obsidian)] px-6 text-xs font-bold text-[var(--light-text)] transition-colors hover:bg-[var(--c9-cyan-dark)]"
+                        className="brush-ribbon-dark mt-4 inline-flex min-h-[46px] items-center justify-center px-7 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
                       >
                         Open {teamData.default_map.toUpperCase()} Brief
                       </button>
@@ -658,17 +732,17 @@ export function App() {
 
               {/* Clean Responsive 5-Card VOD Grid (Zero Horizontal Scroll Cutoff!) */}
               {currentBrief && currentBrief.key_vod_rounds.length > 0 && (
-                <section className="dark-panel rounded-3xl p-5">
+                <section className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-5 shadow-xl">
                   <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h2 className="font-display text-base font-bold text-[var(--light-text)]">
+                      <h2 className="font-epic text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
                         Key VOD Rounds to Watch
                       </h2>
-                      <p className="text-xs text-[var(--light-muted)]">
-                        Click any round to open exact timestamps, opponent context, and copyable VOD reference.
+                      <p className="text-xs text-[var(--light-secondary)]">
+                        Tap any round to open match context, economy state, and copyable VOD reference.
                       </p>
                     </div>
-                    <span className="rounded-full bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint)]">
+                    <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
                       {currentBrief.key_vod_rounds.length} rounds curated
                     </span>
                   </div>
@@ -681,9 +755,9 @@ export function App() {
                           playSfx('click');
                           setActiveVod(v);
                         }}
-                        className="flex min-h-[64px] flex-col justify-between rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 p-3.5 text-left transition-colors hover:border-[var(--mint)]"
+                        className="flex min-h-[68px] flex-col justify-between rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 p-3.5 text-left transition-colors hover:border-[var(--mint-brush)]"
                       >
-                        <div className="font-mono-num text-xs font-bold text-[var(--mint)]">
+                        <div className="font-mono-num text-xs font-bold text-[var(--mint-brush)]">
                           G{v.game_number} · R{v.round_number}
                         </div>
                         <div className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--light-secondary)]">
@@ -747,14 +821,14 @@ export function App() {
         </main>
       )}
 
-      {/* MOBILE BOTTOM 4-TAB THUMB DOCK (>=44px tap targets) */}
+      {/* MOBILE BOTTOM 4-TAB THUMB DOCK (>=44px tap targets + painted active indicator) */}
       <nav
         aria-label="Mobile navigation"
-        className="no-print fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-[var(--border-dark)] bg-[var(--obsidian-deep)]/95 md:hidden"
+        className="no-print fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/95 md:hidden"
       >
         {(
           [
-            ['home', 'Home', Compass],
+            ['home', 'Story', Compass],
             ['brief', 'Brief', Target],
             ['self-scout', 'Self-Scout', ShieldCheck],
             ['audit', 'Audit', Layers],
@@ -763,9 +837,10 @@ export function App() {
           <button
             key={id}
             type="button"
+            data-active={route === id ? 'true' : 'false'}
             onClick={() => navigate(id)}
-            className={`flex min-h-[44px] flex-col items-center justify-center gap-1 text-[11px] font-semibold ${
-              route === id ? 'text-[var(--mint)]' : 'text-[var(--light-muted)]'
+            className={`nav-brush-link flex min-h-[44px] flex-col items-center justify-center gap-1 px-1 text-[11px] font-semibold ${
+              route === id ? 'text-[var(--mint-brush)]' : 'text-[var(--light-muted)]'
             }`}
           >
             <Icon className="h-4 w-4" aria-hidden="true" />

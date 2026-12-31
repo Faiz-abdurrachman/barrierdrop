@@ -3,11 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Clock,
-  EyeOff,
   FileDown,
   Map as MapIcon,
   ShieldAlert,
@@ -44,19 +40,19 @@ interface LandingShowcaseProps {
 type StoryId = 'problem' | 'urgency' | 'solution';
 type OperativeId = 'warden' | 'vector' | 'vanguard' | 'cipher' | 'breaker' | 'arbiter';
 
-interface StoryAct {
+interface StoryPillar {
   id: StoryId;
-  num: string;
-  tag: string;
-  chapterTitle: string;
-  subtitle: string;
+  index: string;
+  tabLabel: string;
+  phaseBadge: string;
+  title: string;
   heroMetric: string;
   heroMetricLabel: string;
-  accentTone: 'mint' | 'crimson';
+  crimsonHeader: string;
+  crimsonPoints: Array<{ label: string; value: string }>;
   narrative: string;
   bars: Array<{ label: string; valueLabel: string; pct: number; tone: 'mint' | 'crimson' | 'muted' }>;
-  actionLabel: string;
-  icon: typeof EyeOff;
+  ctaLabel: string;
   onAction: () => void;
 }
 
@@ -90,10 +86,8 @@ export function LandingShowcase({
   onEnterAudit,
 }: LandingShowcaseProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const storyStageRef = useRef<HTMLDivElement>(null);
-  const dossierRef = useRef<HTMLDivElement>(null);
-  const [quickTeamId, setQuickTeamId] = useState<string>(manifest.default_hero.team_id);
-  const [quickMapName, setQuickMapName] = useState<string>(manifest.default_hero.map_name);
+  const storyDossierRef = useRef<HTMLDivElement>(null);
+  const opDossierRef = useRef<HTMLDivElement>(null);
   const [activeStory, setActiveStory] = useState<StoryId>('problem');
   const [selectedOp, setSelectedOp] = useState<OperativeId>('warden');
   const [cadRegionView, setCadRegionView] = useState<Record<'haven' | 'self-scout' | 'summit', boolean>>({
@@ -111,6 +105,8 @@ export function LandingShowcase({
   const opSwing = precedent.operator_economy.timing_swing_0_20s;
   const c9HavenPrimary = c9HavenBrief?.card01_sentinel;
   const heroOpPeak = heroBrief?.card03_operator?.networth_curve[3]?.rate_pct;
+  const havenSites = heroBrief?.card01_sentinel?.sites ?? [];
+  const opSwingDelta = (opSwing.early_kill_0_20s.def_wr_pct - opSwing.punished_0_25s.def_wr_pct).toFixed(1);
 
   // GSAP entrance timeline, Kamui-style desktop scroll parallax, and ScrollTrigger reveals
   useEffect(() => {
@@ -175,13 +171,8 @@ export function LandingShowcase({
           });
         }
 
-        // 3. Staggered ScrollTrigger reveals across Story Acts, Ritual Steps, 6 Portraits, and Battlegrounds
-        const revealGroups = [
-          '.gsap-story-act',
-          '.gsap-ritual-step',
-          '.gsap-op-card',
-          '.gsap-battleground',
-        ];
+        // 3. Staggered ScrollTrigger reveals across How-To Steps, 6 Guides, and Battlegrounds
+        const revealGroups = ['.gsap-step-col', '.gsap-op-card', '.gsap-battleground'];
         for (const selector of revealGroups) {
           const targets = root.querySelectorAll(selector);
           if (targets.length === 0) continue;
@@ -208,66 +199,67 @@ export function LandingShowcase({
     };
   }, []);
 
-  // Brisk GSAP transition when switching Act 01 / 02 / 03 in the Editorial Story Stage
+  // Brisk GSAP micro-transition when switching The Blind Spot pillars
   useEffect(() => {
-    const el = storyStageRef.current;
+    const el = storyDossierRef.current;
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       void gsap.fromTo(
         el,
-        { opacity: 0.84, y: 8 },
+        { opacity: 0.85, y: 8 },
         { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' },
       );
     });
     return () => mm.revert();
   }, [activeStory]);
 
-  // Brisk GSAP micro-transition whenever the user clicks a different Tactical Guide portrait
+  // Brisk GSAP micro-transition when switching The 6 Tactical Guides
   useEffect(() => {
-    const el = dossierRef.current;
+    const el = opDossierRef.current;
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       void gsap.fromTo(
         el,
-        { opacity: 0.84, y: 8 },
+        { opacity: 0.85, y: 8 },
         { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' },
       );
     });
     return () => mm.revert();
   }, [selectedOp]);
 
-  const havenSites = heroBrief?.card01_sentinel?.sites ?? [];
-  const opSwingDelta = (opSwing.early_kill_0_20s.def_wr_pct - opSwing.punished_0_25s.def_wr_pct).toFixed(1);
-
-  const storyItems: [StoryAct, ...StoryAct[]] = [
+  const storyPillars: [StoryPillar, ...StoryPillar[]] = [
     {
       id: 'problem',
-      num: '01',
-      tag: 'The Problem',
-      chapterTitle: 'The Broadcast Blind Spot',
-      subtitle: 'Stream cameras follow 1 of 10 players and miss buy-phase traps.',
+      index: '01 +',
+      tabLabel: '01 · Buy Phase Blind Spot',
+      phaseBadge: 'BUY PHASE · 0:30',
+      title: 'Off-Camera Traps',
       heroMetric: `${unanchoredPct ?? '98.6'}%`,
-      heroMetricLabel: `${siteAGap?.label ?? 'Site A'} Left Un-Anchored · ${heroTeam.team_name} on Haven`,
-      accentTone: 'mint',
+      heroMetricLabel: `${siteAGap?.label ?? 'Site A'} Open · ${heroTeam.team_name} on Haven`,
+      crimsonHeader: 'Why Broadcast VODs Fail',
+      crimsonPoints: [
+        { label: 'Observer POV Limit', value: 'Follows 1 of 10 players at a time' },
+        { label: 'Hidden VALORANT Traps', value: 'Alarmbot, Trapwire, Turret, Razorvine' },
+        { label: 'Real Haven Discovery', value: `${heroTeam.team_name} stacks Site B, leaves Site A open` },
+      ],
       narrative:
-        'Broadcast VODs cut away from buy phase, hiding where opponents stack Sentinel utility before barriers drop. Barrierdrop reconstructs every defense anchor directly from official GRID telemetry onto 60cm site boundaries.',
+        'Broadcast cameras stay on duelists during buy phase, hiding where Sentinels drop traps before the barrier falls. Barrierdrop reads official GRID coordinates directly onto 60cm site boundaries so you see every un-anchored lane before round one.',
       bars:
         havenSites.length > 0
           ? havenSites.map((s) => ({
-              label: `${s.label} Buy-Phase Traps`,
+              label: `${s.label} Buy-Phase Anchors`,
               valueLabel: `${s.pct.toFixed(1)}% (${s.count} rds)`,
               pct: Math.max(2, Math.min(100, s.pct)),
               tone: s.pct < 5 ? 'crimson' : s.pct > 45 ? 'mint' : 'muted',
             }))
           : [
-              { label: 'Site A Buy-Phase Traps', valueLabel: '1.4%', pct: 3, tone: 'crimson' },
-              { label: 'Site B Buy-Phase Traps', valueLabel: '58.6%', pct: 59, tone: 'mint' },
-              { label: 'Site C Buy-Phase Traps', valueLabel: '40.0%', pct: 40, tone: 'muted' },
+              { label: 'Site A Buy-Phase Anchors', valueLabel: '1.4%', pct: 3, tone: 'crimson' },
+              { label: 'Site B Buy-Phase Anchors', valueLabel: '58.6%', pct: 59, tone: 'mint' },
+              { label: 'Site C Buy-Phase Anchors', valueLabel: '40.0%', pct: 40, tone: 'muted' },
             ],
-      actionLabel: 'See Haven Sentinel Brief',
-      icon: EyeOff,
+      ctaLabel: 'See Haven Sentinel Brief',
       onAction: () => {
         playSfx('tab');
         onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '1' });
@@ -275,24 +267,29 @@ export function LandingShowcase({
     },
     {
       id: 'urgency',
-      num: '02',
-      tag: 'Why It Matters',
-      chapterTitle: 'The 10-Minute Stage Clock',
-      subtitle: 'Early opening duels swing halves by 36 points before round two settles.',
+      index: '02 +',
+      tabLabel: '02 · First 20s Swing',
+      phaseBadge: 'OPENING · 1:40 - 1:20',
+      title: '10-Minute Huddle Clock',
       heroMetric: `-${opSwingDelta} pp`,
-      heroMetricLabel: `Defense Win-Rate Collapse When 0-20s Operator Is Punished`,
-      accentTone: 'crimson',
+      heroMetricLabel: 'Defense Win-Rate Drop When 0-20s Operator Is Punished',
+      crimsonHeader: 'Why Opening Rounds Decide Halves',
+      crimsonPoints: [
+        { label: 'Stage Prep Constraint', value: 'Coaches get 10 minutes, not 40 charts' },
+        { label: 'Operator 4,700¤ Impact', value: `${opSwing.early_kill_0_20s.def_wr_pct}% Def WR on early pick` },
+        { label: 'Counter-Strat Payoff', value: `Drops to ${opSwing.punished_0_25s.def_wr_pct}% when punished in 0-25s` },
+      ],
       narrative:
-        'Coaches prepping overnight have ten minutes in the huddle, never enough time for forty dashboards. Knowing when an opponent buys an Operator and how 0-20s utility shuts it down decides halves before pistol eco settles.',
+        'Teams prepping overnight between tournament matches cannot memorize spreadsheets. Knowing which full-buy bank triggers an Operator (35k+¤) and where early Recon Bolts or Flashes fly lets your IGL call clean anti-Op utility right off barrier drop.',
       bars: [
         {
-          label: 'Operator Lands 0-20s Opening Kill',
+          label: 'Operator Lands 0-20s Kill',
           valueLabel: `${opSwing.early_kill_0_20s.def_wr_pct}% Def WR`,
           pct: opSwing.early_kill_0_20s.def_wr_pct,
           tone: 'crimson',
         },
         {
-          label: 'Operator Denied 0-20s First Pick',
+          label: 'Operator Denied Early Pick',
           valueLabel: `${opSwing.denied_0_20s.def_wr_pct}% Def WR`,
           pct: opSwing.denied_0_20s.def_wr_pct,
           tone: 'muted',
@@ -304,8 +301,7 @@ export function LandingShowcase({
           tone: 'mint',
         },
       ],
-      actionLabel: 'Inspect Operator Window',
-      icon: Clock,
+      ctaLabel: 'Inspect Operator Window',
       onAction: () => {
         playSfx('tab');
         onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '3' });
@@ -313,37 +309,41 @@ export function LandingShowcase({
     },
     {
       id: 'solution',
-      num: '03',
-      tag: 'The Solution',
-      chapterTitle: 'One Honest Page. Zero Bluffing.',
-      subtitle: 'Three callable rules backed by 717 chronological folds and hard refusal gates.',
-      heroMetric: `${audit ? audit.walkforward.expanding_folds : 717} FOLDS`,
-      heroMetricLabel: `${manifest.corpus_summary.valid_finished_games.toLocaleString()} Pro Games · Zero Future Leakage`,
-      accentTone: 'mint',
+      index: '03 +',
+      tabLabel: '03 · Honest 3-Rule Brief',
+      phaseBadge: '717 ZERO-LEAKAGE FOLDS',
+      title: 'Three Rules. Zero Bluffing.',
+      heroMetric: `${manifest.corpus_summary.valid_finished_games.toLocaleString()}`,
+      heroMetricLabel: `Official Pro Games · ${manifest.corpus_summary.valid_rounds_parsed.toLocaleString()} Rounds Verified`,
+      crimsonHeader: 'What Barrierdrop Guarantees',
+      crimsonPoints: [
+        { label: 'Hard 3-Rule Cap', value: 'Traps, 0-20s Utility Rays, Sniper Bank' },
+        { label: 'Low-Sample Lock', value: 'Refuses percentages below 10 games' },
+        { label: 'Physics Honesty', value: 'Zero fake landings for Omen / Astra smokes' },
+      ],
       narrative:
-        'Barrierdrop distills the entire match into 3 rules you can call live: Buy-Phase Sentinel Anchors, 0-20s Calibrated Aim Corridors, and Operator Economy Triggers. Anything under 10 games or without physical flight is locked automatically.',
+        'Every match brief fits on a single printable coach page and links directly to five curated VOD jump rounds. Every rule is backtested across 717 chronological folds with zero future leakage and zero AI hallucination.',
       bars: [
         {
-          label: 'Verified Pro Series Processed',
+          label: 'Valid Pro Series Audited',
           valueLabel: `${manifest.corpus_summary.valid_series_processed} / ${audit ? audit.corpus.raw_val_series : 857} series`,
           pct: 95,
           tone: 'mint',
         },
         {
-          label: '5Hz Class-A Corridor Containment',
+          label: '5Hz Ballistic Cone Containment',
           valueLabel: `${audit ? audit.walkforward.expanding_717.task_c_corridor_5hz.p25_p75_containment_pct : 53.1}% vs 50% nominal`,
           pct: 78,
           tone: 'mint',
         },
         {
-          label: 'Fake Overlay Landings Plotted',
+          label: 'Bluffed Overlay Smoke Landings',
           valueLabel: '0% (Hard Refused)',
           pct: 4,
           tone: 'crimson',
         },
       ],
-      actionLabel: 'View Verification Proof',
-      icon: CheckCircle2,
+      ctaLabel: 'View Verification Proof',
       onAction: () => {
         playSfx('tab');
         onEnterAudit();
@@ -351,20 +351,20 @@ export function LandingShowcase({
     },
   ];
 
-  const selectedStory = storyItems.find((s) => s.id === activeStory) ?? storyItems[0];
+  const activePillar = storyPillars.find((s) => s.id === activeStory) ?? storyPillars[0];
 
   const operatives: [OperativeProfile, ...OperativeProfile[]] = [
     {
       id: 'warden',
       index: '01 +',
       name: 'Warden',
-      role: 'Rule 01 · Trap Anchors',
+      role: 'Sentinel · Trap Anchors',
       portrait: '/art/op-01-warden.webp',
-      portraitAlt: 'Warden original Barrierdrop tactical guide holding a glowing cyan barrier emitter',
+      portraitAlt: 'Warden original Barrierdrop tactical guide holding a glowing emerald barrier emitter',
       headlineMetric: unanchoredPct ? `${unanchoredPct}%` : 'BUY-PHASE',
       headlineLabel: siteAGap ? `${siteAGap.label} Left Un-Anchored` : 'Off-Camera Freezetime Setup',
-      problemSolved: 'Broadcast cameras miss buy-phase Sentinel setups.',
-      howToUse: 'Click Card 01 to highlight open sites before calling defaults.',
+      problemSolved: 'Broadcast cameras miss buy-phase Alarmbot, Trapwire, and Turret setups.',
+      howToUse: 'Click Rule 01 in the War-Table to highlight open sites before calling defaults.',
       liveProof: `+${precedent.avoid_sentinel.planted_3site.delta_pp} pp 3-site post-plant lift`,
       summary:
         'Maps every buy-phase Sentinel trap onto original 60cm site boundaries and flags any site left open below 5% of defense rounds.',
@@ -378,18 +378,18 @@ export function LandingShowcase({
       id: 'vector',
       index: '02 +',
       name: 'Vector',
-      role: 'Rule 02 · Opening Utility',
+      role: 'Initiator · Utility Rays',
       portrait: '/art/op-02-vector.webp',
       portraitAlt: 'Vector original Barrierdrop tactical guide wearing an optical rangefinder visor',
       headlineMetric: audit ? `${audit.physics.weighted_med_angle_deg}°` : '5Hz RAY',
       headlineLabel: audit ? `±${audit.physics.weighted_cv_mae_m}m Aim Precision` : 'Calibrated Aim Corridors',
-      problemSolved: 'Raw casts never tell you where opening utility flies.',
-      howToUse: 'Toggle Layer 02 to plan anti-flash timings and safe lanes.',
+      problemSolved: 'Raw match logs never show where opening Recon Bolts or Fault Lines fly.',
+      howToUse: 'Toggle Layer 02 or tap red arrows on the map to plan safe anti-flash lanes.',
       liveProof: audit
         ? `${audit.physics.total_verified_class_a_hits.toLocaleString()} verified 5Hz casts`
         : '5Hz Physics Verified',
       summary:
-        'Plots verified 0-20s ballistic aim corridors from 5Hz 3D look vectors while explicitly refusing fake landing guesses for map-overlay smokes.',
+        'Plots verified 0-20s ballistic aim corridors from 5Hz 3D look vectors while explicitly refusing fake landing guesses for Omen or Astra overlay smokes.',
       ctaLabel: 'Inspect Opening Corridors',
       onAction: () => {
         playSfx('tab');
@@ -400,16 +400,16 @@ export function LandingShowcase({
       id: 'vanguard',
       index: '03 +',
       name: 'Vanguard',
-      role: 'Rule 03 · Sniper Economy',
+      role: 'Duelist · Operator Bank',
       portrait: '/art/op-03-vanguard.webp',
       portraitAlt: 'Vanguard original Barrierdrop tactical guide carrying an experimental tactical rifle',
       headlineMetric: heroOpPeak ? `${heroOpPeak.toFixed(1)}%` : 'OP TRIGGER',
-      headlineLabel: `Peak Op Buy at $35k+ (${heroTeam.team_name})`,
-      problemSolved: 'Dry-peeking an unexpected Operator throws away full-buy rounds.',
-      howToUse: 'Read the $28k/$35k bank triggers to prep early anti-Op utility.',
+      headlineLabel: `Peak Op Buy at 35k+¤ (${heroTeam.team_name})`,
+      problemSolved: 'Dry-peeking an unexpected 4,700¤ Operator throws away full-buy rounds.',
+      howToUse: 'Read the 28k¤ and 35k+¤ economy triggers to prep early anti-Op utility.',
       liveProof: `${opSwing.early_kill_0_20s.def_wr_pct}% -> ${opSwing.punished_0_25s.def_wr_pct}% round swing`,
       summary:
-        "Tracks each team's primary AWPer and exact team net-worth thresholds so players know before buy phase ends when the Operator is live.",
+        "Tracks each team's primary Operator and Outlaw carriers across economy thresholds so players know before buy phase ends when the sniper is live.",
       ctaLabel: 'Inspect Sniper Triggers',
       onAction: () => {
         playSfx('tab');
@@ -420,18 +420,18 @@ export function LandingShowcase({
       id: 'cipher',
       index: '04 +',
       name: 'Cipher',
-      role: 'Cloud9 Self-Scout',
+      role: 'Cloud9 · Self-Scout',
       portrait: '/art/op-04-cipher.webp',
       portraitAlt: 'Cipher original Barrierdrop analyst reviewing a glowing holographic map',
       headlineMetric: c9HavenPrimary ? `${c9HavenPrimary.primary_pct}%` : 'SELF-TELL',
       headlineLabel: c9HavenPrimary
         ? `C9 GC Stacks ${c9HavenPrimary.primary_site} on Haven`
         : 'Spot Your Own Habits First',
-      problemSolved: 'Rivals anti-strat your predictable setups before you notice.',
-      howToUse: 'Switch between Cloud9 GC (5Hz) and Cloud9 VCT (1Hz) tabs.',
+      problemSolved: 'Rivals anti-strat your predictable setups before you notice them.',
+      howToUse: 'Switch between Cloud9 GC (5Hz) and Cloud9 VCT (1Hz) inside Self-Scout.',
       liveProof: 'Auto-flags habits vs league median',
       summary:
-        'Turns the exact same scouting engine inward on Cloud9 rosters to uncover over-stacked sites and predictable sniper economy tells.',
+        'Turns the exact same scouting engine inward on Cloud9 rosters to uncover over-stacked sites and predictable Operator economy tells.',
       ctaLabel: 'Open Cloud9 Self-Scout',
       onAction: () => {
         playSfx('tab');
@@ -442,13 +442,13 @@ export function LandingShowcase({
       id: 'breaker',
       index: '05 +',
       name: 'Breaker',
-      role: 'Low-Sample Guard',
+      role: 'Refusal · <10g Guard',
       portrait: '/art/op-05-breaker.webp',
       portraitAlt: 'Breaker original Barrierdrop guardian holding a crimson-edged tactical barrier',
       headlineMetric: `${c9SummitBrief?.map_corpus_games ?? 3} < 10`,
       headlineLabel: 'Hard Refusal Below 10 Games',
-      problemSolved: 'Analytics tools often bluff fake percentages on tiny samples.',
-      howToUse: 'Open Summit to see how Barrierdrop locks unreliable numbers.',
+      problemSolved: 'Analytics tools often bluff fake percentages on tiny map samples.',
+      howToUse: 'Open Summit to see how Barrierdrop locks unreliable numbers cleanly.',
       liveProof: 'Zero hallucinated percentages',
       summary:
         'Whenever a map has fewer than 10 corpus games, Breaker locks every percentage call and switches the canvas to Observed Corridors Only.',
@@ -462,13 +462,13 @@ export function LandingShowcase({
       id: 'arbiter',
       index: '06 +',
       name: 'Arbiter',
-      role: '717-Fold Proof',
+      role: 'Audit · 717-Fold Proof',
       portrait: '/art/op-06-arbiter.webp',
       portraitAlt: 'Arbiter original Barrierdrop auditor holding a glowing tactical verification seal',
       headlineMetric: `${audit ? audit.walkforward.expanding_folds : 717}`,
       headlineLabel: 'Chronological Walk-Forward Folds',
-      problemSolved: 'Coaches need proof that scouting numbers actually hold up.',
-      howToUse: 'Inspect all 4 audit tabs, killed hypotheses, and license rules.',
+      problemSolved: 'Coaches need hard proof that scouting numbers actually hold up.',
+      howToUse: 'Inspect all 4 audit tabs, killed hypotheses, and GRID license rules.',
       liveProof: `${audit ? audit.killed_hypotheses.length : 5} weak hypotheses killed early`,
       summary:
         'Publishes every accuracy fold, calibration kill-switch, and disproven hypothesis openly so coaches can trust every single stat.',
@@ -490,8 +490,7 @@ export function LandingShowcase({
   return (
     <div ref={rootRef} className="w-full overflow-x-clip">
       {/* =====================================================================
-          SECTION 1: RESTORED RUINED KING x KAMUI 3-COLUMN HERO STAGE
-          Towering Center Strategist + Clear Value Prop + Painted Mint Brush CTA
+          SECTION 1: CINEMATIC HERO STAGE (3-Second Clarity, Zero AI Badges)
           ===================================================================== */}
       <section className="hero-stage relative overflow-hidden pt-8 text-[var(--light-text)] sm:pt-12 lg:pt-14">
         <img
@@ -506,12 +505,12 @@ export function LandingShowcase({
 
         <div className="relative z-10 mx-auto max-w-[1380px] px-4 md:px-8">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(290px,0.9fr)_minmax(0,0.98fr)] lg:gap-4">
-            {/* LEFT WING: Cinematic Prologue Hook + Signature Painted Brush CTA */}
+            {/* LEFT WING: Brand Mark + Sharp VALORANT Hook + Primary Brush CTA */}
             <div className="gsap-hero-wing order-1 flex flex-col items-center pb-4 text-center lg:items-start lg:pb-16 lg:text-left">
               <div className="flex items-center gap-2.5">
-                <BarrierdropCrest className="h-7 w-7 shrink-0" />
-                <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--mint-brush)]">
-                  Prologue · Official GRID Telemetry
+                <BarrierdropCrest className="h-8 w-8 shrink-0" />
+                <span className="font-mono-num text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--mint-brush)]">
+                  VALORANT Match Briefs
                 </span>
               </div>
 
@@ -520,18 +519,19 @@ export function LandingShowcase({
               </h1>
 
               <p className="font-display mt-3 max-w-[390px] text-lg font-semibold leading-snug text-[var(--light-text)] sm:text-xl">
-                The broadcast camera watches 1 player. The other 9 place traps before round one.
+                The broadcast watches 1 player. The other 9 place traps before the barrier drops.
               </p>
 
               <p className="mt-2.5 max-w-[370px] text-sm leading-relaxed text-[var(--light-secondary)]">
-                One-page VALORANT match briefs distilled from{' '}
+                One-page scouting briefs distilled from{' '}
                 <strong className="font-semibold text-[var(--light-text)]">
                   {manifest.corpus_summary.valid_finished_games.toLocaleString()} official pro games
                 </strong>
-                .
+                , across {manifest.corpus_summary.public_teams_exported} VCT &amp; GC teams and{' '}
+                {manifest.corpus_summary.maps_total} original 60cm maps.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+              <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:items-center">
                 <button
                   type="button"
                   onClick={() => {
@@ -542,19 +542,19 @@ export function LandingShowcase({
                       rule: 'all',
                     });
                   }}
-                  className="brush-cta-mint inline-flex min-h-[56px] min-w-[236px] items-center justify-center gap-2 px-8 font-epic text-sm font-extrabold uppercase tracking-[0.12em]"
+                  className="brush-cta-mint inline-flex min-h-[58px] min-w-[250px] items-center justify-center gap-2 px-9 font-epic text-sm font-extrabold uppercase tracking-[0.12em]"
                 >
-                  <span>Open Live Brief</span>
+                  <span>Launch War-Table</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <a
-                  href="#story-arc"
+                  href="#blind-spot"
                   onClick={() => playSfx('click')}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/65 px-4 text-xs font-semibold text-[var(--light-secondary)] transition-colors hover:border-[var(--mint-brush)] hover:text-[var(--light-text)]"
+                  className="nav-brush-link text-xs font-bold uppercase tracking-[0.1em] text-[var(--light-secondary)] hover:text-[var(--light-text)]"
                 >
-                  <span>Read the 3-Act Story</span>
-                  <ArrowDown className="h-3.5 w-3.5 text-[var(--mint-brush)]" aria-hidden="true" />
+                  <span>See Why It Matters</span>
+                  <ArrowDown className="ml-1.5 h-3.5 w-3.5 text-[var(--mint-brush)]" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -571,10 +571,10 @@ export function LandingShowcase({
               />
             </div>
 
-            {/* RIGHT WING: Live Editorial Field Signal + Haven Snapshot Card */}
+            {/* RIGHT WING: Live Haven Field Signal + Direct Map Preview Card */}
             <div className="gsap-hero-wing order-3 flex flex-col items-center pb-10 text-center lg:items-end lg:pb-16 lg:text-right">
-              <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--light-muted)]">
-                Live Field Transmission
+              <span className="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--light-muted)]">
+                Live Haven Signal
               </span>
 
               <div className="font-display wordmark-engraved mt-1 text-5xl font-extrabold leading-none text-[var(--mint-brush)] sm:text-6xl">
@@ -583,13 +583,12 @@ export function LandingShowcase({
 
               <div className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--light-text)]">
                 {siteAGap
-                  ? `${siteAGap.label} Left Un-Anchored · ${heroTeam.team_name}`
+                  ? `${siteAGap.label} Left Open · ${heroTeam.team_name}`
                   : `${heroTeam.team_name} · Haven Brief`}
               </div>
 
               <div className="mt-3 h-1 w-12 rounded-full bg-[var(--signal-crimson)]" aria-hidden="true" />
 
-              {/* Compact Interactive Haven Snapshot Card Anchored to Live Telemetry */}
               <button
                 type="button"
                 onClick={() => {
@@ -618,10 +617,10 @@ export function LandingShowcase({
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-[var(--light-text)] group-hover:text-[var(--mint-brush)]">
-                      Inspect Interactive 60cm War-Table
+                      Inspect Haven 60cm Map
                     </div>
                     <div className="mt-0.5 text-[11px] text-[var(--light-muted)]">
-                      {manifest.corpus_summary.public_teams_exported} Teams · {manifest.corpus_summary.maps_total} Maps · Zero Login
+                      Freezetime Traps · 0-20s Rays · Op Bank
                     </div>
                   </div>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
@@ -631,345 +630,289 @@ export function LandingShowcase({
           </div>
         </div>
 
-        {/* Iconic Hero-to-Dark Seam with Diamond-Framed Barrierdrop Crest Medallion */}
+        {/* Hero-to-Parchment Seam with Diamond-Framed New Brand Crest Medallion */}
         <div className="relative z-20 mt-1">
           <div className="pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2">
-            <div className="flex h-12 w-12 rotate-45 items-center justify-center rounded-lg border-2 border-[var(--mint-brush)]/70 bg-[var(--obsidian-deep)] shadow-2xl">
+            <div className="flex h-13 w-13 rotate-45 items-center justify-center rounded-lg border-2 border-[var(--mint-brush)]/80 bg-[var(--obsidian-deep)] shadow-2xl">
               <div className="-rotate-45">
-                <BarrierdropCrest className="h-7 w-7" />
+                <BarrierdropCrest className="h-8 w-8" />
               </div>
             </div>
           </div>
-          <TornBandSeam fillClass="fill-[var(--obsidian-deep)]" variant="a" />
+          <TornBandSeam fillClass="fill-[var(--parchment)]" variant="a" />
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 2: EDITORIAL STORYTELLING CHAPTERS (Cohesive with Sections 3-6)
-          Chapter 01: 3-Act Interactive Story Stage + Visual Evidence Bars
-          Chapter 02: Connected 60-Second Coach Ritual Rail -> Deploy Console
+          SECTION 2: THE BLIND SPOT (Problem -> Urgency -> Solution)
+          Rebuilt on Weathered Parchment + Sumi-Ink Crimson/White Editorial Stage
+          Matching Sections 4 & 5's Exact Character — Zero SaaS Slop, Zero AI Badges!
           ===================================================================== */}
-      <section id="story-arc" className="obsidian-mist-band relative z-10 text-[var(--light-text)]">
-        <div className="mx-auto max-w-[1320px] px-4 py-14 md:px-8 md:py-20">
-          {/* CHAPTER 01 HEADER */}
-          <div className="flex flex-col items-start justify-between gap-4 border-b border-[var(--border-dark)] pb-6 md:flex-row md:items-end">
-            <div>
-              <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--mint-brush)]">
-                Chapter 01 · From Blind Spot to Stage Brief
-              </span>
-              <h2 className="font-epic mt-1.5 text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--light-text)] sm:text-4xl">
-                Why Coaches Use Barrierdrop
-              </h2>
-            </div>
-            <p className="max-w-md text-xs leading-relaxed text-[var(--light-secondary)] sm:text-sm md:text-right">
-              Follow the three acts below to see the exact problem broadcast VODs miss, why early rounds decide halves, and how Barrierdrop solves it cleanly.
+      <section id="blind-spot" className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
+        <div className="mx-auto max-w-[1360px] px-4 md:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
+              The Blind Spot
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
+              Broadcast VODs hide freezetime setups, coaches get ten minutes before stage, and small map samples lie. Select any pillar below to see the exact proof.
             </p>
           </div>
 
-          {/* ASYMMETRIC 2-COLUMN EDITORIAL STORY STAGE (Echoing Section 3's Crimson/Paper Contrast) */}
-          <div className="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-8">
-            {/* LEFT COLUMN: 3-Act Vertical Narrative Spine */}
-            <div className="flex flex-col justify-between gap-3" role="group" aria-label="Barrierdrop 3-act product story">
-              {storyItems.map((act) => {
-                const Icon = act.icon;
-                const isSelected = act.id === selectedStory.id;
-                const isCrimson = act.accentTone === 'crimson';
-                return (
-                  <button
-                    key={act.id}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => {
-                      playSfx('click');
-                      setActiveStory(act.id);
-                    }}
-                    className={`gsap-story-act group relative flex items-start gap-4 rounded-2xl border p-5 text-left transition-all ${
-                      isSelected
-                        ? isCrimson
-                          ? 'border-[var(--signal-crimson)] bg-[var(--obsidian-elev)] shadow-xl'
-                          : 'border-[var(--mint-brush)] bg-[var(--obsidian-elev)] shadow-xl'
-                        : 'border-[var(--border-dark)] bg-[var(--obsidian-deep)]/55 hover:border-[var(--border-dark-strong)] hover:bg-[var(--obsidian-elev)]/50'
-                    }`}
-                  >
-                    <div
-                      className={`font-display shrink-0 text-4xl font-extrabold leading-none ${
-                        isSelected
-                          ? isCrimson
-                            ? 'text-[var(--signal-crimson)]'
-                            : 'text-[var(--mint-brush)]'
-                          : 'text-[var(--light-muted)]/60 group-hover:text-[var(--light-secondary)]'
-                      }`}
-                    >
-                      {act.num}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <Icon
-                          className={`h-3.5 w-3.5 shrink-0 ${
-                            isSelected
-                              ? isCrimson
-                                ? 'text-[var(--signal-crimson)]'
-                                : 'text-[var(--mint-brush)]'
-                              : 'text-[var(--light-muted)]'
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span className="font-mono-num text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--light-muted)]">
-                          Act {act.num} · {act.tag}
-                        </span>
-                      </div>
-                      <h3 className="font-display mt-1 text-lg font-bold text-[var(--light-text)]">
-                        {act.chapterTitle}
-                      </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--light-secondary)]">
-                        {act.subtitle}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* RIGHT COLUMN: Living Visual Evidence Dossier (Warm Paper + Crimson/Emerald Header) */}
-            <div
-              ref={storyStageRef}
-              className="flex flex-col overflow-hidden rounded-3xl bg-[var(--alabaster)] text-[var(--ink-text)] shadow-2xl"
-            >
-              {/* Dramatic Top Metric Band (Crimson for Urgency, Deep Emerald-Obsidian for Problem/Solution) */}
-              <div
-                className={`p-6 text-[var(--light-text)] sm:p-7 ${
-                  selectedStory.accentTone === 'crimson'
-                    ? 'bg-[var(--signal-crimson)]'
-                    : 'bg-[var(--obsidian)]'
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-black/25 px-3 py-1 font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--light-text)]">
-                    Act {selectedStory.num} · {selectedStory.tag}
-                  </span>
-                  <span className="font-mono-num text-[11px] font-semibold text-[var(--light-text)]/80">
-                    LIVE DATASET EVIDENCE
-                  </span>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-baseline justify-between gap-3">
-                  <div className="font-display text-4xl font-extrabold leading-none text-[var(--light-text)] sm:text-5xl">
-                    {selectedStory.heroMetric}
-                  </div>
-                  <div className="text-xs font-semibold text-[var(--light-text)]/90">
-                    {selectedStory.heroMetricLabel}
-                  </div>
-                </div>
-              </div>
-
-              {/* Warm Paper Body: Narrative + Pure-SVG Proportional Evidence Bars + CTA */}
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {selectedStory.narrative}
-                  </p>
-
-                  {/* Live Pure-SVG Visual Comparison Bars (100% CSP-Safe, Zero Inline Styles) */}
-                  <div className="mt-5 space-y-3.5 rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
-                    {selectedStory.bars.map((bar) => (
-                      <div key={bar.label}>
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-semibold text-[var(--ink-text)]">{bar.label}</span>
-                          <span
-                            className={`font-mono-num font-bold ${
-                              bar.tone === 'crimson'
-                                ? 'text-[var(--signal-crimson-dark)]'
-                                : bar.tone === 'mint'
-                                  ? 'text-[var(--c9-cyan-dark)]'
-                                  : 'text-[var(--ink-muted)]'
-                            }`}
-                          >
-                            {bar.valueLabel}
-                          </span>
-                        </div>
-                        <svg
-                          viewBox="0 0 100 7"
-                          preserveAspectRatio="none"
-                          aria-hidden="true"
-                          className="mt-1.5 h-2 w-full overflow-hidden rounded-full"
-                        >
-                          <rect x="0" y="0" width="100" height="7" rx="3.5" className="meter-track" />
-                          <rect
-                            x="0"
-                            y="0"
-                            width={Math.max(4, Math.min(100, bar.pct))}
-                            height="7"
-                            rx="3.5"
-                            data-tone={bar.tone === 'mint' ? 'cyan' : bar.tone === 'crimson' ? 'crimson' : 'muted'}
-                            className="meter-fill"
-                          />
-                        </svg>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-bone)] pt-4">
-                  <button
-                    type="button"
-                    onClick={selectedStory.onAction}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--obsidian)] px-6 text-xs font-bold text-[var(--paper-card)] transition-colors hover:bg-[var(--signal-crimson)]"
-                  >
-                    <span>{selectedStory.actionLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                  <span className="font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
-                    Act {selectedStory.num} / 03
-                  </span>
-                </div>
-              </div>
-            </div>
+          {/* 3 Clean Painted-Brush Underline Pillar Tabs (Zero Dark SaaS Boxes) */}
+          <div
+            className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
+            role="group"
+            aria-label="Barrierdrop problem, urgency, and solution pillars"
+          >
+            {storyPillars.map((pillar) => {
+              const isSelected = pillar.id === activePillar.id;
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  data-active={isSelected ? 'true' : 'false'}
+                  data-tone={pillar.id === 'urgency' ? 'crimson' : 'mint'}
+                  onClick={() => {
+                    playSfx('click');
+                    setActiveStory(pillar.id);
+                  }}
+                  className={`nav-brush-link font-epic text-xs font-extrabold uppercase tracking-[0.1em] sm:text-sm ${
+                    isSelected ? 'text-[var(--ink-text)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink-text)]'
+                  }`}
+                >
+                  {pillar.tabLabel}
+                </button>
+              );
+            })}
           </div>
 
-          {/* CHAPTER 02: THE 60-SECOND COACH RITUAL (Connected Horizontal Timeline Rail -> Deploy Console) */}
-          <div id="how-it-works" className="mt-16 border-t border-[var(--border-dark)] pt-14">
-            <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
-              <div>
-                <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--mint-brush)]">
-                  Chapter 02 · How To Use Barrierdrop
-                </span>
-                <h2 className="font-epic mt-1.5 text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--light-text)] sm:text-4xl">
-                  How to Prep a Match in 3 Steps
-                </h2>
-              </div>
-              <span className="font-mono-num text-xs text-[var(--light-muted)]">
-                Under 60 seconds · Zero setup required
-              </span>
-            </div>
-
-            {/* Connected Horizontal Editorial Rail (Zero Boxy SaaS Cards!) */}
-            <div className="relative mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-              {/* Desktop horizontal connector hairline */}
+          {/* SUMI-INK SPLASH + OVERLAPPING CRIMSON & WARM PAPER EDITORIAL STAGE */}
+          <div className="relative mt-6">
+            <div className="ink-spine-band px-6 py-14 text-[var(--light-text)] sm:px-10 sm:py-16 md:px-14 md:py-20">
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-8 right-8 top-5 hidden h-px bg-gradient-to-r from-[var(--mint-brush)]/60 via-[var(--border-dark-strong)] to-[var(--signal-crimson)]/60 md:block"
-              />
-              {[
-                {
-                  num: '01',
-                  title: 'Pick opponent & map',
-                  desc: 'Select any of the 38 pro teams and 13 VALORANT arenas below. Low-sample maps lock automatically.',
-                  icon: SlidersHorizontal,
-                },
-                {
-                  num: '02',
-                  title: 'Click any rule & VOD slot',
-                  desc: 'Isolate traps, opening utility, or sniper triggers on the 60cm map and tap any VOD round for instant context.',
-                  icon: Target,
-                },
-                {
-                  num: '03',
-                  title: 'Walk into the stage huddle',
-                  desc: 'Copy a formatted Discord summary for your players or print a clean single-page landscape coach sheet.',
-                  icon: FileDown,
-                },
-              ].map((step) => {
-                const Icon = step.icon;
-                return (
-                  <div key={step.num} className="gsap-ritual-step relative">
-                    <div className="flex items-center gap-3">
-                      <span className="relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--mint-brush)]/60 bg-[var(--obsidian-deep)] text-[var(--mint-brush)] shadow-lg">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
+                ref={storyDossierRef}
+                className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,0.92fr)_minmax(0,1.18fr)] lg:gap-4"
+              >
+                {/* Left Ink Column: Oversized Editorial Index + VALORANT Phase + Live Stat */}
+                <div className="flex flex-col justify-between pr-0 lg:pr-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-5xl font-extrabold leading-none text-[var(--light-text)] sm:text-6xl">
+                        {activePillar.index}
                       </span>
-                      <span className="font-display text-3xl font-extrabold leading-none text-[var(--light-text)]/25">
-                        {step.num}
+                      <span className="rounded-full bg-[var(--mint-brush)]/15 px-3 py-1 font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--mint-brush)]">
+                        {activePillar.phaseBadge}
                       </span>
                     </div>
-                    <h3 className="font-display mt-4 text-lg font-bold text-[var(--light-text)]">
-                      {step.title}
+                    <h3 className="font-epic mt-3 text-3xl font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
+                      {activePillar.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--light-secondary)]">
-                      {step.desc}
-                    </p>
+                    <div className="mt-3 h-1 w-12 rounded-full bg-[var(--signal-crimson)]" aria-hidden="true" />
                   </div>
-                );
-              })}
-            </div>
 
-            {/* Integrated Tactical Deploy Command Console */}
-            <div className="mt-10 rounded-3xl border border-[var(--mint-brush)]/25 bg-[var(--obsidian-elev)]/85 p-5 shadow-2xl md:p-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3">
-                <span className="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--mint-brush)]">
-                  Step 01 Live Console · Try It Right Now
-                </span>
-                <span className="font-mono-num text-[11px] text-[var(--light-muted)]">
-                  {manifest.corpus_summary.valid_series_processed} pro series indexed
-                </span>
-              </div>
+                  <div className="mt-6">
+                    <div className="font-display text-4xl font-extrabold leading-none text-[var(--mint-brush)] sm:text-5xl">
+                      {activePillar.heroMetric}
+                    </div>
+                    <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
+                      {activePillar.heroMetricLabel}
+                    </div>
+                  </div>
+                </div>
 
-              <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_1fr_auto]">
-                <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-[var(--light-secondary)]">
-                    Target Squad ({manifest.teams.length} Teams)
-                  </span>
-                  <select
-                    aria-label="Quick launch target squad"
-                    value={quickTeamId}
-                    onChange={(e) => {
-                      playSfx('click');
-                      setQuickTeamId(e.target.value);
-                    }}
-                    className="min-h-[48px] w-full rounded-xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3.5 text-sm font-medium text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)]"
-                  >
-                    {manifest.teams.map((t) => (
-                      <option key={t.team_id} value={t.team_id}>
-                        {t.team_name} ({t.valid_games_total}g · {t.primary_hz})
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                {/* Middle Crimson Tactical Card: Hard VALORANT Reality */}
+                <div className="flex flex-col justify-between rounded-2xl bg-[var(--signal-crimson)] p-6 text-[var(--paper-card)] shadow-2xl">
+                  <div>
+                    <div className="border-b border-[var(--paper-card)]/25 pb-2.5 text-xs font-bold uppercase tracking-wider text-[var(--paper-card)]/90">
+                      {activePillar.crimsonHeader}
+                    </div>
+                    <dl className="mt-4 space-y-3.5 text-xs">
+                      {activePillar.crimsonPoints.map((pt) => (
+                        <div key={pt.label}>
+                          <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
+                            {pt.label}
+                          </dt>
+                          <dd className="mt-0.5 text-sm font-semibold leading-snug text-[var(--paper-card)]">
+                            {pt.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
 
-                <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold text-[var(--light-secondary)]">
-                    Battleground Map ({manifest.maps.length} CAD Arenas)
-                  </span>
-                  <select
-                    aria-label="Quick launch battleground map"
-                    value={quickMapName}
-                    onChange={(e) => {
-                      playSfx('click');
-                      setQuickMapName(e.target.value);
-                    }}
-                    className="min-h-[48px] w-full rounded-xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3.5 text-sm font-medium text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)]"
-                  >
-                    {manifest.maps.map((m) => (
-                      <option key={m.map_name} value={m.map_name}>
-                        {m.display_name} ({m.hard_refused_map ? `REFUSED · ${m.valid_games}g` : `${m.valid_games}g`})
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                {/* Right Crisp Paper Dossier: Plain Explanation + Pure-SVG Proportional Bars + Ribbon CTA */}
+                <div className="flex flex-col justify-between rounded-2xl bg-[var(--paper-card)] p-6 text-[var(--ink-text)] shadow-2xl sm:p-7">
+                  <div>
+                    <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {activePillar.narrative}
+                    </p>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSfx('tab');
-                    onEnterBrief({ teamId: quickTeamId, mapName: quickMapName, rule: 'all' });
-                  }}
-                  className="brush-cta-mint inline-flex min-h-[50px] items-center justify-center gap-1.5 px-8 font-epic text-sm font-extrabold uppercase tracking-[0.12em]"
-                >
-                  <span>Launch Brief</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                    <div className="mt-4 space-y-3 rounded-xl bg-[var(--paper-inset)]/75 p-4">
+                      {activePillar.bars.map((bar) => (
+                        <div key={bar.label}>
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-semibold text-[var(--ink-text)]">{bar.label}</span>
+                            <span
+                              className={`font-mono-num font-bold ${
+                                bar.tone === 'crimson'
+                                  ? 'text-[var(--signal-crimson-dark)]'
+                                  : bar.tone === 'mint'
+                                    ? 'text-[var(--c9-cyan-dark)]'
+                                    : 'text-[var(--ink-muted)]'
+                              }`}
+                            >
+                              {bar.valueLabel}
+                            </span>
+                          </div>
+                          <svg
+                            viewBox="0 0 100 7"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                            className="mt-1.5 h-2 w-full overflow-hidden rounded-full"
+                          >
+                            <rect x="0" y="0" width="100" height="7" rx="3.5" className="meter-track" />
+                            <rect
+                              x="0"
+                              y="0"
+                              width={Math.max(4, Math.min(100, bar.pct))}
+                              height="7"
+                              rx="3.5"
+                              data-tone={bar.tone === 'mint' ? 'cyan' : bar.tone === 'crimson' ? 'crimson' : 'muted'}
+                              className="meter-fill"
+                            />
+                          </svg>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-bone)] pt-4">
+                    <button
+                      type="button"
+                      onClick={activePillar.onAction}
+                      className="brush-ribbon-dark inline-flex min-h-[46px] items-center gap-2 px-7 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
+                    >
+                      <span>{activePillar.ctaLabel}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <span className="font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
+                      {storyPillars.findIndex((p) => p.id === activePillar.id) + 1} / {storyPillars.length}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Torn edge transitioning downward into Weathered Parchment */}
-        <TornBandSeam fillClass="fill-[var(--parchment)]" variant="b" />
       </section>
 
       {/* =====================================================================
-          SECTION 3: THE 6 TACTICAL GUIDES (Restored 6-Card Vertical Showcase Strip
-          + Dota 2 VP Gaming Sumi-Ink Crimson/White Editorial Dossier — Made 100% Meaningful!)
+          SECTION 3: HOW COACHES PREP (Dark Mist Band — Clean 3-Step Flow,
+          ZERO Overlapping Lines, ZERO Dashboard Dropdown Clutter!)
           ===================================================================== */}
-      <section className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
+      <section id="how-it-works" className="obsidian-mist-band relative text-[var(--light-text)]">
+        <TornBandSeam fillClass="fill-[var(--parchment)]" flip={true} variant="b" />
+
+        <div className="mx-auto max-w-[1240px] px-4 py-14 md:px-8 md:py-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--light-text)] sm:text-4xl">
+              How Coaches Prep
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--light-secondary)] sm:text-base">
+              Three steps from opening the War-Table to walking into a ten-minute stage huddle with one honest sheet.
+            </p>
+          </div>
+
+          {/* 3 Clean Unobstructed Editorial Step Columns (Zero Overlapping Hairlines!) */}
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+            {[
+              {
+                num: '01',
+                title: 'Lock Rival & Map',
+                desc: 'Open the War-Table and choose any of the 38 VCT or Game Changers teams across 13 VALORANT maps. Low-sample maps lock automatically.',
+                icon: SlidersHorizontal,
+              },
+              {
+                num: '02',
+                title: 'Filter 3 Round Phases',
+                desc: 'Tap Buy-Phase Traps (0:30), Opening Utility Rays (1:40-1:20), or Operator Economy (35k+¤) directly on the 60cm map and open curated VOD rounds.',
+                icon: Target,
+              },
+              {
+                num: '03',
+                title: 'Bring One Sheet to Stage',
+                desc: 'Copy a formatted Discord brief for your roster or print a single-page landscape A4/Letter coach card with zero clutter.',
+                icon: FileDown,
+              },
+            ].map((step) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.num}
+                  className="gsap-step-col flex flex-col border-t-2 border-[var(--mint-brush)]/40 pt-5"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display text-4xl font-extrabold leading-none text-[var(--mint-brush)]">
+                      {step.num}
+                    </span>
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] text-[var(--light-text)]">
+                      <Icon className="h-4 w-4 text-[var(--mint-brush)]" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h3 className="font-epic mt-4 text-lg font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--light-secondary)]">
+                    {step.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Focused Launch Gate into Dedicated War-Table App */}
+          <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => {
+                playSfx('tab');
+                onEnterBrief({
+                  teamId: manifest.default_hero.team_id,
+                  mapName: manifest.default_hero.map_name,
+                  rule: 'all',
+                });
+              }}
+              className="brush-cta-mint inline-flex min-h-[58px] min-w-[260px] items-center justify-center gap-2 px-10 font-epic text-sm font-extrabold uppercase tracking-[0.12em]"
+            >
+              <span>Launch War-Table</span>
+              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playSfx('tab');
+                onEnterSelfScout('haven');
+              }}
+              className="nav-brush-link text-xs font-bold uppercase tracking-[0.1em] text-[var(--light-secondary)] hover:text-[var(--light-text)]"
+            >
+              <span>Try Cloud9 Self-Scout</span>
+              <ArrowUpRight className="ml-1 h-3.5 w-3.5 text-[var(--mint-brush)]" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <TornBandSeam fillClass="fill-[var(--parchment)]" variant="a" />
+      </section>
+
+      {/* =====================================================================
+          SECTION 4: THE 6 TACTICAL GUIDES (Preserved Beloved 6-Portrait Strip
+          + Sumi-Ink Crimson/White Editorial Dossier)
+          ===================================================================== */}
+      <section id="tactical-guides" className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
         <div className="mx-auto max-w-[1360px] px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
@@ -980,7 +923,6 @@ export function LandingShowcase({
             </p>
           </div>
 
-          {/* Iconic 6-Column Tall Vertical Portrait Showcase Strip (Soft Rounded Corners) */}
           <div
             className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3"
             role="group"
@@ -1007,12 +949,10 @@ export function LandingShowcase({
                     loading="lazy"
                     className="champion-portrait-img absolute inset-0"
                   />
-                  {/* Soft Pill Index Badge Top-Left */}
                   <span className="relative z-10 mb-auto ml-2.5 mt-2.5 inline-block self-start rounded-full bg-[var(--obsidian-deep)]/85 px-2.5 py-0.5 font-mono-num text-[10px] font-bold tracking-wider text-[var(--light-text)]">
                     {op.index}
                   </span>
 
-                  {/* Dark Gradient Bottom Nameplate */}
                   <div className="champion-nameplate relative z-10 w-full px-3 pb-3.5 pt-10 text-center">
                     <div
                       className={`font-epic text-sm font-extrabold uppercase tracking-[0.12em] ${
@@ -1030,14 +970,12 @@ export function LandingShowcase({
             })}
           </div>
 
-          {/* ICONIC SUMI-INK SPLASH + SOFT-ROUNDED CRIMSON & WHITE EDITORIAL DOSSIER */}
           <div className="relative mt-10">
             <div className="ink-spine-band px-6 py-14 text-[var(--light-text)] sm:px-10 sm:py-16 md:px-14 md:py-20">
               <div
-                ref={dossierRef}
+                ref={opDossierRef}
                 className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,0.95fr)_minmax(0,1.13fr)] lg:gap-4"
               >
-                {/* Left Ink Spine Header: Index + Module Title + Live Metric */}
                 <div className="flex flex-col justify-between pr-0 lg:pr-4">
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -1064,7 +1002,6 @@ export function LandingShowcase({
                   </div>
                 </div>
 
-                {/* Middle Crimson Tactical Card (Soft Rounded, Clear Problem + Usage) */}
                 <div className="flex flex-col justify-between rounded-2xl bg-[var(--signal-crimson)] p-6 text-[var(--paper-card)] shadow-2xl">
                   <div>
                     <div className="border-b border-[var(--paper-card)]/25 pb-2.5 text-xs font-bold uppercase tracking-wider text-[var(--paper-card)]/90">
@@ -1099,7 +1036,6 @@ export function LandingShowcase({
                   </div>
                 </div>
 
-                {/* Right Crisp White Editorial Dossier Block (Soft Rounded + Direct Launch CTA) */}
                 <div className="flex flex-col justify-between rounded-2xl bg-[var(--paper-card)] p-6 text-[var(--ink-text)] shadow-2xl sm:p-7">
                   <div>
                     <div className="flex items-center justify-between border-b border-[var(--border-bone)] pb-3">
@@ -1119,7 +1055,7 @@ export function LandingShowcase({
                     <button
                       type="button"
                       onClick={activeOp.onAction}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--obsidian)] px-6 text-xs font-bold text-[var(--paper-card)] transition-colors hover:bg-[var(--signal-crimson)]"
+                      className="brush-ribbon-dark inline-flex min-h-[46px] items-center gap-2 px-7 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
                     >
                       <span>{activeOp.ctaLabel}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -1136,7 +1072,7 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 4: TORN-EDGE DARK MANIFESTO STRIP (The Three Rules)
+          SECTION 5: TORN-EDGE DARK MANIFESTO STRIP
           ===================================================================== */}
       <section className="obsidian-mist-band relative text-[var(--light-text)]">
         <TornBandSeam fillClass="fill-[var(--parchment)]" flip={true} variant="a" />
@@ -1158,10 +1094,10 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 5: THE BATTLEGROUNDS (Restored Ruined King Alternating Arenas
-          + 1st./2nd./3rd. Editorial Index + Brush-Masked Art + Live 60cm CAD Flip)
+          SECTION 6: THE BATTLEGROUNDS (Preserved Alternating Painted Arenas
+          + Emblems + Live 60cm VALORANT CAD Flip)
           ===================================================================== */}
-      <section className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
+      <section id="battlegrounds" className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
         <div className="mx-auto max-w-[1320px] px-4 md:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
@@ -1240,7 +1176,7 @@ export function LandingShowcase({
               </div>
             </article>
 
-            {/* ROW 2 (2nd.): CLOUD9 SELF-SCOUT — Art Left / Crest Right */}
+            {/* ROW 2 (2nd.): CLOUD9 SELF-SCOUT */}
             <article className="gsap-battleground grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.82fr)] lg:gap-12">
               <div className="region-art-shadow order-2 relative lg:order-1">
                 <div className="region-art-mask relative aspect-[16/9] w-full overflow-hidden bg-[var(--cad-ground)]">
@@ -1377,7 +1313,7 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 6: RAGGED INK MOUNTAIN SILHOUETTE FOOTER (Dota 2 x Ruined King)
+          SECTION 7: RAGGED INK MOUNTAIN SILHOUETTE FOOTER
           ===================================================================== */}
       <div className="parchment-surface">
         <InkMountainRidge />
@@ -1385,7 +1321,6 @@ export function LandingShowcase({
 
       <footer className="bg-[var(--obsidian-deep)] pb-10 pt-4 text-[var(--light-text)] md:pb-14">
         <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-          {/* Compact Verification Proof Ledger Strip */}
           <div className="grid grid-cols-2 gap-6 border-b border-[var(--border-dark)] pb-10 text-center md:grid-cols-4">
             <div>
               <div className="font-display text-4xl font-extrabold leading-none text-[var(--mint-brush)]">
@@ -1421,10 +1356,9 @@ export function LandingShowcase({
             </div>
           </div>
 
-          {/* Centered Emblem + Real Navigation Destinations + Legal Attribution */}
           <div className="mt-10 flex flex-col items-center text-center">
             <div className="flex items-center gap-3">
-              <BarrierdropCrest className="h-8 w-8" />
+              <BarrierdropCrest className="h-9 w-9" />
               <span className="font-epic text-xl font-extrabold uppercase tracking-[0.14em] text-[var(--light-text)]">
                 Barrierdrop
               </span>

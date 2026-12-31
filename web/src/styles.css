@@ -218,7 +218,7 @@ select:disabled {
     0 10px 28px rgba(0, 0, 0, 0.82);
 }
 
-/* Organic Painted Brush CTA Buttons (Ruined King BUY NOW / DEPLOY) */
+/* Organic Painted Brush CTA Buttons — Variant 1: Primary Wide Mint Stroke */
 .brush-cta-mint {
   background-color: var(--mint-brush);
   color: var(--mint-ink);
@@ -240,7 +240,25 @@ select:disabled {
   transform: translateY(1px);
 }
 
-/* Pennant Ribbon Explore Button (Battlegrounds CTAs) */
+/* Variant 2: Compact Organic Brush Stamp (Navbar Primary CTA / Export Action) */
+.brush-chip-mint {
+  background-color: var(--mint-brush);
+  color: var(--mint-ink);
+  -webkit-mask-image: url('/art/masks/brush-chip.svg');
+  mask-image: url('/art/masks/brush-chip.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: background-color 160ms ease, transform 150ms ease;
+}
+
+.brush-chip-mint:hover {
+  background-color: var(--mint-brush-hover);
+  transform: translateY(-1px);
+}
+
+/* Variant 3: Tapered Tactical Pennant Ribbons (Light, Obsidian, and Crimson Refusal) */
 .brush-ribbon-btn {
   background-color: var(--paper-card);
   color: var(--ink-text);
@@ -255,6 +273,24 @@ select:disabled {
 
 .brush-ribbon-btn:hover {
   background-color: var(--obsidian);
+  color: var(--paper-card);
+  transform: translateY(-1px);
+}
+
+.brush-ribbon-dark {
+  background-color: var(--obsidian);
+  color: var(--paper-card);
+  -webkit-mask-image: url('/art/masks/brush-ribbon.svg');
+  mask-image: url('/art/masks/brush-ribbon.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: background-color 180ms ease, color 180ms ease, transform 160ms ease;
+}
+
+.brush-ribbon-dark:hover {
+  background-color: var(--signal-crimson);
   color: var(--paper-card);
   transform: translateY(-1px);
 }
@@ -276,6 +312,51 @@ select:disabled {
   transform: translateY(-1px);
 }
 
+/* Variant 4: Painted Ink Brush Underline for Active Navbar & Workspace Tabs */
+.nav-brush-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 12px;
+  transition: color 120ms ease;
+}
+
+.nav-brush-link::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 2px;
+  height: 6px;
+  background-color: var(--mint-brush);
+  -webkit-mask-image: url('/art/masks/brush-underline.svg');
+  mask-image: url('/art/masks/brush-underline.svg');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  opacity: 0;
+  transform: scaleX(0.6);
+  transform-origin: center;
+  transition: opacity 150ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-brush-link:hover::after {
+  opacity: 0.45;
+  transform: scaleX(0.85);
+}
+
+.nav-brush-link[data-active="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nav-brush-link[data-tone="crimson"]::after {
+  background-color: var(--signal-crimson);
+}
+
 /* Wide Brush-Masked Battleground Art Frame */
 .region-art-mask {
   -webkit-mask-image: url('/art/masks/brush-region.svg');
@@ -290,7 +371,7 @@ select:disabled {
   filter: drop-shadow(0 16px 26px rgba(10, 18, 19, 0.34));
 }
 
-/* Organic Sumi-Ink Splash Backdrop Behind Active Tactical Guide Dossier */
+/* Organic Sumi-Ink Splash Backdrop Behind Editorial Story & Tactical Guide Dossiers */
 .ink-spine-band {
   background-color: var(--sumi-ink);
   -webkit-mask-image: url('/art/masks/ink-splash-panel.svg');
@@ -379,12 +460,13 @@ select:disabled {
 .war-table-grid {
   background-color: var(--cad-ground);
   background-image:
+    radial-gradient(ellipse 75% 75% at 50% 50%, rgba(28, 72, 76, 0.24), transparent 76%),
     linear-gradient(to right, rgba(243, 240, 232, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(243, 240, 232, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
-/* Architectural CAD SVG Rules (Zero inline styles, integer px strokes!) */
+/* Realistic VALORANT 60cm Architectural Tactical Map SVG Rules */
 .cad-svg {
   width: 100%;
   height: 100%;
@@ -393,31 +475,36 @@ select:disabled {
 }
 
 .cad-watermark {
-  fill: rgba(243, 240, 232, 0.04);
+  fill: rgba(243, 240, 232, 0.045);
   font-family: "Outfit", sans-serif;
-  font-size: 62px;
+  font-size: 58px;
   font-weight: 800;
   letter-spacing: 1px;
   pointer-events: none;
 }
 
 .cad-reticle {
-  stroke: rgba(243, 240, 232, 0.22);
+  stroke: rgba(243, 240, 232, 0.24);
   stroke-width: 2;
   fill: none;
+}
+
+.cad-floor-shadow {
+  fill: rgba(0, 0, 0, 0.45);
+  transform: translate(6px, 8px);
 }
 
 .cad-floor {
   fill: var(--cad-floor);
   stroke: var(--cad-wall);
-  stroke-width: 2;
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
 .cad-pillar {
   fill: var(--cad-pillar);
-  stroke: var(--cad-wall);
-  stroke-width: 2;
+  stroke: #4c7880;
+  stroke-width: 2.2;
 }
 
 .cad-corridor-obs {
@@ -430,26 +517,52 @@ select:disabled {
 .cad-site-hull {
   fill: var(--cad-site-fill);
   stroke: var(--cad-site-stroke);
-  stroke-width: 2;
+  stroke-width: 2.2;
+  transition: opacity 140ms ease, stroke-width 140ms ease;
+}
+
+.cad-site-hatch-line {
+  stroke: rgba(72, 201, 184, 0.24);
+  stroke-width: 1.5;
+}
+
+/* Glowing VALORANT Buy-Phase Energy Barrier Wall */
+.cad-barrier-glow {
+  fill: none;
+  stroke: rgba(79, 209, 165, 0.28);
+  stroke-width: 10;
+  stroke-linecap: round;
   transition: opacity 140ms ease;
 }
 
 .cad-barrier {
   fill: none;
-  stroke: var(--c9-cyan);
-  stroke-width: 3;
+  stroke: var(--mint-brush);
+  stroke-width: 3.2;
   stroke-dasharray: 10 6;
-  opacity: 0.85;
+  opacity: 0.95;
   transition: opacity 140ms ease;
 }
 
 .cad-sector-label {
   fill: var(--cad-label);
   font-family: "JetBrains Mono", monospace;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   text-anchor: middle;
   pointer-events: none;
+}
+
+.cad-spawn-def {
+  fill: var(--mint-brush);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cad-spawn-atk {
+  fill: #ff7b82;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .cad-site-label {
@@ -474,6 +587,27 @@ select:disabled {
   font-size: 19px;
   font-weight: 700;
   pointer-events: none;
+}
+
+.cad-hit-target {
+  cursor: pointer;
+}
+
+.cad-hit-target:hover .cad-anchor-ring,
+.cad-hit-target[data-selected="true"] .cad-anchor-ring {
+  stroke-width: 4.5;
+  fill: rgba(79, 209, 165, 0.28);
+}
+
+.cad-hit-target:hover .cad-corridor-ray,
+.cad-hit-target[data-selected="true"] .cad-corridor-ray {
+  stroke-width: 4.5;
+}
+
+.cad-hit-target:hover .cad-refused-ring,
+.cad-hit-target[data-selected="true"] .cad-refused-ring {
+  stroke: var(--light-text);
+  stroke-width: 3;
 }
 
 /* Card-linked focus isolation via data-active-rule attribute */
@@ -509,6 +643,7 @@ select:disabled {
   fill: var(--c9-cyan-soft);
   stroke: var(--c9-cyan);
   stroke-width: 3;
+  transition: stroke-width 140ms ease, fill 140ms ease;
 }
 
 .cad-anchor-core {
@@ -526,6 +661,7 @@ select:disabled {
   stroke: var(--cad-corridor-accent);
   stroke-width: 3;
   stroke-linecap: round;
+  transition: stroke-width 140ms ease;
 }
 
 .cad-origin-static {
@@ -541,10 +677,11 @@ select:disabled {
 }
 
 .cad-refused-ring {
-  fill: none;
+  fill: rgba(15, 35, 39, 0.55);
   stroke: var(--light-muted);
   stroke-width: 2;
   stroke-dasharray: 4 3;
+  transition: stroke 140ms ease, stroke-width 140ms ease;
 }
 
 .cad-hatch-line {
@@ -603,8 +740,11 @@ a:focus-visible {
   .champion-card,
   .champion-portrait-img,
   .brush-cta-mint,
+  .brush-chip-mint,
   .brush-ribbon-btn,
-  .brush-ribbon-crimson {
+  .brush-ribbon-dark,
+  .brush-ribbon-crimson,
+  .nav-brush-link::after {
     transition: none !important;
     transform: none !important;
   }
@@ -641,6 +781,7 @@ a:focus-visible {
     --c9-cyan: #0369a1;
     --c9-cyan-soft: rgba(3, 105, 161, 0.12);
     --mint: #0369a1;
+    --mint-brush: #0369a1;
     --signal-crimson: #c4262e;
 
     --cad-ground: #ffffff;
@@ -707,7 +848,9 @@ a:focus-visible {
     background-color: #ffffff !important;
   }
 
-  .cad-watermark {
+  .cad-watermark,
+  .cad-floor-shadow,
+  .cad-barrier-glow {
     display: none;
   }
 }

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () => {
-  test('Desktop 1440x900: Showcase Landing -> /brief 3 cards & Drawer -> /self-scout & Summit Refusal -> /audit 4 tabs', async ({
+test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Responsive QA', () => {
+  test('Desktop 1440x900: Story Landing -> /brief VALORANT War-Table & Tap Readout -> /self-scout & Summit Refusal -> /audit 4 tabs', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -13,10 +13,11 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // 1. v3.1 Restored AAA Showcase Landing (/) with Problem/Urgency/Solution, 3-Step User Flow, 6 Tactical Guides & Battlegrounds
+    // 1. v4.0 Pure Storytelling Landing (/) with Split Story Nav, The Blind Spot, How Coaches Prep, 6 Guides & Battlegrounds
     await expect(page.getByRole('heading', { name: 'BARRIERDROP', exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Why Coaches Use Barrierdrop/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /How to Prep a Match in 3 Steps/i })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Story sections' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Blind Spot/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /How Coaches Prep/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /The 6 Tactical Guides/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /The Battlegrounds/i })).toBeVisible();
 
@@ -29,8 +30,8 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.waitForTimeout(800);
     await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
 
-    // Interactive 3-Act Editorial Story Stage switch (Act 01 -> Act 02)
-    await page.getByRole('button', { name: /Act 02 · Why It Matters/i }).click();
+    // Interactive The Blind Spot Sumi-Ink Dossier switch (01 -> 02)
+    await page.getByRole('button', { name: /02 · First 20s Swing/i }).click();
     await expect(page.getByRole('button', { name: /Inspect Operator Window/i })).toBeVisible();
 
     // Interactive 6 Tactical Guides gimmick switch (Warden -> Cipher)
@@ -58,14 +59,22 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.screenshot({ path: 'test-results/desktop-landing-full.png', fullPage: true });
 
     // 2. Enter /brief via Hero Painted Brush CTA -> FlyQuest Red · Haven 5Hz
-    await page.getByRole('button', { name: /Open Live Brief/i }).last().click();
+    await page.getByRole('button', { name: /Launch War-Table/i }).nth(1).click();
     await expect(page).toHaveURL(/\/brief$/);
+    await expect(page.getByRole('navigation', { name: 'Primary sections' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '02 · 0-20s Calibrated Aim Corridor' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '03 · Operator Trigger & 0-20s Window' })).toBeVisible();
     await expect(page.getByText(/Un-anchored gap: Site A un-anchored 98\.6%/i)).toBeVisible();
+    await expect(page.locator('main').getByText(/Recon Bolt/i)).toBeVisible();
+    await expect(page.locator('main').getByText(/Operator 4,700¤/i)).toBeVisible();
+
     const screenSvg = page.locator('main svg.cad-svg').first();
     await expect(screenSvg).toBeVisible();
+
+    // Tap an interactive anchor/corridor pin on the 60cm map -> verify Telemetry Readout Strip appears
+    await screenSvg.locator('g.cad-hit-target').first().click();
+    await expect(page.getByRole('button', { name: 'Clear' })).toBeVisible();
 
     const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(briefOverflowX).toBeLessThanOrEqual(1);
@@ -74,8 +83,8 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.screenshot({ path: 'test-results/desktop-hero-brief.png', fullPage: false });
     await page.screenshot({ path: 'test-results/desktop-brief-full.png', fullPage: true });
 
-    // Click Card 01 to verify data-active-rule isolation
-    await page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' }).click();
+    // Click VALORANT Round Clock phase filter to verify data-active-rule isolation
+    await page.getByRole('button', { name: /Buy Phase 0:30 · Traps/i }).click();
     await expect(screenSvg).toHaveAttribute('data-active-rule', '1');
 
     // Open clickable Slide-Over Round Evidence Drawer
@@ -99,6 +108,7 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.getByRole('button', { name: /Summit/i }).click();
     await expect(page.getByText(/REFUSED · 3 Corpus Games/i)).toBeVisible();
     await expect(page.locator('main').getByText(/OBSERVED CORRIDORS ONLY/i)).toBeVisible();
+    await page.waitForTimeout(250);
     await page.screenshot({ path: 'test-results/desktop-summit-refused.png', fullPage: false });
 
     // Switch to Cloud9 VCT (1Hz)
@@ -118,6 +128,7 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.getByRole('tab', { name: /Walk-Forward/i }).click();
     await expect(page.getByText(/Task A — Sentinel Anchor Persistence/i)).toBeVisible();
     await expect(page.getByText(/beta_binomial_networth/i)).toBeVisible();
+    await page.waitForTimeout(250);
     await page.screenshot({ path: 'test-results/desktop-audit-walkforward.png', fullPage: false });
 
     await page.getByRole('tab', { name: /Killed Hypotheses/i }).click();
@@ -140,7 +151,7 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Mobile 390x844: Zero horizontal overflow on Landing (/) and Brief (/brief), bottom 4-tab dock', async ({
+  test('Mobile 390x844: Zero horizontal overflow on Landing (/) and Brief (/brief), interactive map tap readout, bottom dock', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -160,9 +171,13 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await expect(mobileNav).toBeVisible();
     await page.screenshot({ path: 'test-results/mobile-landing-390.png', fullPage: false });
 
-    // Tap Brief on bottom thumb dock -> verify /brief zero overflow
+    // Tap Brief on bottom thumb dock -> verify /brief zero overflow & interactive map tap readout
     await mobileNav.getByRole('button', { name: 'Brief' }).click();
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
+    await page.waitForTimeout(300);
+    await page.locator('main svg.cad-svg g.cad-hit-target').first().click();
+    await expect(page.getByRole('button', { name: 'Clear' })).toBeVisible();
+
     const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(briefOverflowX).toBeLessThanOrEqual(1);
     await page.screenshot({ path: 'test-results/mobile-hero-390.png', fullPage: false });
@@ -181,7 +196,6 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     const a4Pdf = await page.pdf({ format: 'A4', landscape: true, printBackground: true });
     const letterPdf = await page.pdf({ format: 'Letter', landscape: true, printBackground: true });
 
-    // Count /Type /Page objects inside PDF bytes (exact page count === 1!)
     const decoder = new TextDecoder('latin1');
     const countPages = (buf: Uint8Array) => (decoder.decode(buf).match(/\/Type\s*\/Page\b/g) ?? []).length;
     expect(countPages(a4Pdf)).toBe(1);

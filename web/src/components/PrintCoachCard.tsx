@@ -6,6 +6,7 @@ import type {
   TeamMapBrief,
 } from '../types/schema';
 import { BlueprintCanvas } from './BlueprintCanvas';
+import { formatAbility, formatAgentName, formatCredBand } from '../lib/valorant';
 
 interface PrintCoachCardProps {
   team: TeamBriefData;
@@ -75,7 +76,7 @@ export function PrintCoachCard({ team, brief, cad, precedent, manifest }: PrintC
               {c1 && (
                 <div className="print-card">
                   <div className="flex justify-between font-mono-num text-[11px] font-bold text-[#0369a1]">
-                    <span>01 · BUY-PHASE SENTINEL ANCHOR</span>
+                    <span>01 · BUY-PHASE SENTINEL ANCHOR (0:30)</span>
                     <span>
                       {c1.primary_site_label} {c1.primary_pct}% ({c1.primary_count}/{c1.anchor_rounds})
                     </span>
@@ -101,18 +102,22 @@ export function PrintCoachCard({ team, brief, cad, precedent, manifest }: PrintC
               {c2 && (
                 <div className="print-card">
                   <div className="font-mono-num text-[11px] font-bold text-[#c2410c]">
-                    02 · 0-20S CALIBRATED AIM CORRIDORS
+                    02 · 0-20S CALIBRATED AIM CORRIDORS (1:40-1:20)
                   </div>
-                  {c2.corridors.slice(0, 2).map((cor) => (
-                    <p key={cor.ability} className="mt-0.5 text-[11px] text-[#1e293b]">
-                      <strong>{cor.ability}</strong> ({cor.origin_sector}, n={cor.cast_count}) · {cor.p25_m}-{cor.p75_m}m
-                      {cor.cv_mae_m != null ? ` · CV ±${cor.cv_mae_m}m` : ' · Aim ray only'} ·{' '}
-                      {cor.kinematic_tag.replace(/_/g, ' ')}
-                    </p>
-                  ))}
+                  {c2.corridors.slice(0, 2).map((cor) => {
+                    const meta = formatAbility(cor.ability);
+                    return (
+                      <p key={cor.ability} className="mt-0.5 text-[11px] text-[#1e293b]">
+                        <strong>{meta.name}</strong> ({meta.agent} · {cor.origin_sector}, n={cor.cast_count}) · {cor.p25_m}-{cor.p75_m}m
+                        {cor.cv_mae_m != null ? ` · CV ±${cor.cv_mae_m}m` : ' · Aim ray only'} ·{' '}
+                        {cor.kinematic_tag.replace(/_/g, ' ')}
+                      </p>
+                    );
+                  })}
                   {c2.refused_overlays.length > 0 && (
                     <p className="mt-0.5 text-[10px] text-[#475569]">
-                      Overlay-decoupled refused: {c2.refused_overlays.map((x) => x.ability).join(', ')} (origin only; landing withheld).
+                      Overlay-decoupled refused:{' '}
+                      {c2.refused_overlays.map((x) => formatAbility(x.ability).name).join(', ')} (origin only; landing withheld).
                     </p>
                   )}
                 </div>
@@ -121,19 +126,26 @@ export function PrintCoachCard({ team, brief, cad, precedent, manifest }: PrintC
               {c3 && (
                 <div className="print-card">
                   <div className="flex justify-between font-mono-num text-[11px] font-bold text-[#c2410c]">
-                    <span>03 · OPERATOR TRIGGER &amp; 0-20S WINDOW</span>
-                    <span>{(c3.networth_curve[3]?.rate_pct ?? 0).toFixed(1)}% at $35k+</span>
+                    <span>03 · OPERATOR TRIGGER (4,700¤) &amp; 0-20S WINDOW</span>
+                    <span>{(c3.networth_curve[3]?.rate_pct ?? 0).toFixed(1)}% at 35k+¤</span>
                   </div>
                   <p className="mt-0.5 text-[11px] text-[#1e293b]">
                     Buyers:{' '}
                     {c3.team_carriers
                       .slice(0, 3)
-                      .map((p) => `${p.player} (${p.agent} ${p.operator_rounds} Op/${p.outlaw_rounds} Outlaw)`)
+                      .map(
+                        (p) =>
+                          `${p.player} (${formatAgentName(p.agent)} ${p.operator_rounds} Op/${p.outlaw_rounds} Outlaw)`
+                      )
                       .join(' · ')}
                   </p>
                   <p className="mt-0.5 text-[10px] text-[#475569]">
-                    NetWorth: {c3.networth_curve.map((b) => `${b.band} ${b.rate_pct}%`).join(' | ')} · 0-20s Op Swing:{' '}
-                    {sw.early_kill_0_20s.def_wr_pct}% → {sw.denied_0_20s.def_wr_pct}% → {sw.punished_0_25s.def_wr_pct}%.
+                    Economy:{' '}
+                    {c3.networth_curve
+                      .map((b) => `${formatCredBand(b.band).shortCred} ${b.rate_pct}%`)
+                      .join(' | ')}{' '}
+                    · 0-20s Op Swing: {sw.early_kill_0_20s.def_wr_pct}% → {sw.denied_0_20s.def_wr_pct}% →{' '}
+                    {sw.punished_0_25s.def_wr_pct}%.
                   </p>
                 </div>
               )}
