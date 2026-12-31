@@ -58,6 +58,7 @@ export function PrintCoachCard({ team, brief, cad, precedent, manifest }: PrintC
             showLayer1={true}
             showLayer2={true}
             compact={true}
+            instanceKey="print-card"
           />
         </div>
 

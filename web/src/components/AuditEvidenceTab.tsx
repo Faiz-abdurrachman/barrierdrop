@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, FileWarning, ShieldCheck } from 'lucide-react';
 import type { AuditMetricsData, LeaguePrecedentData } from '../types/schema';
+import { playSfx } from '../lib/sfx';
 
 interface AuditEvidenceTabProps {
   audit: AuditMetricsData;
@@ -18,78 +19,107 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
   const igf = audit.hygiene.in_grid_false_audit;
 
   return (
-    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-      {/* 4 Clean Sub-Tabs inside 1 Obsidian Container (zero vertical table soup!) */}
-      <div
-        role="tablist"
-        aria-label="Audit evidence sections"
-        className="flex flex-wrap border-b border-[var(--border-hairline)] px-2 pt-2"
-      >
-        {(
-          [
-            ['physics', 'Physics Contract'],
-            ['hygiene', 'Telemetry Hygiene'],
-            ['walkforward', `${wf.expanding_folds}-Fold Walk-Forward`],
-            ['killed', 'Killed Hypotheses & License'],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            role="tab"
-            type="button"
-            aria-selected={subTab === id}
-            onClick={() => setSubTab(id)}
-            className={`min-h-[44px] border-b-2 px-4 text-xs font-semibold ${
-              subTab === id
-                ? 'border-[var(--accent-cyan)] text-[var(--accent-cyan)]'
-                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+    <div className="space-y-4">
+      {/* TACTICAL NAVY AUDIT LAB HEADER & 4-TAB BAR */}
+      <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)]">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-dark)] px-4 py-3.5 md:px-5">
+          <div>
+            <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--c9-cyan)]">
+              AUDIT LAB // DETERMINISTIC PROOF LEDGER
+            </div>
+            <h1 className="font-display mt-0.5 text-3xl font-extrabold uppercase leading-none text-[var(--light-text)] md:text-4xl">
+              Physics Contract, Hygiene &amp; {wf.expanding_folds}-Fold Validation
+            </h1>
+          </div>
+          <div className="font-mono-num text-[11px] text-[var(--light-muted)]">
+            {audit.corpus.raw_val_series} raw → {audit.corpus.valid_series_processed} valid series ·{' '}
+            {audit.corpus.valid_finished_games.toLocaleString()}g · {audit.corpus.valid_rounds_parsed.toLocaleString()} rounds
+          </div>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Audit evidence sections"
+          className="flex flex-wrap gap-1 px-2 pt-1 md:px-4"
+        >
+          {(
+            [
+              ['physics', 'Physics Contract'],
+              ['hygiene', 'Telemetry Hygiene'],
+              ['walkforward', `${wf.expanding_folds}-Fold Walk-Forward`],
+              ['killed', 'Killed Hypotheses & License'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              role="tab"
+              type="button"
+              aria-selected={subTab === id}
+              onClick={() => {
+                playSfx('click');
+                setSubTab(id);
+              }}
+              className={`min-h-[44px] border-b-2 px-4 font-mono-num text-xs font-bold uppercase tracking-wider ${
+                subTab === id
+                  ? 'border-[var(--signal-crimson)] bg-[var(--ink-navy)] text-[var(--light-text)]'
+                  : 'border-transparent text-[var(--light-muted)] hover:text-[var(--light-text)]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="p-4 md:p-5">
+      {/* WARM BONE PAPER EDITORIAL REPORT BODY */}
+      <div className="chamfer-md border-2 border-[var(--ink-navy)] bg-[var(--bone-paper)] p-4 text-[var(--ink-text)] md:p-6">
         {/* SUB-TAB 1: 4-CLASS PHYSICS HONESTY CONTRACT */}
         {subTab === 'physics' && (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">5Hz Class-A Hits</div>
-                <div className="mt-1 font-mono-num text-xl font-bold text-[var(--text-primary)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  5Hz Class-A Hits
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
                   {audit.physics.total_verified_class_a_hits.toLocaleString()}
                 </div>
               </div>
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">Weighted Aim Angle</div>
-                <div className="mt-1 font-mono-num text-xl font-bold text-[var(--accent-cyan)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Weighted Aim Angle
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--c9-cyan-dark)]">
                   {audit.physics.weighted_med_angle_deg}°
                 </div>
               </div>
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">5-Fold GroupKFold MAE</div>
-                <div className="mt-1 font-mono-num text-xl font-bold text-[var(--accent-amber)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  5-Fold GroupKFold MAE
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--signal-crimson-dark)]">
                   ±{audit.physics.weighted_cv_mae_m}m
                 </div>
               </div>
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">Harbor high-tide</div>
-                <div className="mt-1 font-mono-num text-sm font-bold text-[var(--text-primary)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Harbor high-tide
+                </div>
+                <div className="mt-1.5 font-mono-num text-xs font-bold text-[var(--ink-text)]">
                   {audit.physics.high_tide_ray_verification.class} (
                   {audit.physics.high_tide_ray_verification.med_speed_cm_s} cm/s)
                 </div>
               </div>
             </div>
 
-            <div>
-              <h3 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-[var(--accent-cyan)]">
+            <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4">
+              <h3 className="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
                 Class A — Verified Ballistic Aim Corridors (5-Fold Series-Grouped CV)
               </h3>
-              <div className="mt-2 overflow-x-auto">
+              <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left font-mono-num text-xs">
                   <thead>
-                    <tr className="border-b border-[var(--border-hairline)] text-[var(--text-muted)]">
+                    <tr className="border-b-2 border-[var(--ink-navy)] text-[11px] uppercase text-[var(--ink-muted)]">
                       <th className="py-2 pr-3">Ability</th>
                       <th className="py-2 pr-3">Agent</th>
                       <th className="py-2 pr-3 text-right">Matched Hits</th>
@@ -100,19 +130,25 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                       <th className="py-2 text-right">Band Hit %</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border-hairline)] text-[var(--text-secondary)]">
+                  <tbody className="divide-y divide-[var(--border-bone)] text-[var(--ink-secondary)]">
                     {audit.physics.class_a_table.map((row) => (
-                      <tr key={row.ability}>
-                        <td className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{row.ability}</td>
+                      <tr key={row.ability} className="hover:bg-[var(--bone-inset)]/60">
+                        <td className="py-2 pr-3 font-bold text-[var(--ink-text)]">{row.ability}</td>
                         <td className="py-2 pr-3">{row.agent}</td>
                         <td className="py-2 pr-3 text-right">{row.n_matched.toLocaleString()}</td>
-                        <td className="py-2 pr-3 text-right text-[var(--accent-cyan)]">{row.med_cos.toFixed(4)}</td>
+                        <td className="py-2 pr-3 text-right font-semibold text-[var(--c9-cyan-dark)]">
+                          {row.med_cos.toFixed(4)}
+                        </td>
                         <td className="py-2 pr-3 text-right">{row.med_angle_deg}°</td>
                         <td className="py-2 pr-3 text-right">
                           {row.p25_m}-{row.p75_m}m
                         </td>
-                        <td className="py-2 pr-3 text-right text-[var(--accent-amber)]">±{row.cv_mae_m}m</td>
-                        <td className="py-2 text-right">{row.cv_band_containment_pct}%</td>
+                        <td className="py-2 pr-3 text-right font-bold text-[var(--signal-crimson-dark)]">
+                          ±{row.cv_mae_m}m
+                        </td>
+                        <td className="py-2 text-right font-semibold text-[var(--ink-text)]">
+                          {row.cv_band_containment_pct}%
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -120,14 +156,19 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
               </div>
             </div>
 
-            <div>
-              <h3 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
-                Class D — Overlay-Decoupled Abilities Explicitly Refused (Landing Zones Withheld)
-              </h3>
-              <div className="mt-2 overflow-x-auto">
+            <div className="border-2 border-[var(--signal-crimson)] bg-[var(--bone-card)] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+                  Class D — Overlay-Decoupled Abilities Explicitly Refused (Landing Zones Withheld)
+                </h3>
+                <span className="hazard-stripe-crimson border border-[var(--signal-crimson)] px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[var(--signal-crimson-dark)]">
+                  ZERO FAKE LANDINGS
+                </span>
+              </div>
+              <div className="mt-3 overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left font-mono-num text-xs">
                   <thead>
-                    <tr className="border-b border-[var(--border-hairline)] text-[var(--text-muted)]">
+                    <tr className="border-b-2 border-[var(--signal-crimson)] text-[11px] uppercase text-[var(--ink-muted)]">
                       <th className="py-2 pr-3">Ability</th>
                       <th className="py-2 pr-3">Agent</th>
                       <th className="py-2 pr-3 text-right">Casts</th>
@@ -136,15 +177,15 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                       <th className="py-2">Physical Refusal Rationale</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border-hairline)] text-[var(--text-secondary)]">
+                  <tbody className="divide-y divide-[var(--border-bone)] text-[var(--ink-secondary)]">
                     {audit.physics.class_d_refused_table.slice(0, 8).map((row) => (
-                      <tr key={row.ability}>
-                        <td className="py-2 pr-3 font-semibold text-[var(--text-primary)]">{row.ability}</td>
+                      <tr key={row.ability} className="hover:bg-[var(--bone-inset)]/60">
+                        <td className="py-2 pr-3 font-bold text-[var(--ink-text)]">{row.ability}</td>
                         <td className="py-2 pr-3">{row.agent}</td>
                         <td className="py-2 pr-3 text-right">{row.total_casts.toLocaleString()}</td>
                         <td className="py-2 pr-3 text-right">{row.med_speed_cm_s} cm/s</td>
                         <td className="py-2 pr-3 text-right">{row.zero_speed_pct}%</td>
-                        <td className="py-2 font-sans text-xs text-[var(--text-muted)]">{row.refusal_note}</td>
+                        <td className="py-2 font-sans text-xs text-[var(--ink-muted)]">{row.refusal_note}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -156,97 +197,119 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
 
         {/* SUB-TAB 2: TELEMETRY HYGIENE & CAD VERIFICATION */}
         {subTab === 'hygiene' && (
-          <div className="space-y-5">
+          <div className="space-y-6">
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">Raw -&gt; Valid Series</div>
-                <div className="mt-1 font-mono-num text-lg font-bold text-[var(--text-primary)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Raw -&gt; Valid Series
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
                   {audit.corpus.raw_val_series} → {audit.corpus.valid_series_processed}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="mt-1 font-mono-num text-[11px] text-[var(--ink-muted)]">
                   {audit.corpus.excluded_invalid_series} invalid excluded
                 </div>
               </div>
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">Valid Games / Rounds</div>
-                <div className="mt-1 font-mono-num text-lg font-bold text-[var(--accent-cyan)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Valid Games / Rounds
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--c9-cyan-dark)]">
                   {audit.corpus.valid_finished_games.toLocaleString()}g /{' '}
                   {audit.corpus.valid_rounds_parsed.toLocaleString()}
                 </div>
               </div>
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">Cadence Separation</div>
-                <div className="mt-1 font-mono-num text-lg font-bold text-[var(--text-primary)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  Cadence Separation
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
                   {audit.corpus.series_5hz} (5Hz) / {audit.corpus.series_1hz} (1Hz)
                 </div>
               </div>
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3">
-                <div className="font-mono-num text-[11px] text-[var(--text-muted)]">in_grid:false Scrubbed</div>
-                <div className="mt-1 font-mono-num text-lg font-bold text-[var(--accent-amber)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
+                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+                  in_grid:false Scrubbed
+                </div>
+                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--signal-crimson-dark)]">
                   {igf.scrubbed_inter_round_reset.toLocaleString()}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
+                <div className="mt-1 font-mono-num text-[11px] text-[var(--ink-muted)]">
                   Kept buy-phase: {igf.kept_active_freezetime_anchor} ({igf.kept_pct}%)
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3.5 text-xs">
-                <h3 className="font-mono-num font-semibold uppercase text-[var(--text-primary)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
+                <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-text)]">
                   8-Guard Hygiene Ledger
                 </h3>
-                <dl className="mt-2.5 space-y-1.5 font-mono-num">
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">Dual-session splits (grid-started-feed)</dt>
-                    <dd className="text-[var(--text-primary)]">{audit.hygiene.dual_session_splits}</dd>
+                <dl className="mt-3 space-y-2 font-mono-num">
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">Dual-session splits (grid-started-feed)</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">{audit.hygiene.dual_session_splits}</dd>
+                  </div>
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">Rolled-back games purged</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">{audit.hygiene.rolled_back_games}</dd>
+                  </div>
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">Merged-game map anomalies isolated</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">{audit.hygiene.merged_game_anomalies}</dd>
+                  </div>
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">Null supplement abilities recovered</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">{audit.hygiene.null_ability_recovered}</dd>
+                  </div>
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">gap_exceeded snapped (nearest frame)</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">
+                      {audit.hygiene.gap_exceeded_snapped.toLocaleString()}
+                    </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">Rolled-back games purged</dt>
-                    <dd className="text-[var(--text-primary)]">{audit.hygiene.rolled_back_games}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">Merged-game map anomalies isolated</dt>
-                    <dd className="text-[var(--text-primary)]">{audit.hygiene.merged_game_anomalies}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">Null supplement abilities recovered</dt>
-                    <dd className="text-[var(--text-primary)]">{audit.hygiene.null_ability_recovered}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">gap_exceeded snapped (nearest frame)</dt>
-                    <dd className="text-[var(--text-primary)]">{audit.hygiene.gap_exceeded_snapped.toLocaleString()}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">gap_exceeded rejected (&gt;500/1200ms)</dt>
-                    <dd className="text-[var(--text-primary)]">{audit.hygiene.gap_exceeded_rejected.toLocaleString()}</dd>
+                    <dt className="text-[var(--ink-muted)]">gap_exceeded rejected (&gt;500/1200ms)</dt>
+                    <dd className="font-bold text-[var(--signal-crimson-dark)]">
+                      {audit.hygiene.gap_exceeded_rejected.toLocaleString()}
+                    </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3.5 text-xs">
-                <h3 className="font-mono-num font-semibold uppercase text-[var(--text-primary)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
+                <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-text)]">
                   13-Map valorant-api CAD Verification
                 </h3>
-                <div className="mt-2 max-h-52 overflow-y-auto">
+                <div className="mt-3 max-h-60 overflow-y-auto">
                   <table className="w-full border-collapse font-mono-num text-[11px]">
                     <thead>
-                      <tr className="border-b border-[var(--border-hairline)] text-[var(--text-muted)]">
-                        <th className="py-1 text-left">Map</th>
-                        <th className="py-1 text-right">Games</th>
-                        <th className="py-1 text-right">Mode</th>
-                        <th className="py-1 text-right">Max Anchor Drift</th>
+                      <tr className="border-b-2 border-[var(--ink-navy)] text-[var(--ink-muted)]">
+                        <th className="py-1.5 text-left">Map</th>
+                        <th className="py-1.5 text-right">Games</th>
+                        <th className="py-1.5 text-right">Mode</th>
+                        <th className="py-1.5 text-right">Max Anchor Drift</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--border-hairline)] text-[var(--text-secondary)]">
+                    <tbody className="divide-y divide-[var(--border-bone)] text-[var(--ink-secondary)]">
                       {audit.cad_verification.map((c) => (
                         <tr key={c.map_name}>
-                          <td className="py-1 font-semibold text-[var(--text-primary)]">{c.map_name}</td>
-                          <td className="py-1 text-right">{c.valid_games}</td>
-                          <td className="py-1 text-right">
-                            {c.observed_only ? 'OBSERVED_ONLY' : '60CM_MANHATTAN'}
+                          <td className="py-1.5 font-bold uppercase text-[var(--ink-text)]">{c.map_name}</td>
+                          <td className="py-1.5 text-right">{c.valid_games}</td>
+                          <td className="py-1.5 text-right">
+                            <span
+                              className={
+                                c.observed_only
+                                  ? 'font-bold text-[var(--signal-crimson-dark)]'
+                                  : 'text-[var(--c9-cyan-dark)]'
+                              }
+                            >
+                              {c.observed_only ? 'OBSERVED_ONLY' : '60CM_MANHATTAN'}
+                            </span>
                           </td>
-                          <td className="py-1 text-right">{c.max_centroid_error_m.toFixed(2)}m</td>
+                          <td className="py-1.5 text-right font-semibold text-[var(--ink-text)]">
+                            {c.max_centroid_error_m.toFixed(2)}m
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -260,54 +323,56 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         {/* SUB-TAB 3: 717-FOLD EXPANDING WALK-FORWARD + 2026-02-28 HOLDOUT */}
         {subTab === 'walkforward' && (
           <div className="space-y-5">
-            <div className="rounded border border-[var(--accent-cyan)]/40 bg-[var(--bg-inset)] px-4 py-3 text-xs text-[var(--text-secondary)]">
-              <div className="font-mono-num font-semibold text-[var(--accent-cyan)]">
+            <div className="border-l-4 border-[var(--c9-cyan-dark)] bg-[var(--bone-card)] px-4 py-3 text-xs text-[var(--ink-secondary)]">
+              <div className="font-mono-num font-bold uppercase text-[var(--c9-cyan-dark)]">
                 {wf.expanding_folds} Chronological Folds · {wf.holdout_cutoff_date} Future Holdout ({wf.holdout_train_series} train → {wf.holdout_test_series} test)
               </div>
-              <p className="mt-1">
+              <p className="mt-1 leading-relaxed">
                 I trained priors strictly on earlier matches across {wf.expanding_folds} expanding chronological series folds (after {wf.burn_in_series}-series burn-in) and evaluated {wf.holdout_test_series} unseen 2026 series after {wf.holdout_cutoff_date}.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {/* Task A */}
-              <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-4 text-xs">
-                <h3 className="font-mono-num font-semibold uppercase text-[var(--accent-cyan)]">
+              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
+                <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
                   Task A — Sentinel Anchor Persistence (Dirichlet-Multinomial)
                 </h3>
-                <dl className="mt-2.5 space-y-1.5 font-mono-num">
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">Expanding Model Brier (n={exp.task_a_sentinel_overall.n_rounds})</dt>
-                    <dd className="font-bold text-[var(--text-primary)]">{exp.task_a_sentinel_overall.brier_model}</dd>
+                <dl className="mt-3 space-y-2 font-mono-num">
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">Expanding Model Brier (n={exp.task_a_sentinel_overall.n_rounds})</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">{exp.task_a_sentinel_overall.brier_model}</dd>
                   </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">League-Prior Baseline Brier</dt>
-                    <dd className="text-[var(--text-secondary)]">{exp.task_a_sentinel_overall.brier_league_prior}</dd>
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">League-Prior Baseline Brier</dt>
+                    <dd className="text-[var(--ink-secondary)]">{exp.task_a_sentinel_overall.brier_league_prior}</dd>
                   </div>
-                  <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">Top-1 Accuracy vs Uniform</dt>
-                    <dd className="text-[var(--accent-cyan)]">
+                  <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                    <dt className="text-[var(--ink-muted)]">Top-1 Accuracy vs Uniform</dt>
+                    <dd className="font-bold text-[var(--c9-cyan-dark)]">
                       {exp.task_a_sentinel_overall.top1_acc_pct}% vs {exp.task_a_sentinel_overall.uniform_acc_pct}%
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[var(--text-muted)]">{wf.holdout_cutoff_date} Holdout Top-1</dt>
-                    <dd className="text-[var(--text-primary)]">
+                    <dt className="text-[var(--ink-muted)]">{wf.holdout_cutoff_date} Holdout Top-1</dt>
+                    <dd className="font-bold text-[var(--ink-text)]">
                       {hold.task_a_sentinel.top1_acc_pct}% (Brier {hold.task_a_sentinel.brier_model})
                     </dd>
                   </div>
                 </dl>
 
-                <div className="mt-3 border-t border-[var(--border-hairline)] pt-2.5">
-                  <div className="font-mono-num text-[10px] uppercase text-[var(--text-muted)]">
+                <div className="mt-4 border-t border-[var(--border-bone)] pt-3">
+                  <div className="font-mono-num text-[10px] font-bold uppercase text-[var(--ink-muted)]">
                     Stratified by Prior Team Games (Empirically Grounds LOW vs HIGH FILM)
                   </div>
-                  <div className="mt-1.5 grid grid-cols-3 gap-2 font-mono-num text-[11px]">
+                  <div className="mt-2 grid grid-cols-3 gap-2 font-mono-num text-[11px]">
                     {Object.entries(exp.task_a_by_prior_games).map(([bucket, m]) => (
-                      <div key={bucket} className="rounded border border-[var(--border-hairline)] p-2">
-                        <div className="text-[var(--text-muted)]">Prior {bucket}g</div>
-                        <div className="mt-0.5 font-bold text-[var(--text-primary)]">{m.top1_acc_pct ?? 0}%</div>
-                        <div className="text-[10px] text-[var(--text-muted)]">BS {m.brier_model ?? 0}</div>
+                      <div key={bucket} className="border border-[var(--border-bone)] bg-[var(--bone-inset)] p-2.5">
+                        <div className="text-[var(--ink-muted)]">Prior {bucket}g</div>
+                        <div className="font-display mt-0.5 text-2xl font-extrabold leading-none text-[var(--ink-text)]">
+                          {m.top1_acc_pct ?? 0}%
+                        </div>
+                        <div className="mt-0.5 text-[10px] text-[var(--ink-muted)]">BS {m.brier_model ?? 0}</div>
                       </div>
                     ))}
                   </div>
@@ -316,67 +381,67 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
 
               {/* Task B & Task C */}
               <div className="space-y-4">
-                <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-4 text-xs">
-                  <h3 className="font-mono-num font-semibold uppercase text-[var(--accent-amber)]">
+                <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
+                  <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
                     Task B — Operator Buy-Trigger Calibration (Auto-Gated ECE &lt;= 0.03)
                   </h3>
-                  <dl className="mt-2.5 space-y-1.5 font-mono-num">
-                    <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">Active Calibrated Model</dt>
-                      <dd className="font-bold text-[var(--accent-cyan)]">
+                  <dl className="mt-3 space-y-2 font-mono-num">
+                    <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                      <dt className="text-[var(--ink-muted)]">Active Calibrated Model</dt>
+                      <dd className="font-bold text-[var(--c9-cyan-dark)]">
                         {exp.task_b_op_overall.active_production_model} (ECE {exp.task_b_op_overall.ece_10bin_beta_binomial})
                       </dd>
                     </div>
-                    <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">Beta-Binomial vs League NW Brier</dt>
-                      <dd className="text-[var(--text-primary)]">
+                    <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                      <dt className="text-[var(--ink-muted)]">Beta-Binomial vs League NW Brier</dt>
+                      <dd className="font-bold text-[var(--ink-text)]">
                         {exp.task_b_op_overall.brier_beta_binomial} vs {exp.task_b_op_overall.brier_league_networth}
                       </dd>
                     </div>
-                    <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">L2 Logistic Benchmark (Auto-Gated)</dt>
-                      <dd className="text-[var(--text-secondary)]">
+                    <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                      <dt className="text-[var(--ink-muted)]">L2 Logistic Benchmark (Auto-Gated)</dt>
+                      <dd className="text-[var(--ink-secondary)]">
                         BS {exp.task_b_op_overall.brier_logistic} · AUC {exp.task_b_op_overall.roc_auc_logistic} · ECE {exp.task_b_op_overall.ece_10bin_logistic} (&gt;0.03)
                       </dd>
                     </div>
-                    <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">Brier Skill Score (vs Clim / vs NW)</dt>
-                      <dd className="text-[var(--text-primary)]">
+                    <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                      <dt className="text-[var(--ink-muted)]">Brier Skill Score (vs Clim / vs NW)</dt>
+                      <dd className="font-bold text-[var(--ink-text)]">
                         +{exp.task_b_op_overall.bss_vs_climatology} / +{exp.task_b_op_overall.bss_vs_league_networth}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">{wf.holdout_cutoff_date} Holdout ({hold.task_b_op.active_production_model})</dt>
-                      <dd className="text-[var(--text-secondary)]">
+                      <dt className="text-[var(--ink-muted)]">{wf.holdout_cutoff_date} Holdout ({hold.task_b_op.active_production_model})</dt>
+                      <dd className="text-[var(--ink-secondary)]">
                         AUC {hold.task_b_op.roc_auc_logistic} · Log ECE {hold.task_b_op.ece_10bin_logistic}
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-2 border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--text-muted)]">
+                  <p className="mt-3 border-t border-[var(--border-bone)] pt-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
                     The automated ECE &lt;= 0.03 kill-switch caught linear-logit tail overconfidence (0.0358 as Op rate plateaus at 58.1% above $35k) and promoted Beta-Binomial NetWorth (ECE 0.0187) without post-hoc holdout peeking.
                   </p>
                 </div>
 
-                <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-4 text-xs">
-                  <h3 className="font-mono-num font-semibold uppercase text-[var(--text-primary)]">
+                <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
+                  <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-text)]">
                     Task C — 5Hz Corridor Causal [P25..P75] Containment
                   </h3>
-                  <dl className="mt-2 space-y-1.5 font-mono-num">
-                    <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">Evaluated 5Hz Hits</dt>
-                      <dd className="text-[var(--text-primary)]">
+                  <dl className="mt-3 space-y-2 font-mono-num">
+                    <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                      <dt className="text-[var(--ink-muted)]">Evaluated 5Hz Hits</dt>
+                      <dd className="font-bold text-[var(--ink-text)]">
                         {exp.task_c_corridor_5hz.n_hits_evaluated.toLocaleString()}
                       </dd>
                     </div>
-                    <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">Out-of-Sample Angle / MAE</dt>
-                      <dd className="text-[var(--text-primary)]">
+                    <div className="flex justify-between border-b border-[var(--border-bone)] pb-1.5">
+                      <dt className="text-[var(--ink-muted)]">Out-of-Sample Angle / MAE</dt>
+                      <dd className="font-bold text-[var(--ink-text)]">
                         {exp.task_c_corridor_5hz.med_angle_deg}° / ±{exp.task_c_corridor_5hz.mae_m}m
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-[var(--text-muted)]">[P25..P75] Containment (Nominal 50%)</dt>
-                      <dd className="font-bold text-[var(--accent-cyan)]">
+                      <dt className="text-[var(--ink-muted)]">[P25..P75] Containment (Nominal 50%)</dt>
+                      <dd className="font-bold text-[var(--c9-cyan-dark)]">
                         {exp.task_c_corridor_5hz.p25_p75_containment_pct}%
                       </dd>
                     </div>
@@ -391,26 +456,26 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         {subTab === 'killed' && (
           <div className="space-y-5">
             <div>
-              <h3 className="font-mono-num text-xs font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
+              <h3 className="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
                 Empirical Falsification Ledger (Hypotheses Killed Before Shipping)
               </h3>
-              <div className="mt-2.5 space-y-2.5">
+              <div className="mt-3 space-y-2.5">
                 {audit.killed_hypotheses.map((kh) => (
                   <div
                     key={kh.id}
-                    className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3.5 text-xs"
+                    className="border-l-4 border-[var(--signal-crimson)] bg-[var(--bone-card)] p-4 text-xs shadow-2xs"
                   >
-                    <div className="flex items-center gap-2 font-mono-num font-semibold text-[var(--accent-amber)]">
-                      <FileWarning className="h-3.5 w-3.5 shrink-0" />
+                    <div className="flex items-center gap-2 font-mono-num font-bold text-[var(--signal-crimson-dark)]">
+                      <FileWarning className="h-4 w-4 shrink-0" />
                       <span>
                         {kh.id} · {kh.hypothesis}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[var(--text-secondary)]">
-                      <strong className="text-[var(--text-primary)]">Evidence:</strong> {kh.empirical_result}
+                    <p className="mt-1.5 text-[var(--ink-secondary)]">
+                      <strong className="text-[var(--ink-text)]">Evidence:</strong> {kh.empirical_result}
                     </p>
-                    <p className="mt-1 text-[var(--text-muted)]">
-                      <strong className="text-[var(--text-secondary)]">Action:</strong> {kh.action_taken}
+                    <p className="mt-1 text-[var(--ink-muted)]">
+                      <strong className="text-[var(--ink-secondary)]">Action:</strong> {kh.action_taken}
                     </p>
                   </div>
                 ))}
@@ -418,29 +483,29 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             </div>
 
             {/* Causal De-Biasing Transparency Card */}
-            <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-inset)] p-3.5 text-xs space-y-1.5">
-              <div className="font-mono-num font-semibold text-[var(--text-primary)]">
+            <div className="space-y-2 border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
+              <div className="font-mono-num font-bold uppercase text-[var(--ink-text)]">
                 Causal De-Biasing Transparency (Anti-Collider &amp; Exposure-Window Audit)
               </div>
-              <p className="text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-primary)]">Card 01 Collider Split:</strong> Intent-to-treat All-FB first-contact away from Sentinel anchor is flat (
+              <p className="leading-relaxed text-[var(--ink-secondary)]">
+                <strong className="text-[var(--ink-text)]">Card 01 Collider Split:</strong> Intent-to-treat All-FB first-contact away from Sentinel anchor is flat (
                 {precedent.avoid_sentinel.all_fb_first_contact_all.delta_pp >= 0 ? '+' : ''}
                 {precedent.avoid_sentinel.all_fb_first_contact_all.delta_pp} pp, p=
                 {precedent.avoid_sentinel.all_fb_first_contact_all.p_value}, n=
                 {precedent.avoid_sentinel.all_fb_first_contact_all.arm_a_n +
                   precedent.avoid_sentinel.all_fb_first_contact_all.arm_b_n}
                 ); the{' '}
-                <strong>
+                <strong className="text-[var(--ink-text)]">
                   +{precedent.avoid_sentinel.planted_all.delta_pp} pp
                 </strong>{' '}
                 lift (p={precedent.avoid_sentinel.planted_all.p_value}; 3-site +
                 {precedent.avoid_sentinel.planted_3site.delta_pp} pp) is strictly conditional post-plant conversion once planted &gt;20m away.
               </p>
-              <p className="text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-primary)]">Card 03 Exposure-Window Caveat:</strong> Pre-first-kill &gt;=3 anti-Op util while 5v5 alive drops naive raw{' '}
+              <p className="leading-relaxed text-[var(--ink-secondary)]">
+                <strong className="text-[var(--ink-text)]">Card 03 Exposure-Window Caveat:</strong> Pre-first-kill &gt;=3 anti-Op util while 5v5 alive drops naive raw{' '}
                 {precedent.operator_economy.anti_op_unconditioned_raw.delta_pp >= 0 ? '+' : ''}
                 {precedent.operator_economy.anti_op_unconditioned_raw.delta_pp} pp to{' '}
-                <strong>
+                <strong className="text-[var(--ink-text)]">
                   {precedent.operator_economy.anti_op_pre_first_kill.delta_pp >= 0 ? '+' : ''}
                   {precedent.operator_economy.anti_op_pre_first_kill.delta_pp} pp
                 </strong>{' '}
@@ -450,30 +515,30 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             </div>
 
             {/* GRID License & Security Compliance Attestation */}
-            <div className="rounded border border-[var(--accent-cyan)]/40 bg-[var(--bg-inset)] p-4 text-xs">
-              <div className="flex items-center gap-2 font-mono-num font-semibold text-[var(--accent-cyan)]">
+            <div className="border-2 border-[var(--ink-navy)] bg-[var(--ink-navy)] p-4 text-xs text-[var(--light-text)]">
+              <div className="flex items-center gap-2 font-mono-num font-bold uppercase text-[var(--c9-cyan)]">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>GRID LICENSE.md §4(b) &amp; §6 + Browser Security Attestation</span>
               </div>
-              <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
                   <span>Raw GRID files committed: {audit.license_attestation.raw_grid_files_committed}</span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+                <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
                   <span>Riot minimap PNGs used: {audit.license_attestation.riot_minimap_pngs_used}</span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+                <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
                   <span>Public team scope: {audit.license_attestation.public_teams_cap_mode}</span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-cyan)]" />
+                <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
                   <span>Strict CSP + Trusted Types + zero raw HTML injection</span>
                 </div>
               </div>
-              <p className="mt-2.5 border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--text-muted)]">
+              <p className="mt-3 border-t border-[var(--border-dark)] pt-2 text-[11px] text-[var(--light-muted)]">
                 {audit.license_attestation.starter_data_hackathon_only_notice}
               </p>
             </div>

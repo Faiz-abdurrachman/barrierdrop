@@ -1,6 +1,6 @@
 {
   "name": "barrierdrop-web",
-  "version": "2.2.0",
+  "version": "2.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,8 +12,9 @@
     "verify": "npm run typecheck && npm run build && npm run test:e2e"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.2",
     "@fontsource/jetbrains-mono": "^5.2.5",
-    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@fontsource/space-grotesk": "^6.0.2",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

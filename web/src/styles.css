@@ -1,36 +1,58 @@
 @import "tailwindcss";
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
 
 :root {
-  --bg-canvas: #0b0e14;
-  --bg-surface: #111622;
-  --bg-inset: #080b10;
-  --border-hairline: #1e293b;
-  --border-strong: #334155;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-cyan: #38bdf8;
-  --accent-cyan-soft: rgba(56, 189, 248, 0.14);
-  --accent-amber: #f97316;
-  --accent-amber-soft: rgba(249, 115, 22, 0.14);
+  /* Dual-Material VALORANT Kinetic Editorial x Riot Forge Tokens */
+  --ink-navy: #0f1923;
+  --ink-navy-elev: #162332;
+  --ink-navy-deep: #091017;
+  --bone-paper: #ece8e1;
+  --bone-card: #f6f3ed;
+  --bone-inset: #e2ddd4;
 
-  /* CAD SVG theme tokens (swapped automatically in @media print!) */
-  --cad-ground: #0b0e14;
-  --cad-floor: #111622;
-  --cad-wall: #334155;
-  --cad-pillar: #080b10;
-  --cad-hatch: #1e293b;
-  --cad-site-fill: rgba(56, 189, 248, 0.1);
-  --cad-site-stroke: #38bdf8;
-  --cad-label: #94a3b8;
-  --cad-site-label: #f1f5f9;
+  --ink-text: #0f1923;
+  --ink-secondary: #2a3746;
+  --ink-muted: #526173;
+
+  --light-text: #ece8e1;
+  --light-secondary: #b9c6d4;
+  --light-muted: #7f92a6;
+
+  --border-dark: rgba(236, 232, 225, 0.14);
+  --border-dark-strong: rgba(236, 232, 225, 0.28);
+  --border-bone: rgba(15, 25, 35, 0.18);
+  --border-bone-strong: rgba(15, 25, 35, 0.36);
+
+  --signal-crimson: #ff4655;
+  --signal-crimson-dark: #c82535;
+  --signal-crimson-soft: rgba(255, 70, 85, 0.11);
+
+  --c9-cyan: #00aeef;
+  --c9-cyan-dark: #0077a8;
+  --c9-cyan-soft: rgba(0, 174, 239, 0.14);
+
+  /* CAD SVG War-Table tokens (swapped cleanly to ink-saver paper in @media print) */
+  --cad-ground: #0d1620;
+  --cad-floor: #152230;
+  --cad-wall: #3a4f66;
+  --cad-pillar: #0a121a;
+  --cad-hatch: rgba(255, 70, 85, 0.22);
+  --cad-site-fill: rgba(0, 174, 239, 0.12);
+  --cad-site-stroke: #00aeef;
+  --cad-label: #7f92a6;
+  --cad-site-label: #ece8e1;
+  --cad-corridor-accent: #ff4655;
+  --cad-corridor-fill: rgba(255, 70, 85, 0.18);
 }
 
 * {
@@ -41,10 +63,37 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--ink-navy);
+  color: var(--light-text);
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--signal-crimson);
+  color: var(--bone-paper);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ink-navy-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3c4f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--signal-crimson);
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .font-mono-num {
@@ -52,12 +101,134 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Swiss Obsidian Architectural CAD SVG rules — zero inline styles! */
+/* Signature VALORANT Chamfered Tactical Geometry */
+.chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.chamfer-md {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+/* 51-degree Architectural Band Seam (Dark Tactical Navy -> Warm Bone Paper) */
+.seam-dark-to-bone {
+  position: relative;
+  height: 28px;
+  background-color: var(--ink-navy);
+  overflow: hidden;
+}
+
+.seam-dark-to-bone::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background-color: var(--bone-paper);
+  clip-path: polygon(0 24px, 44% 24px, calc(44% + 22px) 0, 100% 0, 100% 28px, 0 28px);
+}
+
+.seam-dark-to-bone::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 44%;
+  height: 4px;
+  background-color: var(--signal-crimson);
+}
+
+.seam-bone-to-dark {
+  position: relative;
+  height: 28px;
+  background-color: var(--bone-paper);
+  overflow: hidden;
+}
+
+.seam-bone-to-dark::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background-color: var(--ink-navy);
+  clip-path: polygon(0 0, 56% 0, calc(56% + 22px) 24px, 100% 24px, 100% 28px, 0 28px);
+}
+
+.seam-bone-to-dark::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  height: 4px;
+  background-color: var(--c9-cyan);
+}
+
+/* Hazard-Striped Refusal Badge (used strictly for Physics/Sample Refusal gates) */
+.hazard-stripe-crimson {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 70, 85, 0.09),
+    rgba(255, 70, 85, 0.09) 8px,
+    rgba(246, 243, 237, 0.96) 8px,
+    rgba(246, 243, 237, 0.96) 16px
+  );
+}
+
+/* Blueprint drafting grid behind the CAD War-Table */
+.war-table-grid {
+  background-color: var(--cad-ground);
+  background-image:
+    linear-gradient(to right, rgba(236, 232, 225, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 225, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Hero bespoke diorama blending seamlessly into #0F1923 */
+.hero-plate-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ink-navy);
+  border: 1px solid var(--border-dark);
+}
+
+.hero-plate-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Architectural CAD SVG Rules (Zero inline styles, integer px strokes!) */
 .cad-svg {
   width: 100%;
   height: 100%;
   display: block;
-  background-color: var(--cad-ground);
+  background-color: transparent;
+}
+
+.cad-watermark {
+  fill: rgba(236, 232, 225, 0.045);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 68px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.cad-reticle {
+  stroke: rgba(236, 232, 225, 0.25);
+  stroke-width: 2;
+  fill: none;
 }
 
 .cad-floor {
@@ -70,12 +241,12 @@ body {
 .cad-pillar {
   fill: var(--cad-pillar);
   stroke: var(--cad-wall);
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
 .cad-corridor-obs {
-  fill: rgba(148, 163, 184, 0.08);
-  stroke: #475569;
+  fill: rgba(236, 232, 225, 0.06);
+  stroke: #566d85;
   stroke-width: 2;
   stroke-dasharray: 7 5;
 }
@@ -83,16 +254,16 @@ body {
 .cad-site-hull {
   fill: var(--cad-site-fill);
   stroke: var(--cad-site-stroke);
-  stroke-width: 1.8;
+  stroke-width: 2;
   transition: opacity 140ms ease;
 }
 
 .cad-barrier {
   fill: none;
-  stroke: var(--accent-cyan);
-  stroke-width: 2.2;
-  stroke-dasharray: 9 6;
-  opacity: 0.72;
+  stroke: var(--c9-cyan);
+  stroke-width: 3;
+  stroke-dasharray: 10 6;
+  opacity: 0.82;
   transition: opacity 140ms ease;
 }
 
@@ -110,15 +281,16 @@ body {
   stroke: var(--cad-ground);
   stroke-width: 4px;
   paint-order: stroke;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 18px;
-  font-weight: 600;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
   text-anchor: middle;
   pointer-events: none;
 }
 
 .cad-pct-label {
-  fill: var(--accent-cyan);
+  fill: var(--c9-cyan);
   stroke: var(--cad-ground);
   stroke-width: 5px;
   paint-order: stroke;
@@ -128,7 +300,7 @@ body {
   pointer-events: none;
 }
 
-/* Card-linked focus isolation via data-active-rule attribute (zero inline style!) */
+/* Card-linked focus isolation via data-active-rule attribute */
 .cad-layer-1,
 .cad-layer-2 {
   transition: opacity 140ms ease;
@@ -158,73 +330,77 @@ body {
 }
 
 .cad-anchor-ring {
-  fill: var(--accent-cyan-soft);
-  stroke: var(--accent-cyan);
-  stroke-width: 2.5;
+  fill: var(--c9-cyan-soft);
+  stroke: var(--c9-cyan);
+  stroke-width: 3;
 }
 
 .cad-anchor-core {
-  fill: var(--accent-cyan);
+  fill: var(--c9-cyan);
 }
 
 .cad-corridor-cone {
-  fill: var(--accent-amber-soft);
-  stroke: var(--accent-amber);
+  fill: var(--cad-corridor-fill);
+  stroke: var(--cad-corridor-accent);
   stroke-width: 2;
 }
 
 .cad-corridor-ray {
   fill: none;
-  stroke: var(--accent-amber);
-  stroke-width: 2.5;
+  stroke: var(--cad-corridor-accent);
+  stroke-width: 3;
   stroke-linecap: square;
 }
 
 .cad-origin-static {
-  fill: var(--accent-amber);
-  stroke: var(--bg-canvas);
+  fill: var(--cad-corridor-accent);
+  stroke: var(--ink-navy);
   stroke-width: 2;
 }
 
 .cad-origin-run {
-  fill: var(--bg-canvas);
-  stroke: var(--accent-amber);
-  stroke-width: 2.5;
+  fill: var(--ink-navy);
+  stroke: var(--cad-corridor-accent);
+  stroke-width: 3;
 }
 
 .cad-refused-ring {
   fill: none;
-  stroke: var(--text-muted);
+  stroke: var(--light-muted);
   stroke-width: 2;
   stroke-dasharray: 4 3;
 }
 
 .cad-hatch-line {
   stroke: var(--cad-hatch);
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
-/* Pure SVG meter bar styling (style-src-attr 'none' compliant) */
+/* Segmented Tactical SVG Meter Bar */
 .meter-svg {
   width: 100%;
-  height: 8px;
+  height: 10px;
   display: block;
 }
 
 .meter-track {
-  fill: var(--border-hairline);
+  fill: rgba(15, 25, 35, 0.13);
 }
 
 .meter-fill[data-tone="cyan"] {
-  fill: var(--accent-cyan);
+  fill: var(--c9-cyan-dark);
 }
 
-.meter-fill[data-tone="amber"] {
-  fill: var(--accent-amber);
+.meter-fill[data-tone="crimson"] {
+  fill: var(--signal-crimson);
+}
+
+.meter-fill[data-tone="navy"] {
+  fill: var(--ink-navy);
 }
 
 .meter-fill[data-tone="muted"] {
-  fill: #64748b;
+  fill: #728191;
 }
 
 .meter-fill-low {
@@ -235,7 +411,7 @@ body {
 button:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent-cyan);
+  outline: 2px solid var(--signal-crimson);
   outline-offset: 2px;
 }
 
@@ -254,18 +430,16 @@ a:focus-visible {
 
 @media print {
   :root {
-    --bg-canvas: #ffffff;
-    --bg-surface: #ffffff;
-    --bg-inset: #f8fafc;
-    --border-hairline: #cbd5e1;
-    --border-strong: #475569;
-    --text-primary: #0f172a;
-    --text-secondary: #1e293b;
-    --text-muted: #475569;
-    --accent-cyan: #0369a1;
-    --accent-cyan-soft: rgba(3, 105, 161, 0.12);
-    --accent-amber: #c2410c;
-    --accent-amber-soft: rgba(194, 65, 12, 0.12);
+    --ink-navy: #ffffff;
+    --ink-navy-elev: #f8fafc;
+    --bone-paper: #ffffff;
+    --bone-card: #ffffff;
+    --ink-text: #0f172a;
+    --ink-secondary: #1e293b;
+    --ink-muted: #475569;
+    --c9-cyan: #0369a1;
+    --c9-cyan-soft: rgba(3, 105, 161, 0.12);
+    --signal-crimson: #c82535;
 
     --cad-ground: #ffffff;
     --cad-floor: #f8fafc;
@@ -276,6 +450,8 @@ a:focus-visible {
     --cad-site-stroke: #0369a1;
     --cad-label: #475569;
     --cad-site-label: #0f172a;
+    --cad-corridor-accent: #c2410c;
+    --cad-corridor-fill: rgba(194, 65, 12, 0.12);
   }
 
   html,
@@ -318,9 +494,18 @@ a:focus-visible {
 
   .print-card {
     border: 1px solid #cbd5e1;
-    padding: 2.5mm 3mm;
-    margin-bottom: 2.2mm;
+    padding: 2mm 3mm;
+    margin-bottom: 2mm;
     background: #ffffff !important;
     break-inside: avoid;
+  }
+
+  .war-table-grid {
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+
+  .cad-watermark {
+    display: none;
   }
 }

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
-  test('Desktop 1440x900: Hero loads FlyQuest Red Haven 5Hz, 3 cards, Drawer, Self-Scout, Summit Refusal, Audit 4 tabs', async ({
+test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () => {
+  test('Desktop 1440x900: Showcase Landing -> /brief 3 cards & Drawer -> /self-scout & Summit Refusal -> /audit 4 tabs', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -13,7 +13,31 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // Hero opens directly on FlyQuest Red · Haven 5Hz with 3 cards & native JSX CAD SVG
+    // 1. Editorial Showcase Landing (/) renders bespoke hero art, 3 rules, and 3 live CAD dossiers
+    await expect(page.getByRole('heading', { name: /See what the camera misses/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Three Rules/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Featured Match Dossiers/i })).toBeVisible();
+
+    const heroImg = page.locator('img.hero-plate-img');
+    await expect(heroImg).toBeVisible();
+    const imgWidth = await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
+    expect(imgWidth).toBeGreaterThan(800);
+
+    // Zero horizontal overflow on Landing
+    const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(landingOverflowX).toBeLessThanOrEqual(1);
+
+    // Verify SFX toggle is muted by default and toggles cleanly
+    const sfxBtn = page.getByRole('button', { name: /Enable tactical audio cues/i });
+    await expect(sfxBtn).toHaveAttribute('aria-pressed', 'false');
+
+    // Capture above-the-fold + full landing screenshots for visual QA
+    await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
+    await page.screenshot({ path: 'test-results/desktop-landing-full.png', fullPage: true });
+
+    // 2. Enter /brief via Hero CTA -> FlyQuest Red · Haven 5Hz
+    await page.getByRole('button', { name: /Open Live Brief/i }).first().click();
+    await expect(page).toHaveURL(/\/brief$/);
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '02 · 0-20s Calibrated Aim Corridor' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '03 · Operator Trigger & 0-20s Window' })).toBeVisible();
@@ -21,11 +45,9 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
     const screenSvg = page.locator('main svg.cad-svg').first();
     await expect(screenSvg).toBeVisible();
 
-    // Zero horizontal overflow
-    const overflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflowX).toBeLessThanOrEqual(1);
+    const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(briefOverflowX).toBeLessThanOrEqual(1);
 
-    // Screenshot Desktop Hero
     await page.screenshot({ path: 'test-results/desktop-hero-brief.png', fullPage: false });
 
     // Click Card 01 to verify data-active-rule isolation
@@ -42,8 +64,9 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
 
-    // Switch to C9 Self-Scout Tab & inspect Cloud9 GC Haven + Summit (n=3) Hard Refusal
+    // 3. Switch to C9 Self-Scout (/self-scout) & inspect Cloud9 GC Haven + Summit (n=3) Hard Refusal
     await page.getByRole('button', { name: 'C9 Self-Scout' }).first().click();
+    await expect(page).toHaveURL(/\/self-scout$/);
     await expect(page.getByText(/C9 GC Self-Tell/i)).toBeVisible();
     await page.screenshot({ path: 'test-results/desktop-c9-self-scout.png', fullPage: false });
 
@@ -57,8 +80,9 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
     await page.getByRole('button', { name: /Cloud9 VCT/i }).click();
     await expect(page.getByText(/C9 VCT Self-Tell/i)).toBeVisible();
 
-    // Switch to Audit Evidence & walk all 4 sub-tabs
+    // 4. Switch to Audit Evidence (/audit) & walk all 4 sub-tabs
     await page.getByRole('button', { name: 'Audit Evidence' }).first().click();
+    await expect(page).toHaveURL(/\/audit$/);
     await expect(page.getByText(/Class A — Verified Ballistic Aim Corridors/i)).toBeVisible();
     await page.screenshot({ path: 'test-results/desktop-audit-physics.png', fullPage: false });
 
@@ -77,7 +101,22 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Mobile 390x844: Zero horizontal overflow, bottom thumb dock, >=44px tap targets', async ({ page }) => {
+  test('Direct Deep-Link /brief loads cleanly without redirect error', async ({ page }) => {
+    const consoleErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => consoleErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/brief', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('Mobile 390x844: Zero horizontal overflow on Landing (/) and Brief (/brief), bottom 4-tab dock', async ({
+    page,
+  }) => {
     const consoleErrors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') consoleErrors.push(msg.text());
@@ -85,22 +124,28 @@ test.describe('Barrierdrop Production E2E, Security & Responsive QA', () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /See what the camera misses/i })).toBeVisible();
 
-    const overflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflowX).toBeLessThanOrEqual(1);
+    const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(landingOverflowX).toBeLessThanOrEqual(1);
 
-    // Check bottom mobile nav visible
     const mobileNav = page.getByRole('navigation', { name: 'Mobile navigation' });
     await expect(mobileNav).toBeVisible();
+    await page.screenshot({ path: 'test-results/mobile-landing-390.png', fullPage: false });
+
+    // Tap Brief on bottom thumb dock -> verify /brief zero overflow
+    await mobileNav.getByRole('button', { name: 'Brief' }).click();
+    await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
+    const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(briefOverflowX).toBeLessThanOrEqual(1);
     await page.screenshot({ path: 'test-results/mobile-hero-390.png', fullPage: false });
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Print Media: 1-Page Landscape A4 and US-Letter PDF verification', async ({ page }) => {
+  test('Print Media on /brief: 1-Page Landscape A4 and US-Letter PDF verification', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/brief', { waitUntil: 'networkidle' });
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
 
     await page.emulateMedia({ media: 'print' });
