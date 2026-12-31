@@ -24,7 +24,7 @@ Broadcast VALORANT VODs miss freezetime Sentinel setups while the observer camer
 
 ## Quickstart (Clean-Clone Reproduction — No Raw GRID Data Required)
 
-Pre-built derived aggregates (`54` JSON files, **`291.3 KB` gzipped**) for the Top 38 VCT/GC teams and 13 CAD maps are committed in `web/public/data/` so judges can verify tests and build the web app immediately without downloading raw GRID feeds.
+Pre-built derived aggregates (`54` JSON files, **`291.6 KB` gzipped**) for the Top 38 VCT/GC teams and 13 CAD maps are committed in `web/public/data/` so judges can verify tests and build the web app immediately without downloading raw GRID feeds.
 
 ### 1. Run Frontend Locally & Verify Playwright E2E + 1-Page PDF
 
@@ -55,7 +55,7 @@ uv run --directory etl barrierdrop-etl audit-abilities
 uv run --directory etl barrierdrop-etl build
 ```
 
-- **Measured Full 857-Series Build:** `757s` (`~12.6 min`) streaming `817` valid series (`40,601` rounds, `186,107` 5Hz hits) + `9.84s` for `717` expanding walk-forward folds; peak parent RSS **`443.6 MB`**; output **`291.3 KB` gzipped** (`< 512 KB` budget). Pass `--all-teams` locally to emit all `160` teams instead of the public Top-38 cap.
+- **Measured Full 857-Series Build:** `757s` (`~12.6 min`) streaming `817` valid series (`40,601` rounds, `186,107` 5Hz hits) + `9.84s` for `717` expanding walk-forward folds; peak parent RSS **`443.6 MB`**; output **`291.6 KB` gzipped** (`< 512 KB` budget). Pass `--all-teams` locally to emit all `160` teams instead of the public Top-38 cap.
 
 ---
 

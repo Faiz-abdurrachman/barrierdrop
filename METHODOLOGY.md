@@ -55,7 +55,7 @@ League-wide Full-Buy precedent (`n = 26,236` full-buy rounds, excluding pistols 
 
 Evaluating "attacking away from the buy-phase Sentinel anchor (`> 20m`)" solely on planted rounds conditions on a post-treatment collider (surviving to plant). Barrierdrop therefore computes and displays **both** arms explicitly:
 
-- **Intent-to-Treat All-FB First-Contact (`n = 20,671`):** **FLAT** — `50.1%` away vs `50.5%` into anchor (**`-0.4 pp`**, `p = 0.529`, BH `q = 0.617`; 3-site `-1.0 pp`, `p = 0.374`, `n = 8,950`; 2-site `+0.1 pp`, `p = 0.903`, `n = 11,721`). Calling "avoid Sentinel" at freeze-time does **not** grant a free opening-skirmish win-rate lift — logged explicitly as `KILL-05`.
+- **Intent-to-Treat All-FB First-Contact (`n = 20,671`):** **FLAT** — `50.1%` away vs `50.5%` into anchor (**`-0.4 pp`**, `p = 0.529`, BH `q = 0.617`; 3-site `-1.0 pp`, `p = 0.374`, `n = 8,950`; 2-site `-0.4 pp`, `p = 0.712`, `n = 11,721`). Calling "avoid Sentinel" at freeze-time does **not** grant a free opening-skirmish win-rate lift — logged explicitly as `KILL-05`.
 - **Conditional Post-Plant Conversion (`n = 13,539`):** Once attackers succeed in planting `> 20m` away from the buy-phase Sentinel anchor, post-plant win rate rises to **`69.0%` vs `65.5%`** (**`+3.5 pp`**, `p = 1.6e-05`, BH `q = 0.000112`); **3-Site (`Haven/Lotus`, `n = 6,106`) = `+4.1 pp`** (`69.3%` vs `65.2%`, `p = 0.000848`); **2-Site (`n = 7,433`) = `+3.1 pp`** (`68.8%` vs `65.7%`, `p = 0.005683`).
 
 ### 4.2 Card 03 — Operator Economy Curve, 0–20s Swing & Immortal-Time Caveat
@@ -93,6 +93,6 @@ To guarantee zero temporal leakage, `walkforward.py` sorts all `817` valid serie
   - **`REFUSED`:** Triggered when `map_corpus_games < 10`, `valid_team_games < 2`, or `def_fb_rounds < 8`. Locks all 3 rule cards to `null` and shows the redirect CTA (e.g., **`Cloud9 GC · Summit`** at `3` corpus games renders `REFUSED · 3 Corpus Games` + `OBSERVED CORRIDORS ONLY`).
 - **GRID `LICENSE.md §4(b) & §6` Enforcement (`test_grid_license_compliance.py`):**
   - Zero raw `.zst`, `.jsonl`, `meta/*.csv`, `.parquet`, `.sqlite`, or `.duckdb` files in repository tree or git history.
-  - Public web payload capped at **Top 38 VCT/GC teams** (`291.3 KB` gzipped total across `54` JSON files; `--all-teams` CLI flag retained for local research).
+  - Public web payload capped at **Top 38 VCT/GC teams** (`291.6 KB` gzipped total across all `54` JSON files; `--all-teams` CLI flag retained for local research).
   - Every `(team, map)` emits at most **5 flat summary VOD jump pointers** using banded networth (`"$28k-$35k"`), coarse clock windows (`"0-20s"`), and neutral sector labels — recursively verified to contain **0 banned raw keys** (`early_casts_0_20s`, `clock_sec`, `in_grid`, `view_x/y/z`, `pos_x/y/z`, `raw_networth`).
   - Derived aggregates are strictly for hackathon demonstration only per GRID Starter Data `LICENSE.md §6`.
