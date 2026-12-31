@@ -3,10 +3,14 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Clock,
+  Compass,
+  Crosshair,
   EyeOff,
   FileDown,
+  Layers,
   Map as MapIcon,
   ShieldAlert,
   ShieldCheck,
@@ -22,6 +26,7 @@ import type {
 } from '../types/schema';
 import { BarrierdropCrest } from './BarrierdropCrest';
 import { BlueprintCanvas } from './BlueprintCanvas';
+import { InkMountainRidge, RegionEmblem, TornBandSeam } from './TornEdges';
 import { playSfx } from '../lib/sfx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,6 +45,24 @@ interface LandingShowcaseProps {
 }
 
 type StoryId = 'problem' | 'urgency' | 'solution';
+type OperativeId = 'warden' | 'vector' | 'vanguard' | 'cipher' | 'breaker' | 'arbiter';
+
+interface OperativeProfile {
+  id: OperativeId;
+  index: string;
+  name: string;
+  role: string;
+  portrait: string;
+  portraitAlt: string;
+  headlineMetric: string;
+  headlineLabel: string;
+  problemSolved: string;
+  howToUse: string;
+  liveProof: string;
+  summary: string;
+  ctaLabel: string;
+  onAction: () => void;
+}
 
 export function LandingShowcase({
   manifest,
@@ -54,10 +77,12 @@ export function LandingShowcase({
   onEnterAudit,
 }: LandingShowcaseProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const dossierRef = useRef<HTMLDivElement>(null);
   const [quickTeamId, setQuickTeamId] = useState<string>(manifest.default_hero.team_id);
   const [quickMapName, setQuickMapName] = useState<string>(manifest.default_hero.map_name);
   const [activeStory, setActiveStory] = useState<StoryId>('problem');
-  const [cadPreview, setCadPreview] = useState<Record<'haven' | 'self-scout' | 'summit', boolean>>({
+  const [selectedOp, setSelectedOp] = useState<OperativeId>('warden');
+  const [cadRegionView, setCadRegionView] = useState<Record<'haven' | 'self-scout' | 'summit', boolean>>({
     haven: false,
     'self-scout': false,
     summit: false,
@@ -69,11 +94,11 @@ export function LandingShowcase({
 
   const siteAGap = heroBrief?.card01_sentinel?.sites.find((s) => s.pct < 5.0);
   const unanchoredPct = siteAGap ? (100 - siteAGap.pct).toFixed(1) : null;
+  const opSwing = precedent.operator_economy.timing_swing_0_20s;
   const c9HavenPrimary = c9HavenBrief?.card01_sentinel;
   const heroOpPeak = heroBrief?.card03_operator?.networth_curve[3]?.rate_pct;
-  const opSwing = precedent.operator_economy.timing_swing_0_20s;
 
-  // GSAP entrance timeline, Kamui-style hero depth parallax, and scroll-triggered section choreography
+  // GSAP entrance timeline, Kamui-style desktop scroll parallax, and ScrollTrigger reveals
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -89,31 +114,31 @@ export function LandingShowcase({
         const isDesktop = ctx.conditions?.desktop ?? false;
         if (reduceMotion) return;
 
-        // 1. Crisp hero entrance
+        // 1. Crisp 3-wing Hero entrance choreography
         const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        heroTl
-          .from('.gsap-hero-item', {
+        void heroTl
+          .from('.gsap-hero-wing', {
             y: 22,
             opacity: 0,
             duration: 0.65,
-            stagger: 0.08,
+            stagger: 0.1,
             clearProps: 'transform,opacity',
           })
           .from(
-            '.gsap-hero-figure',
+            '.gsap-hero-center',
             {
-              y: 30,
+              y: 28,
               scale: 0.97,
               opacity: 0,
-              duration: 0.8,
+              duration: 0.78,
               clearProps: 'transform,opacity',
             },
             '-=0.45',
           );
 
-        // 2. Subtle desktop scroll parallax on hero world & strategist figure
+        // 2. Smooth desktop scroll parallax on Hero background and towering Strategist
         if (isDesktop) {
-          gsap.to('.hero-bg-img', {
+          void gsap.to('.hero-bg-img', {
             yPercent: 12,
             ease: 'none',
             scrollTrigger: {
@@ -124,8 +149,8 @@ export function LandingShowcase({
             },
           });
 
-          gsap.to('.hero-cutout-img', {
-            yPercent: -5,
+          void gsap.to('.hero-cutout-img', {
+            yPercent: -4,
             ease: 'none',
             scrollTrigger: {
               trigger: '.hero-stage',
@@ -136,16 +161,21 @@ export function LandingShowcase({
           });
         }
 
-        // 3. Staggered scroll reveals for Story, Workflow Steps, and Live Examples
-        const revealGroups = ['.gsap-story-card', '.gsap-step-card', '.gsap-example-card'];
+        // 3. Staggered ScrollTrigger reveals across Story, Steps, 6 Portraits, and Battlegrounds
+        const revealGroups = [
+          '.gsap-story-card',
+          '.gsap-step-card',
+          '.gsap-op-card',
+          '.gsap-battleground',
+        ];
         for (const selector of revealGroups) {
           const targets = root.querySelectorAll(selector);
           if (targets.length === 0) continue;
-          gsap.from(targets, {
-            y: 28,
+          void gsap.from(targets, {
+            y: 26,
             opacity: 0,
-            duration: 0.65,
-            stagger: 0.1,
+            duration: 0.6,
+            stagger: 0.08,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -164,24 +194,52 @@ export function LandingShowcase({
     };
   }, []);
 
-  const storyItems: Array<{
-    id: StoryId;
-    tag: string;
-    title: string;
-    summary: string;
-    detail: string;
-    metric: string;
-    icon: typeof EyeOff;
-    actionLabel: string;
-    onAction: () => void;
-  }> = [
+  // Brisk GSAP micro-transition whenever the user clicks a different Tactical Guide portrait
+  useEffect(() => {
+    const el = dossierRef.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      void gsap.fromTo(
+        el,
+        { opacity: 0.84, y: 8 },
+        { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' },
+      );
+    });
+    return () => mm.revert();
+  }, [selectedOp]);
+
+  const storyItems: [
+    {
+      id: StoryId;
+      tag: string;
+      title: string;
+      summary: string;
+      detail: string;
+      metric: string;
+      icon: typeof EyeOff;
+      actionLabel: string;
+      onAction: () => void;
+    },
+    ...Array<{
+      id: StoryId;
+      tag: string;
+      title: string;
+      summary: string;
+      detail: string;
+      metric: string;
+      icon: typeof EyeOff;
+      actionLabel: string;
+      onAction: () => void;
+    }>,
+  ] = [
     {
       id: 'problem',
-      tag: 'The Problem',
+      tag: '01 · The Problem',
       title: 'Broadcast VODs hide freezetime setups',
       summary:
-        'A stream camera only follows 1 of 10 players, so buy-phase Sentinel traps and off-camera setups disappear from normal VOD review.',
-      detail: `Example from our dataset: ${heroTeam.team_name} leaves Site A un-anchored ${unanchoredPct ?? '98.6'}% of defense rounds on Haven while stacking Site B.`,
+        'A stream camera follows only 1 of 10 players, so buy-phase Sentinel traps and off-camera defaults vanish during normal VOD review.',
+      detail: `Live example: ${heroTeam.team_name} leaves Site A un-anchored ${unanchoredPct ?? '98.6'}% of defense rounds on Haven while stacking Site B.`,
       metric: `${unanchoredPct ?? '98.6'}% off-camera gap`,
       icon: EyeOff,
       actionLabel: 'See Haven Sentinel Brief',
@@ -192,12 +250,12 @@ export function LandingShowcase({
     },
     {
       id: 'urgency',
-      tag: 'Why It Matters Now',
-      title: 'Coaches have 10 minutes before match time',
+      tag: '02 · Why It Matters',
+      title: 'Coaches get 10 minutes before match time',
       summary:
-        'Prepping overnight for a tournament leaves zero time to hand players forty complex charts right before a stage huddle.',
-      detail: `Early opening rounds decide halves: when an Operator gets a 0-20s kill, defenders win ${opSwing.early_kill_0_20s.def_wr_pct}% vs ${opSwing.punished_0_25s.def_wr_pct}% when punished.`,
-      metric: `${opSwing.early_kill_0_20s.def_wr_pct}% → ${opSwing.punished_0_25s.def_wr_pct}% swing`,
+        'Prepping overnight for a tournament leaves zero time to hand players forty dense dashboards right before walking on stage.',
+      detail: `Early picks decide halves: when an Operator lands a 0-20s kill, defenders win ${opSwing.early_kill_0_20s.def_wr_pct}% vs ${opSwing.punished_0_25s.def_wr_pct}% when punished.`,
+      metric: `${opSwing.early_kill_0_20s.def_wr_pct}% -> ${opSwing.punished_0_25s.def_wr_pct}% swing`,
       icon: Clock,
       actionLabel: 'Inspect Operator Window',
       onAction: () => {
@@ -207,11 +265,11 @@ export function LandingShowcase({
     },
     {
       id: 'solution',
-      tag: 'The Solution',
-      title: 'Three clear rules on one honest page',
+      tag: '03 · The Solution',
+      title: 'Three callable rules on one honest page',
       summary:
-        'Barrierdrop distills official GRID telemetry into Site Anchors, Opening Aim Corridors, and Operator Triggers, and locks any call below 10 games.',
-      detail: `Validated across ${manifest.corpus_summary.valid_finished_games.toLocaleString()} pro games and ${audit ? audit.walkforward.expanding_folds : 717} zero-leakage folds with zero AI hallucinations.`,
+        'Barrierdrop distills official GRID telemetry into Site Anchors, Opening Utility Corridors, and Sniper Triggers, and locks any call below 10 games.',
+      detail: `Validated across ${manifest.corpus_summary.valid_finished_games.toLocaleString()} official games and ${audit ? audit.walkforward.expanding_folds : 717} zero-leakage folds with zero AI guessing.`,
       metric: `${manifest.corpus_summary.valid_finished_games.toLocaleString()} verified games`,
       icon: CheckCircle2,
       actionLabel: 'View Verification Proof',
@@ -224,17 +282,147 @@ export function LandingShowcase({
 
   const selectedStory = storyItems.find((s) => s.id === activeStory) ?? storyItems[0];
 
-  const toggleCad = (key: 'haven' | 'self-scout' | 'summit') => {
+  const operatives: [OperativeProfile, ...OperativeProfile[]] = [
+    {
+      id: 'warden',
+      index: '01 +',
+      name: 'Warden',
+      role: 'Rule 01 · Trap Anchors',
+      portrait: '/art/op-01-warden.webp',
+      portraitAlt: 'Warden original Barrierdrop tactical guide holding a glowing cyan barrier emitter',
+      headlineMetric: unanchoredPct ? `${unanchoredPct}%` : 'BUY-PHASE',
+      headlineLabel: siteAGap ? `${siteAGap.label} Left Un-Anchored` : 'Off-Camera Freezetime Setup',
+      problemSolved: 'Broadcast cameras miss buy-phase Sentinel setups.',
+      howToUse: 'Click Card 01 to highlight open sites before calling defaults.',
+      liveProof: `+${precedent.avoid_sentinel.planted_3site.delta_pp} pp 3-site post-plant lift`,
+      summary:
+        'Maps every buy-phase Sentinel trap onto original 60cm site boundaries and flags any site left open below 5% of defense rounds.',
+      ctaLabel: 'Isolate Rule 01 on Haven',
+      onAction: () => {
+        playSfx('tab');
+        onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '1' });
+      },
+    },
+    {
+      id: 'vector',
+      index: '02 +',
+      name: 'Vector',
+      role: 'Rule 02 · Opening Utility',
+      portrait: '/art/op-02-vector.webp',
+      portraitAlt: 'Vector original Barrierdrop tactical guide wearing an optical rangefinder visor',
+      headlineMetric: audit ? `${audit.physics.weighted_med_angle_deg}°` : '5Hz RAY',
+      headlineLabel: audit ? `±${audit.physics.weighted_cv_mae_m}m Aim Precision` : 'Calibrated Aim Corridors',
+      problemSolved: 'Raw casts never tell you where opening utility flies.',
+      howToUse: 'Toggle Layer 02 to plan anti-flash timings and safe lanes.',
+      liveProof: audit
+        ? `${audit.physics.total_verified_class_a_hits.toLocaleString()} verified 5Hz casts`
+        : '5Hz Physics Verified',
+      summary:
+        'Plots verified 0-20s ballistic aim corridors from 5Hz 3D look vectors while explicitly refusing fake landing guesses for map-overlay smokes.',
+      ctaLabel: 'Inspect Opening Corridors',
+      onAction: () => {
+        playSfx('tab');
+        onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '2' });
+      },
+    },
+    {
+      id: 'vanguard',
+      index: '03 +',
+      name: 'Vanguard',
+      role: 'Rule 03 · Sniper Economy',
+      portrait: '/art/op-03-vanguard.webp',
+      portraitAlt: 'Vanguard original Barrierdrop tactical guide carrying an experimental tactical rifle',
+      headlineMetric: heroOpPeak ? `${heroOpPeak.toFixed(1)}%` : 'OP TRIGGER',
+      headlineLabel: `Peak Op Buy at $35k+ (${heroTeam.team_name})`,
+      problemSolved: 'Dry-peeking an unexpected Operator throws away full-buy rounds.',
+      howToUse: 'Read the $28k/$35k bank triggers to prep early anti-Op utility.',
+      liveProof: `${opSwing.early_kill_0_20s.def_wr_pct}% -> ${opSwing.punished_0_25s.def_wr_pct}% round swing`,
+      summary:
+        "Tracks each team's primary AWPer and exact team net-worth thresholds so players know before buy phase ends when the Operator is live.",
+      ctaLabel: 'Inspect Sniper Triggers',
+      onAction: () => {
+        playSfx('tab');
+        onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '3' });
+      },
+    },
+    {
+      id: 'cipher',
+      index: '04 +',
+      name: 'Cipher',
+      role: 'Cloud9 Self-Scout',
+      portrait: '/art/op-04-cipher.webp',
+      portraitAlt: 'Cipher original Barrierdrop analyst reviewing a glowing holographic map',
+      headlineMetric: c9HavenPrimary ? `${c9HavenPrimary.primary_pct}%` : 'SELF-TELL',
+      headlineLabel: c9HavenPrimary
+        ? `C9 GC Stacks ${c9HavenPrimary.primary_site} on Haven`
+        : 'Spot Your Own Habits First',
+      problemSolved: 'Rivals anti-strat your predictable setups before you notice.',
+      howToUse: 'Switch between Cloud9 GC (5Hz) and Cloud9 VCT (1Hz) tabs.',
+      liveProof: 'Auto-flags habits vs league median',
+      summary:
+        'Turns the exact same scouting engine inward on Cloud9 rosters to uncover over-stacked sites and predictable sniper economy tells.',
+      ctaLabel: 'Open Cloud9 Self-Scout',
+      onAction: () => {
+        playSfx('tab');
+        onEnterSelfScout('haven');
+      },
+    },
+    {
+      id: 'breaker',
+      index: '05 +',
+      name: 'Breaker',
+      role: 'Low-Sample Guard',
+      portrait: '/art/op-05-breaker.webp',
+      portraitAlt: 'Breaker original Barrierdrop guardian holding a crimson-edged tactical barrier',
+      headlineMetric: `${c9SummitBrief?.map_corpus_games ?? 3} < 10`,
+      headlineLabel: 'Hard Refusal Below 10 Games',
+      problemSolved: 'Analytics tools often bluff fake percentages on tiny samples.',
+      howToUse: 'Open Summit to see how Barrierdrop locks unreliable numbers.',
+      liveProof: 'Zero hallucinated percentages',
+      summary:
+        'Whenever a map has fewer than 10 corpus games, Breaker locks every percentage call and switches the canvas to Observed Corridors Only.',
+      ctaLabel: 'Test Summit Refusal Gate',
+      onAction: () => {
+        playSfx('refused');
+        onEnterSelfScout('summit');
+      },
+    },
+    {
+      id: 'arbiter',
+      index: '06 +',
+      name: 'Arbiter',
+      role: '717-Fold Proof',
+      portrait: '/art/op-06-arbiter.webp',
+      portraitAlt: 'Arbiter original Barrierdrop auditor holding a glowing tactical verification seal',
+      headlineMetric: `${audit ? audit.walkforward.expanding_folds : 717}`,
+      headlineLabel: 'Chronological Walk-Forward Folds',
+      problemSolved: 'Coaches need proof that scouting numbers actually hold up.',
+      howToUse: 'Inspect all 4 audit tabs, killed hypotheses, and license rules.',
+      liveProof: `${audit ? audit.killed_hypotheses.length : 5} weak hypotheses killed early`,
+      summary:
+        'Publishes every accuracy fold, calibration kill-switch, and disproven hypothesis openly so coaches can trust every single stat.',
+      ctaLabel: 'Open Audit Evidence',
+      onAction: () => {
+        playSfx('tab');
+        onEnterAudit();
+      },
+    },
+  ];
+
+  const activeOp = operatives.find((o) => o.id === selectedOp) ?? operatives[0];
+
+  const toggleRegionCad = (key: 'haven' | 'self-scout' | 'summit') => {
     playSfx('click');
-    setCadPreview((prev) => ({ ...prev, [key]: !prev[key] }));
+    setCadRegionView((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   return (
     <div ref={rootRef} className="w-full overflow-x-clip">
       {/* =====================================================================
-          SECTION 1: CLEAN ATMOSPHERIC HERO (Instant 3-Second Product Clarity)
+          SECTION 1: RESTORED RUINED KING x KAMUI 3-COLUMN HERO STAGE
+          Towering Center Strategist + Clear Value Prop + Painted Mint Brush CTA
           ===================================================================== */}
-      <section className="hero-stage relative overflow-hidden pt-8 pb-14 text-[var(--light-text)] sm:pt-12 md:pt-16 md:pb-20">
+      <section className="hero-stage relative overflow-hidden pt-8 text-[var(--light-text)] sm:pt-12 lg:pt-14">
         <img
           src="/art/hero-world-bg.webp"
           alt=""
@@ -245,69 +433,30 @@ export function LandingShowcase({
         />
         <div className="hero-scrim" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto max-w-[1280px] px-4 md:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
-            {/* LEFT: Clean, human value proposition + clear CTAs */}
-            <div className="max-w-xl">
-              <h1 className="gsap-hero-item font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--light-text)] sm:text-5xl lg:text-[58px]">
-                See what the camera misses before round one.
+        <div className="relative z-10 mx-auto max-w-[1380px] px-4 md:px-8">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(290px,0.92fr)_minmax(0,1fr)] lg:gap-4">
+            {/* LEFT WING: Clear Product Identity + Live Haven Interactive Card */}
+            <div className="gsap-hero-wing order-1 flex flex-col items-center pb-4 text-center lg:items-start lg:pb-16 lg:text-left">
+              <div className="flex items-center gap-2.5">
+                <BarrierdropCrest className="h-7 w-7 shrink-0" />
+                <span className="font-mono-num text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--mint-brush)]">
+                  VALORANT Pre-Match Briefs
+                </span>
+              </div>
+
+              <h1 className="font-epic wordmark-engraved mt-2.5 text-4xl font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)] sm:text-5xl xl:text-[56px]">
+                BARRIERDROP
               </h1>
 
-              <p className="gsap-hero-item mt-5 text-base leading-relaxed text-[var(--light-secondary)] sm:text-lg">
-                Barrierdrop turns{' '}
+              <p className="mt-2.5 max-w-[350px] text-sm leading-relaxed text-[var(--light-secondary)]">
+                Turn{' '}
                 <strong className="font-semibold text-[var(--light-text)]">
-                  {manifest.corpus_summary.valid_finished_games.toLocaleString()} official VALORANT pro games
+                  {manifest.corpus_summary.valid_finished_games.toLocaleString()} official pro games
                 </strong>{' '}
-                into a clean, one-page match brief for coaches: where opponents place traps, where opening utility flies, and when their sniper comes out.
+                into a clean one-page scouting brief: trap anchors, opening utility, and sniper rounds.
               </p>
 
-              <div className="gsap-hero-item mt-8 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSfx('tab');
-                    onEnterBrief({
-                      teamId: manifest.default_hero.team_id,
-                      mapName: manifest.default_hero.map_name,
-                      rule: 'all',
-                    });
-                  }}
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[var(--mint)] px-7 text-sm font-bold text-[var(--mint-ink)] shadow-lg transition-colors hover:bg-[var(--mint-hover)]"
-                >
-                  <span>Open Live Match Brief</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <a
-                  href="#how-it-works"
-                  onClick={() => playSfx('click')}
-                  className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)]/80 px-6 text-sm font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint)] hover:text-[var(--mint)]"
-                >
-                  <span>How It Works</span>
-                </a>
-              </div>
-
-              {/* Clean scannable corpus proof line (zero boxes!) */}
-              <div className="gsap-hero-item mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-dark)] pt-5 text-xs font-medium text-[var(--light-secondary)]">
-                <span>{manifest.corpus_summary.public_teams_exported} VCT &amp; GC Teams</span>
-                <span>{manifest.corpus_summary.maps_total} Original 60cm Maps</span>
-                <span>{manifest.corpus_summary.valid_rounds_parsed.toLocaleString()} Rounds Analyzed</span>
-                <span>No Login Required</span>
-              </div>
-            </div>
-
-            {/* RIGHT: Original Barrierdrop Tactical Analyst + Live Interactive Callout Card */}
-            <div className="gsap-hero-figure relative mx-auto flex w-full max-w-[420px] flex-col items-center lg:max-w-[460px]">
-              <img
-                src="/art/hero-strategist-cutout.webp"
-                alt="Barrierdrop original tactical analyst guide holding a glowing cyan barrier prism"
-                width={731}
-                height={1080}
-                fetchPriority="high"
-                className="hero-plate-img hero-cutout-img relative z-10 max-h-[410px] w-auto object-contain sm:max-h-[480px]"
-              />
-
-              {/* Clear contextual card anchoring the character directly to live coaching data */}
+              {/* Soft-Rounded Live Haven Interactive Preview Card */}
               <button
                 type="button"
                 onClick={() => {
@@ -318,340 +467,563 @@ export function LandingShowcase({
                     rule: 'all',
                   });
                 }}
-                className="group relative z-20 -mt-5 flex w-full items-center justify-between gap-4 rounded-2xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)]/95 p-4 text-left shadow-2xl transition-colors hover:border-[var(--mint)]"
+                className="group relative mt-5 hidden w-full max-w-[340px] overflow-hidden rounded-2xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)]/90 text-left shadow-2xl transition-colors hover:border-[var(--mint-brush)] lg:block"
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-mono-num text-[11px] font-semibold text-[var(--mint)]">
-                    <span>LIVE EXAMPLE</span>
-                    <span className="text-[var(--light-muted)]">·</span>
-                    <span>{heroTeam.team_name} on Haven</span>
-                  </div>
-                  <div className="mt-1 text-sm font-semibold text-[var(--light-text)]">
-                    {siteAGap
-                      ? `${siteAGap.label} left un-anchored ${unanchoredPct}% of defense rounds`
-                      : 'Inspect live 3-rule Haven match brief'}
-                  </div>
+                <div className="relative aspect-[16/9] w-full overflow-hidden">
+                  <img
+                    src="/art/region-haven.webp"
+                    alt="Haven match brief preview showing FlyQuest Red defense gap"
+                    width={1280}
+                    height={720}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--obsidian-deep)] via-transparent to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[var(--obsidian-deep)]/90 px-2.5 py-1 font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--mint-brush)]">
+                    LIVE EXAMPLE · HAVEN
+                  </span>
                 </div>
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mint)]/15 text-[var(--mint)] transition-colors group-hover:bg-[var(--mint)] group-hover:text-[var(--mint-ink)]">
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                <div className="flex items-center justify-between gap-2 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-[var(--light-text)] group-hover:text-[var(--mint-brush)]">
+                      {heroTeam.team_name} · {siteAGap ? `Site A open ${unanchoredPct}%` : '3-Rule Brief'}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[var(--light-muted)]">
+                      Click to open interactive 60cm map
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
+                </div>
               </button>
+
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                <a
+                  href="#how-it-works"
+                  onClick={() => playSfx('click')}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)]/75 px-4 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)] hover:text-[var(--mint-brush)]"
+                >
+                  <span>How It Works (3 Steps)</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSfx('tab');
+                    onEnterSelfScout('haven');
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[var(--light-secondary)] transition-colors hover:text-[var(--mint-brush)]"
+                >
+                  <ShieldCheck className="h-4 w-4 text-[var(--mint-brush)]" aria-hidden="true" />
+                  <span>Cloud9 Self-Scout</span>
+                </button>
+              </div>
+            </div>
+
+            {/* CENTER STAGE: Towering Original Barrierdrop Chief Strategist Cutout */}
+            <div className="gsap-hero-center order-2 relative mx-auto flex w-full max-w-[270px] flex-col items-center justify-end sm:max-w-[360px] lg:max-w-none">
+              <img
+                src="/art/hero-strategist-cutout.webp"
+                alt="Original Barrierdrop tactical analyst holding a glowing emerald barrier prism"
+                width={731}
+                height={1080}
+                fetchPriority="high"
+                className="hero-plate-img hero-cutout-img relative z-10 -mb-4 sm:-mb-8 lg:-mb-12"
+              />
+            </div>
+
+            {/* RIGHT WING: Live Corpus Proof Pills + Signature Painted Mint Brush CTA */}
+            <div className="gsap-hero-wing order-3 flex flex-col items-center pb-10 text-center lg:items-end lg:pb-16 lg:text-right">
+              <div className="font-epic wordmark-engraved text-2xl font-bold uppercase tracking-[0.1em] text-[var(--light-text)] sm:text-3xl">
+                READY FOR STAGE
+              </div>
+
+              <div className="mt-1.5 font-mono-num text-xs font-semibold uppercase tracking-wider text-[var(--mint-brush)]">
+                {manifest.corpus_summary.valid_series_processed} Pro Series ·{' '}
+                {manifest.corpus_summary.valid_rounds_parsed.toLocaleString()} Rounds
+              </div>
+
+              {/* 4 Soft-Rounded Proof Pills (No Harsh Sharp Boxes) */}
+              <div className="mt-5 grid w-full max-w-[320px] grid-cols-2 gap-2.5 font-mono-num text-[11px] font-semibold text-[var(--light-text)]">
+                <div className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/80 px-3 py-2.5">
+                  <Crosshair className="h-3.5 w-3.5 text-[var(--mint-brush)]" aria-hidden="true" />
+                  <span>5Hz 3D Ray</span>
+                </div>
+                <div className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/80 px-3 py-2.5">
+                  <MapIcon className="h-3.5 w-3.5 text-[var(--mint-brush)]" aria-hidden="true" />
+                  <span>{manifest.corpus_summary.maps_total} CAD Maps</span>
+                </div>
+                <div className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/80 px-3 py-2.5">
+                  <Compass className="h-3.5 w-3.5 text-[var(--signal-crimson)]" aria-hidden="true" />
+                  <span>{manifest.corpus_summary.public_teams_exported} Teams</span>
+                </div>
+                <div className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/80 px-3 py-2.5">
+                  <Layers className="h-3.5 w-3.5 text-[var(--signal-crimson)]" aria-hidden="true" />
+                  <span>Zero Login</span>
+                </div>
+              </div>
+
+              {/* Signature Ruined King Painted Mint-Jade Brush CTA */}
+              <button
+                type="button"
+                onClick={() => {
+                  playSfx('tab');
+                  onEnterBrief({
+                    teamId: manifest.default_hero.team_id,
+                    mapName: manifest.default_hero.map_name,
+                    rule: 'all',
+                  });
+                }}
+                className="brush-cta-mint mt-6 inline-flex min-h-[58px] min-w-[260px] items-center justify-center gap-2 px-10 font-epic text-base font-extrabold uppercase tracking-[0.12em]"
+              >
+                <span>Open Live Brief</span>
+                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              <p className="mt-3.5 max-w-[300px] text-xs leading-relaxed text-[var(--light-secondary)]">
+                Built from official GRID telemetry with zero Riot minimap PNGs and deterministic refusal gates below 10 games.
+              </p>
             </div>
           </div>
+        </div>
+
+        {/* Iconic Hero-to-Dark Seam with Diamond-Framed Barrierdrop Crest Medallion */}
+        <div className="relative z-20 mt-1">
+          <div className="pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2">
+            <div className="flex h-12 w-12 rotate-45 items-center justify-center rounded-lg border-2 border-[var(--mint-brush)]/70 bg-[var(--obsidian-deep)] shadow-2xl">
+              <div className="-rotate-45">
+                <BarrierdropCrest className="h-7 w-7" />
+              </div>
+            </div>
+          </div>
+          <TornBandSeam fillClass="fill-[var(--obsidian-deep)]" variant="a" />
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 2: PROBLEM -> URGENCY -> SOLUTION (Interactive Story Cards)
+          SECTION 2: DARK MIST BAND — PROBLEM / URGENCY / SOLUTION + 3-STEP FLOW + DEPLOY
           ===================================================================== */}
-      <section className="light-canvas py-16 md:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink-text)] sm:text-4xl">
-              Why coaches use Barrierdrop
+      <section className="obsidian-mist-band relative z-10 text-[var(--light-text)]">
+        <div className="mx-auto max-w-[1240px] px-4 py-14 md:px-8 md:py-16">
+          {/* PART A: INTERACTIVE PROBLEM -> URGENCY -> SOLUTION */}
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-epic text-2xl font-extrabold uppercase tracking-[0.1em] text-[var(--light-text)] sm:text-3xl">
+              Why Coaches Use Barrierdrop
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-              Built for fast pre-match preparation without drowning players in raw telemetry spreadsheets. Click any card to inspect real evidence from our dataset.
+            <p className="mt-2 text-sm leading-relaxed text-[var(--light-secondary)]">
+              Click any pillar below to see the exact coaching gap and real data proof behind it.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {storyItems.map((item) => {
               const Icon = item.icon;
-              const isActive = item.id === activeStory;
+              const isSelected = item.id === selectedStory.id;
               return (
                 <button
                   key={item.id}
                   type="button"
-                  aria-pressed={isActive}
+                  aria-pressed={isSelected}
                   onClick={() => {
                     playSfx('click');
                     setActiveStory(item.id);
                   }}
-                  className={`gsap-story-card flex flex-col justify-between rounded-2xl p-6 text-left transition-all ${
-                    isActive
-                      ? 'bg-[var(--obsidian)] text-[var(--light-text)] shadow-xl ring-2 ring-[var(--mint)]'
-                      : 'card-elevated text-[var(--ink-text)]'
+                  className={`gsap-story-card flex flex-col justify-between rounded-2xl border p-5 text-left transition-all ${
+                    isSelected
+                      ? 'border-[var(--mint-brush)] bg-[var(--obsidian-elev)] shadow-xl'
+                      : 'border-[var(--border-dark)] bg-[var(--obsidian-deep)]/65 hover:border-[var(--border-dark-strong)] hover:bg-[var(--obsidian-elev)]/60'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-                          isActive
-                            ? 'bg-[var(--mint)]/15 text-[var(--mint)]'
-                            : 'bg-[var(--paper-inset)] text-[var(--ink-secondary)]'
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold ${
+                          isSelected
+                            ? 'bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]'
+                            : 'bg-[var(--obsidian-elev)] text-[var(--light-secondary)]'
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{item.tag}</span>
                       </span>
-                      <span
-                        className={`font-mono-num text-xs font-semibold ${
-                          isActive ? 'text-[var(--mint)]' : 'text-[var(--ink-muted)]'
-                        }`}
-                      >
+                      <span className="font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
                         {item.metric}
                       </span>
                     </div>
-
-                    <h3 className="font-display mt-5 text-xl font-bold leading-snug">
+                    <h3 className="font-display mt-3.5 text-lg font-bold text-[var(--light-text)]">
                       {item.title}
                     </h3>
-                    <p
-                      className={`mt-2.5 text-sm leading-relaxed ${
-                        isActive ? 'text-[var(--light-secondary)]' : 'text-[var(--ink-secondary)]'
-                      }`}
-                    >
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--light-secondary)] sm:text-sm">
                       {item.summary}
                     </p>
-                  </div>
-
-                  <div
-                    className={`mt-5 border-t pt-4 text-xs font-semibold ${
-                      isActive
-                        ? 'border-[var(--border-dark)] text-[var(--mint)]'
-                        : 'border-[var(--border-bone)] text-[var(--ink-muted)]'
-                    }`}
-                  >
-                    {isActive ? 'Selected insight below' : 'Click to see proof'}
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Instant Interactive Detail Strip right in view (no scrolling needed!) */}
-          {selectedStory && (
-            <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 shadow-sm sm:flex-row sm:items-center sm:px-6">
-              <div className="max-w-3xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-                <strong className="font-semibold text-[var(--ink-text)]">{selectedStory.tag}: </strong>
-                {selectedStory.detail}
-              </div>
-              <button
-                type="button"
-                onClick={selectedStory.onAction}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--obsidian)] px-5 text-xs font-bold text-[var(--light-text)] transition-colors hover:bg-[var(--c9-cyan-dark)]"
-              >
-                <span>{selectedStory.actionLabel}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 3: HOW TO USE IT (Crystal-Clear 3-Step User Flow + Live Launcher)
-          ===================================================================== */}
-      <section id="how-it-works" className="bg-[var(--obsidian)] py-16 text-[var(--light-text)] md:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--light-text)] sm:text-4xl">
-              How to prep a match in 60 seconds
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--light-secondary)]">
-              Three simple steps from picking your next opponent to walking into your pre-game huddle with a printed one-page brief.
+          {/* Crisp Live Insight Strip for Selected Pillar */}
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--mint-brush)]/30 bg-[var(--obsidian-elev)]/90 px-5 py-4 sm:flex-row sm:items-center">
+            <p className="text-xs leading-relaxed text-[var(--light-secondary)] sm:text-sm">
+              <strong className="font-semibold text-[var(--mint-brush)]">{selectedStory.tag}:</strong>{' '}
+              {selectedStory.detail}
             </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {[
-              {
-                step: 'Step 1',
-                title: 'Pick opponent & map',
-                desc: 'Select any of the 38 pro teams and 13 VALORANT maps. Barrierdrop loads its verified 60cm map and flags small samples automatically.',
-                icon: SlidersHorizontal,
-              },
-              {
-                step: 'Step 2',
-                title: 'Inspect the 3 rules & VOD slots',
-                desc: 'Click any rule card to highlight it on the map, or tap a Key VOD round to see exact timestamps and round context.',
-                icon: Target,
-              },
-              {
-                step: 'Step 3',
-                title: 'Export your huddle card',
-                desc: 'Copy a formatted Discord brief for your team channel or print a clean, single-page landscape coach sheet.',
-                icon: FileDown,
-              },
-            ].map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.step}
-                  className="gsap-step-card rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-elev)] p-6"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--mint)]/15 text-[var(--mint)]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono-num text-xs font-semibold text-[var(--light-muted)]">
-                      {s.step}
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-5 text-xl font-bold text-[var(--light-text)]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--light-secondary)]">
-                    {s.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Interactive Try-It-Now Matchup Launcher (Clean soft-rounded bar) */}
-          <div className="mt-10 rounded-3xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-card)] p-5 sm:p-7">
-            <div className="flex flex-col justify-between gap-2 pb-5 sm:flex-row sm:items-end">
-              <div>
-                <h3 className="font-display text-xl font-bold text-[var(--light-text)]">
-                  Try it right now
-                </h3>
-                <p className="mt-1 text-sm text-[var(--light-secondary)]">
-                  Choose a squad and map below to open its live interactive War-Table immediately.
-                </p>
-              </div>
-              <span className="font-mono-num text-xs text-[var(--mint)]">
-                {manifest.corpus_summary.valid_series_processed} pro series ready
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_1fr_auto]">
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold text-[var(--light-secondary)]">
-                  Opponent Squad ({manifest.teams.length})
-                </span>
-                <select
-                  aria-label="Quick launch target squad"
-                  value={quickTeamId}
-                  onChange={(e) => {
-                    playSfx('click');
-                    setQuickTeamId(e.target.value);
-                  }}
-                  className="min-h-[48px] w-full rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] px-4 text-sm font-medium text-[var(--light-text)] transition-colors hover:border-[var(--mint)]"
-                >
-                  {manifest.teams.map((t) => (
-                    <option key={t.team_id} value={t.team_id}>
-                      {t.team_name} ({t.valid_games_total}g · {t.primary_hz})
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="block">
-                <span className="mb-1.5 block text-xs font-semibold text-[var(--light-secondary)]">
-                  Map ({manifest.maps.length})
-                </span>
-                <select
-                  aria-label="Quick launch battleground map"
-                  value={quickMapName}
-                  onChange={(e) => {
-                    playSfx('click');
-                    setQuickMapName(e.target.value);
-                  }}
-                  className="min-h-[48px] w-full rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] px-4 text-sm font-medium text-[var(--light-text)] transition-colors hover:border-[var(--mint)]"
-                >
-                  {manifest.maps.map((m) => (
-                    <option key={m.map_name} value={m.map_name}>
-                      {m.display_name} ({m.hard_refused_map ? `Refused · ${m.valid_games}g` : `${m.valid_games}g`})
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <button
-                type="button"
-                onClick={() => {
-                  playSfx('tab');
-                  onEnterBrief({ teamId: quickTeamId, mapName: quickMapName, rule: 'all' });
-                }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--mint)] px-7 text-sm font-bold text-[var(--mint-ink)] transition-colors hover:bg-[var(--mint-hover)]"
-              >
-                <span>Open Brief</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 4: FEATURED LIVE EXAMPLES (Bespoke Painted Arenas + Live Map Flip)
-          ===================================================================== */}
-      <section className="light-canvas py-16 md:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink-text)] sm:text-4xl">
-                Explore live match briefs
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                Jump directly into three real scenarios from our dataset, or flip any card to preview the live 60cm tactical map right here.
-              </p>
-            </div>
             <button
               type="button"
-              onClick={() => {
-                playSfx('tab');
-                onEnterAudit();
-              }}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--border-bone-strong)] bg-[var(--paper-card)] px-5 text-xs font-bold text-[var(--ink-text)] transition-colors hover:bg-[var(--obsidian)] hover:text-[var(--light-text)]"
+              onClick={selectedStory.onAction}
+              className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full bg-[var(--light-text)] px-5 text-xs font-bold text-[var(--obsidian-deep)] transition-colors hover:bg-[var(--mint-brush)] hover:text-[var(--mint-ink)]"
             >
-              <span>Inspect Methodology &amp; Proofs</span>
+              <span>{selectedStory.actionLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {/* Example 1: FlyQuest Red · Haven */}
-            <article className="gsap-example-card card-elevated flex flex-col overflow-hidden rounded-3xl">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--cad-ground)]">
-                {cadPreview.haven ? (
-                  <BlueprintCanvas
-                    cad={heroCad}
-                    brief={heroBrief}
-                    activeRule="all"
-                    showLayer1={true}
-                    showLayer2={true}
-                    compact={true}
-                    instanceKey="land-fq"
-                  />
-                ) : (
-                  <img
-                    src="/art/region-haven.webp"
-                    alt="Painted three-courtyard mountain fortress arena representing Haven"
-                    width={1200}
-                    height={675}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                )}
+          {/* PART B: EXPLICIT 3-STEP USER FLOW + QUICK-DEPLOY LAUNCHER */}
+          <div id="how-it-works" className="mt-14 border-t border-[var(--border-dark)] pt-12">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="font-epic text-2xl font-extrabold uppercase tracking-[0.1em] text-[var(--light-text)] sm:text-3xl">
+                How to Prep a Match in 3 Steps
+              </h2>
+              <p className="mt-2 text-sm text-[var(--light-secondary)]">
+                From picking your opponent to handing players a one-page stage brief in under 60 seconds.
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {[
+                {
+                  step: 'Step 1',
+                  title: 'Pick opponent & map',
+                  desc: 'Choose any of the 38 pro teams and 13 VALORANT maps below. Small samples are flagged automatically.',
+                  icon: SlidersHorizontal,
+                },
+                {
+                  step: 'Step 2',
+                  title: 'Click any rule & VOD slot',
+                  desc: 'Isolate traps, opening utility, or sniper triggers on the 60cm map and tap any VOD round for instant context.',
+                  icon: Target,
+                },
+                {
+                  step: 'Step 3',
+                  title: 'Export your huddle card',
+                  desc: 'Copy a clean Discord summary for your team channel or print a single-page landscape coach sheet.',
+                  icon: FileDown,
+                },
+              ].map((s) => {
+                const Icon = s.icon;
+                return (
+                  <div
+                    key={s.step}
+                    className="gsap-step-card rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/65 p-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono-num text-xs font-semibold text-[var(--light-muted)]">
+                        {s.step}
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-3.5 text-base font-bold text-[var(--light-text)]">
+                      {s.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--light-secondary)] sm:text-sm">
+                      {s.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Soft-Rounded Quick-Deploy Squad & Map Bar with Painted Brush CTA */}
+            <div className="mt-6 rounded-2xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)]/80 p-5 md:p-6">
+              <div className="grid grid-cols-1 items-end gap-4 sm:grid-cols-[1fr_1fr_auto]">
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-[var(--light-secondary)]">
+                    Target Squad ({manifest.teams.length} Teams)
+                  </span>
+                  <select
+                    aria-label="Quick launch target squad"
+                    value={quickTeamId}
+                    onChange={(e) => {
+                      playSfx('click');
+                      setQuickTeamId(e.target.value);
+                    }}
+                    className="min-h-[48px] w-full rounded-xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3.5 text-sm font-medium text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)]"
+                  >
+                    {manifest.teams.map((t) => (
+                      <option key={t.team_id} value={t.team_id}>
+                        {t.team_name} ({t.valid_games_total}g · {t.primary_hz})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold text-[var(--light-secondary)]">
+                    Battleground Map ({manifest.maps.length} CAD Arenas)
+                  </span>
+                  <select
+                    aria-label="Quick launch battleground map"
+                    value={quickMapName}
+                    onChange={(e) => {
+                      playSfx('click');
+                      setQuickMapName(e.target.value);
+                    }}
+                    className="min-h-[48px] w-full rounded-xl border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3.5 text-sm font-medium text-[var(--light-text)] transition-colors hover:border-[var(--mint-brush)]"
+                  >
+                    {manifest.maps.map((m) => (
+                      <option key={m.map_name} value={m.map_name}>
+                        {m.display_name} ({m.hard_refused_map ? `REFUSED · ${m.valid_games}g` : `${m.valid_games}g`})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
                 <button
                   type="button"
-                  onClick={() => toggleCad('haven')}
-                  className="absolute right-3 top-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--obsidian-deep)]/90 px-3.5 text-xs font-semibold text-[var(--light-text)] shadow-md transition-colors hover:bg-[var(--mint)] hover:text-[var(--mint-ink)]"
+                  onClick={() => {
+                    playSfx('tab');
+                    onEnterBrief({ teamId: quickTeamId, mapName: quickMapName, rule: 'all' });
+                  }}
+                  className="brush-cta-mint inline-flex min-h-[50px] items-center justify-center gap-1.5 px-8 font-epic text-sm font-extrabold uppercase tracking-[0.12em]"
                 >
-                  <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{cadPreview.haven ? 'Show Art' : 'Preview Live Map'}</span>
+                  <span>Launch Brief</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="text-[var(--c9-cyan-dark)]">Opponent Scouting</span>
-                    <span className="font-mono-num text-[var(--ink-muted)]">{heroBrief?.valid_games ?? 12} games</span>
+        {/* Torn edge transitioning downward into Weathered Parchment */}
+        <TornBandSeam fillClass="fill-[var(--parchment)]" variant="b" />
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: THE 6 TACTICAL GUIDES (Restored 6-Card Vertical Showcase Strip
+          + Dota 2 VP Gaming Sumi-Ink Crimson/White Editorial Dossier — Made 100% Meaningful!)
+          ===================================================================== */}
+      <section className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
+        <div className="mx-auto max-w-[1360px] px-4 md:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
+              The 6 Tactical Guides
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
+              Original Barrierdrop personas representing the six modules of your scouting workflow. Click any portrait to see the exact problem it solves, how coaches use it, and jump straight into live data.
+            </p>
+          </div>
+
+          {/* Iconic 6-Column Tall Vertical Portrait Showcase Strip (Soft Rounded Corners) */}
+          <div
+            className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3"
+            role="group"
+            aria-label="Barrierdrop tactical guide modules"
+          >
+            {operatives.map((op) => {
+              const isSelected = op.id === activeOp.id;
+              return (
+                <button
+                  key={op.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    playSfx('click');
+                    setSelectedOp(op.id);
+                  }}
+                  className="gsap-op-card champion-card group flex aspect-[3/4] w-full flex-col justify-end text-left lg:aspect-[2/4.2]"
+                >
+                  <img
+                    src={op.portrait}
+                    alt={op.portraitAlt}
+                    width={560}
+                    height={960}
+                    loading="lazy"
+                    className="champion-portrait-img absolute inset-0"
+                  />
+                  {/* Soft Pill Index Badge Top-Left */}
+                  <span className="relative z-10 mb-auto ml-2.5 mt-2.5 inline-block self-start rounded-full bg-[var(--obsidian-deep)]/85 px-2.5 py-0.5 font-mono-num text-[10px] font-bold tracking-wider text-[var(--light-text)]">
+                    {op.index}
+                  </span>
+
+                  {/* Dark Gradient Bottom Nameplate */}
+                  <div className="champion-nameplate relative z-10 w-full px-3 pb-3.5 pt-10 text-center">
+                    <div
+                      className={`font-epic text-sm font-extrabold uppercase tracking-[0.12em] ${
+                        isSelected ? 'text-[var(--light-text)]' : 'text-[var(--mint-brush)]'
+                      }`}
+                    >
+                      {op.name}
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-semibold text-[var(--light-secondary)]">
+                      {op.role}
+                    </div>
                   </div>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-[var(--ink-text)]">
-                    {heroTeam.team_name} · Haven
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {siteAGap
-                      ? `${siteAGap.label} is left open ${unanchoredPct}% of defense rounds, and ${heroBrief?.card03_operator?.team_carriers[0]?.player ?? 'their AWPer'} buys Operator ${(heroOpPeak ?? 71.1).toFixed(1)}% on full buys.`
-                      : 'Complete 3-rule opponent dossier with Sentinel gaps, corridors, and sniper timings.'}
-                  </p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ICONIC SUMI-INK SPLASH + SOFT-ROUNDED CRIMSON & WHITE EDITORIAL DOSSIER */}
+          <div className="relative mt-10">
+            <div className="ink-spine-band px-6 py-14 text-[var(--light-text)] sm:px-10 sm:py-16 md:px-14 md:py-20">
+              <div
+                ref={dossierRef}
+                className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,0.95fr)_minmax(0,1.13fr)] lg:gap-4"
+              >
+                {/* Left Ink Spine Header: Index + Module Title + Live Metric */}
+                <div className="flex flex-col justify-between pr-0 lg:pr-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-5xl font-extrabold leading-none text-[var(--light-text)] sm:text-6xl">
+                        {activeOp.index}
+                      </span>
+                      <span className="rounded-full bg-[var(--mint-brush)]/15 px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
+                        {activeOp.role}
+                      </span>
+                    </div>
+                    <h3 className="font-epic mt-3 text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--light-text)]">
+                      {activeOp.name}
+                    </h3>
+                    <div className="mt-3 h-1 w-12 rounded-full bg-[var(--signal-crimson)]" aria-hidden="true" />
+                  </div>
+
+                  <div className="mt-6">
+                    <div className="font-display text-4xl font-extrabold leading-none text-[var(--mint-brush)] sm:text-5xl">
+                      {activeOp.headlineMetric}
+                    </div>
+                    <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
+                      {activeOp.headlineLabel}
+                    </div>
+                  </div>
                 </div>
+
+                {/* Middle Crimson Tactical Card (Soft Rounded, Clear Problem + Usage) */}
+                <div className="flex flex-col justify-between rounded-2xl bg-[var(--signal-crimson)] p-6 text-[var(--paper-card)] shadow-2xl">
+                  <div>
+                    <div className="border-b border-[var(--paper-card)]/25 pb-2.5 text-xs font-bold uppercase tracking-wider text-[var(--paper-card)]/90">
+                      What {activeOp.name} Solves
+                    </div>
+                    <dl className="mt-4 space-y-3.5 text-xs">
+                      <div>
+                        <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
+                          Problem Solved
+                        </dt>
+                        <dd className="mt-0.5 text-sm font-semibold leading-snug text-[var(--paper-card)]">
+                          {activeOp.problemSolved}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
+                          How to Use
+                        </dt>
+                        <dd className="mt-0.5 text-sm font-semibold leading-snug text-[var(--paper-card)]">
+                          {activeOp.howToUse}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
+                          Verified Signal
+                        </dt>
+                        <dd className="mt-0.5 font-mono-num text-xs font-bold text-[var(--paper-card)]">
+                          {activeOp.liveProof}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+
+                {/* Right Crisp White Editorial Dossier Block (Soft Rounded + Direct Launch CTA) */}
+                <div className="flex flex-col justify-between rounded-2xl bg-[var(--paper-card)] p-6 text-[var(--ink-text)] shadow-2xl sm:p-7">
+                  <div>
+                    <div className="flex items-center justify-between border-b border-[var(--border-bone)] pb-3">
+                      <span className="font-epic text-sm font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)]">
+                        Module Brief · {activeOp.name}
+                      </span>
+                      <span className="rounded-full bg-[var(--signal-crimson-soft)] px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-[var(--signal-crimson-dark)]">
+                        LIVE DATA
+                      </span>
+                    </div>
+                    <p className="mt-4 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-[15px]">
+                      {activeOp.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-bone)] pt-4">
+                    <button
+                      type="button"
+                      onClick={activeOp.onAction}
+                      className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--obsidian)] px-6 text-xs font-bold text-[var(--paper-card)] transition-colors hover:bg-[var(--signal-crimson)]"
+                    >
+                      <span>{activeOp.ctaLabel}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <span className="font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
+                      {operatives.findIndex((o) => o.id === activeOp.id) + 1} / {operatives.length}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 4: TORN-EDGE DARK MANIFESTO STRIP (The Three Rules)
+          ===================================================================== */}
+      <section className="obsidian-mist-band relative text-[var(--light-text)]">
+        <TornBandSeam fillClass="fill-[var(--parchment)]" flip={true} variant="a" />
+
+        <div className="mx-auto max-w-3xl px-4 py-14 text-center md:px-8 md:py-20">
+          <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.1em] text-[var(--light-text)] sm:text-4xl">
+            One Page. Three Rules. Zero Bluffing.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[var(--light-secondary)] sm:text-base">
+            Every opponent brief is capped to three clear coaching rules validated across{' '}
+            <strong className="font-semibold text-[var(--light-text)]">
+              {audit ? audit.walkforward.expanding_folds : 717} zero-leakage chronological folds
+            </strong>
+            . If a map has fewer than 10 games or an ability has no physical trajectory, Barrierdrop locks the call instead of guessing.
+          </p>
+        </div>
+
+        <TornBandSeam fillClass="fill-[var(--parchment)]" variant="a" />
+      </section>
+
+      {/* =====================================================================
+          SECTION 5: THE BATTLEGROUNDS (Restored Ruined King Alternating Arenas
+          + 1st./2nd./3rd. Editorial Index + Brush-Masked Art + Live 60cm CAD Flip)
+          ===================================================================== */}
+      <section className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
+        <div className="mx-auto max-w-[1320px] px-4 md:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
+              The Battlegrounds
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
+              Three real match scenarios from our dataset. Flip any painted arena into its live 60cm tactical map right here, or jump into the full brief.
+            </p>
+          </div>
+
+          <div className="mt-14 space-y-16 md:space-y-24">
+            {/* ROW 1 (1st.): FLYQUEST RED · HAVEN */}
+            <article className="gsap-battleground grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.35fr)] lg:gap-12">
+              <div className="flex flex-col items-center text-center">
+                <span className="font-display text-2xl font-extrabold tracking-wide text-[var(--signal-crimson)]">
+                  1st.
+                </span>
+                <RegionEmblem kind="haven" className="mt-2 h-24 w-24 sm:h-28 sm:w-28" />
+                <h3 className="font-epic mt-4 text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl">
+                  Haven
+                </h3>
+                <div className="mt-1 font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
+                  {heroTeam.team_name} · {heroBrief?.valid_games ?? 12}g HIGH FILM · 5Hz
+                </div>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {siteAGap
+                    ? `${siteAGap.label} is left open ${unanchoredPct}% of defense rounds, while ${heroBrief?.card03_operator?.team_carriers[0]?.player ?? 'their AWPer'} buys Operator ${(heroOpPeak ?? 71.1).toFixed(1)}% on full buys.`
+                    : 'Full three-rule tactical brief with off-camera Sentinel setups, opening corridors, and VOD jump slots.'}
+                </p>
 
                 <button
                   type="button"
@@ -659,65 +1031,101 @@ export function LandingShowcase({
                     playSfx('tab');
                     onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: 'all' });
                   }}
-                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--obsidian)] px-5 text-sm font-bold text-[var(--light-text)] transition-colors hover:bg-[var(--c9-cyan-dark)]"
+                  className="brush-ribbon-btn mt-6 inline-flex min-h-[48px] min-w-[220px] items-center justify-center px-8 font-epic text-xs font-extrabold uppercase tracking-[0.12em]"
                 >
-                  <span>Inspect Haven Brief</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Inspect Haven Brief
                 </button>
+              </div>
+
+              <div className="region-art-shadow relative">
+                <div className="region-art-mask relative aspect-[16/9] w-full overflow-hidden bg-[var(--cad-ground)]">
+                  {cadRegionView.haven ? (
+                    <BlueprintCanvas
+                      cad={heroCad}
+                      brief={heroBrief}
+                      activeRule="all"
+                      showLayer1={true}
+                      showLayer2={true}
+                      compact={true}
+                      instanceKey="land-fq"
+                    />
+                  ) : (
+                    <img
+                      src="/art/region-haven.webp"
+                      alt="Painted Haven three-site courtyard arena in golden dusk light"
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+                <div className="mt-3 flex justify-center lg:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => toggleRegionCad('haven')}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border-bone-strong)] bg-[var(--paper-card)] px-4 font-mono-num text-xs font-bold text-[var(--ink-text)] shadow-sm transition-colors hover:bg-[var(--obsidian)] hover:text-[var(--paper-card)]"
+                  >
+                    <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{cadRegionView.haven ? 'Show Painted Art' : 'Preview Live 60cm Map'}</span>
+                  </button>
+                </div>
               </div>
             </article>
 
-            {/* Example 2: Cloud9 Self-Scout */}
-            <article className="gsap-example-card card-elevated flex flex-col overflow-hidden rounded-3xl">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--cad-ground)]">
-                {cadPreview['self-scout'] ? (
-                  <BlueprintCanvas
-                    cad={heroCad}
-                    brief={c9HavenBrief}
-                    activeRule="1"
-                    showLayer1={true}
-                    showLayer2={true}
-                    compact={true}
-                    instanceKey="land-c9"
-                  />
-                ) : (
-                  <img
-                    src="/art/region-selfscout.webp"
-                    alt="Painted cliffside tactical war-observatory overlooking emerald mist"
-                    width={1200}
-                    height={675}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                )}
-                <button
-                  type="button"
-                  onClick={() => toggleCad('self-scout')}
-                  className="absolute right-3 top-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--obsidian-deep)]/90 px-3.5 text-xs font-semibold text-[var(--light-text)] shadow-md transition-colors hover:bg-[var(--mint)] hover:text-[var(--mint-ink)]"
-                >
-                  <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{cadPreview['self-scout'] ? 'Show Art' : 'Preview Live Map'}</span>
-                </button>
+            {/* ROW 2 (2nd.): CLOUD9 SELF-SCOUT — Art Left / Crest Right */}
+            <article className="gsap-battleground grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.82fr)] lg:gap-12">
+              <div className="region-art-shadow order-2 relative lg:order-1">
+                <div className="region-art-mask relative aspect-[16/9] w-full overflow-hidden bg-[var(--cad-ground)]">
+                  {cadRegionView['self-scout'] ? (
+                    <BlueprintCanvas
+                      cad={heroCad}
+                      brief={c9HavenBrief}
+                      activeRule="all"
+                      showLayer1={true}
+                      showLayer2={true}
+                      compact={true}
+                      instanceKey="land-c9"
+                    />
+                  ) : (
+                    <img
+                      src="/art/region-selfscout.webp"
+                      alt="Painted atmospheric moonlit tactical sanctuary with emerald mist"
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+                <div className="mt-3 flex justify-center lg:justify-start">
+                  <button
+                    type="button"
+                    onClick={() => toggleRegionCad('self-scout')}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--border-bone-strong)] bg-[var(--paper-card)] px-4 font-mono-num text-xs font-bold text-[var(--ink-text)] shadow-sm transition-colors hover:bg-[var(--obsidian)] hover:text-[var(--paper-card)]"
+                  >
+                    <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{cadRegionView['self-scout'] ? 'Show Painted Art' : 'Preview Live 60cm Map'}</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="inline-flex items-center gap-1 text-[var(--c9-cyan-dark)]">
-                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Self-Scout Benchmark</span>
-                    </span>
-                    <span className="font-mono-num text-[var(--ink-muted)]">C9 GC &amp; VCT</span>
-                  </div>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-[var(--ink-text)]">
-                    Cloud9 Self-Scout
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    {c9HavenPrimary
-                      ? `Spots Cloud9's own predictable habits before rivals do, like stacking ${c9HavenPrimary.primary_pct.toFixed(1)}% of Haven buy-phase traps on ${c9HavenPrimary.primary_site_label}.`
-                      : 'Compare Cloud9 GC and Cloud9 VCT defensive tendencies against league medians.'}
-                  </p>
+              <div className="order-1 flex flex-col items-center text-center lg:order-2">
+                <span className="font-display text-2xl font-extrabold tracking-wide text-[var(--signal-crimson)]">
+                  2nd.
+                </span>
+                <RegionEmblem kind="self-scout" className="mt-2 h-24 w-24 sm:h-28 sm:w-28" />
+                <h3 className="font-epic mt-4 text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl">
+                  Cloud9 Self-Scout
+                </h3>
+                <div className="mt-1 font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
+                  C9 GC (5Hz) &amp; C9 VCT (1Hz)
                 </div>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {c9HavenPrimary
+                    ? `Spot Cloud9's own predictable tells before opponents do, such as stacking ${c9HavenPrimary.primary_pct}% of Haven buy-phase traps on ${c9HavenPrimary.primary_site}.`
+                    : 'Audit Cloud9 Game Changers and Cloud9 VCT defense habits directly against league benchmarks.'}
+                </p>
 
                 <button
                   type="button"
@@ -725,65 +1133,30 @@ export function LandingShowcase({
                     playSfx('tab');
                     onEnterSelfScout('haven');
                   }}
-                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--obsidian)] px-5 text-sm font-bold text-[var(--light-text)] transition-colors hover:bg-[var(--c9-cyan-dark)]"
+                  className="brush-ribbon-btn mt-6 inline-flex min-h-[48px] min-w-[220px] items-center justify-center px-8 font-epic text-xs font-extrabold uppercase tracking-[0.12em]"
                 >
-                  <span>Open C9 Self-Scout</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Open C9 Self-Scout
                 </button>
               </div>
             </article>
 
-            {/* Example 3: Summit Hard-Refusal Honesty Gate */}
-            <article className="gsap-example-card card-elevated flex flex-col overflow-hidden rounded-3xl">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--cad-ground)]">
-                {cadPreview.summit && summitCad ? (
-                  <BlueprintCanvas
-                    cad={summitCad}
-                    brief={c9SummitBrief}
-                    activeRule="all"
-                    showLayer1={true}
-                    showLayer2={true}
-                    compact={true}
-                    instanceKey="land-summit"
-                  />
-                ) : (
-                  <img
-                    src="/art/region-summit.webp"
-                    alt="Painted snowbound black-basalt mountain fortress representing Summit refusal gate"
-                    width={1200}
-                    height={675}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                )}
-                <button
-                  type="button"
-                  onClick={() => toggleCad('summit')}
-                  className="absolute right-3 top-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[var(--obsidian-deep)]/90 px-3.5 text-xs font-semibold text-[var(--light-text)] shadow-md transition-colors hover:bg-[var(--signal-crimson)]"
-                >
-                  <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{cadPreview.summit ? 'Show Art' : 'Preview Refused Map'}</span>
-                </button>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="inline-flex items-center gap-1 text-[var(--signal-crimson-dark)]">
-                      <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Honesty Gate</span>
-                    </span>
-                    <span className="font-mono-num text-[var(--signal-crimson-dark)]">
-                      {c9SummitBrief?.map_corpus_games ?? 3} games &lt; 10
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-[var(--ink-text)]">
-                    Summit · Refused
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                    Because only {c9SummitBrief?.map_corpus_games ?? 3} games exist on Summit, Barrierdrop locks percentage calls instead of feeding coaches fake small-sample trends.
-                  </p>
+            {/* ROW 3 (3rd.): SUMMIT HARD REFUSAL */}
+            <article className="gsap-battleground grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.35fr)] lg:gap-12">
+              <div className="flex flex-col items-center text-center">
+                <span className="font-display text-2xl font-extrabold tracking-wide text-[var(--signal-crimson)]">
+                  3rd.
+                </span>
+                <RegionEmblem kind="summit" className="mt-2 h-24 w-24 sm:h-28 sm:w-28" />
+                <h3 className="font-epic mt-4 text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl">
+                  Summit
+                </h3>
+                <div className="mt-1 inline-flex items-center gap-1.5 font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>REFUSED · {c9SummitBrief?.map_corpus_games ?? 3} GAMES &lt; 10</span>
                 </div>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  With only {c9SummitBrief?.map_corpus_games ?? 3} games below our 10-game floor, Barrierdrop hard-refuses percentage calls instead of bluffing small-sample trends.
+                </p>
 
                 <button
                   type="button"
@@ -791,11 +1164,45 @@ export function LandingShowcase({
                     playSfx('refused');
                     onEnterSelfScout('summit');
                   }}
-                  className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--signal-crimson)] px-5 text-sm font-bold text-[var(--paper-card)] transition-colors hover:bg-[var(--signal-crimson-dark)]"
+                  className="brush-ribbon-crimson mt-6 inline-flex min-h-[48px] min-w-[220px] items-center justify-center px-8 font-epic text-xs font-extrabold uppercase tracking-[0.12em]"
                 >
-                  <span>Test Refusal Gate</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Test Refusal Gate
                 </button>
+              </div>
+
+              <div className="region-art-shadow relative">
+                <div className="region-art-mask relative aspect-[16/9] w-full overflow-hidden bg-[var(--cad-ground)]">
+                  {cadRegionView.summit && summitCad ? (
+                    <BlueprintCanvas
+                      cad={summitCad}
+                      brief={c9SummitBrief}
+                      activeRule="all"
+                      showLayer1={true}
+                      showLayer2={true}
+                      compact={true}
+                      instanceKey="land-summit"
+                    />
+                  ) : (
+                    <img
+                      src="/art/region-summit.webp"
+                      alt="Painted snowbound mountain fortress under storm clouds with crimson beacons"
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </div>
+                <div className="mt-3 flex justify-center lg:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => toggleRegionCad('summit')}
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[var(--signal-crimson)]/40 bg-[var(--paper-card)] px-4 font-mono-num text-xs font-bold text-[var(--signal-crimson-dark)] shadow-sm transition-colors hover:bg-[var(--signal-crimson)] hover:text-[var(--paper-card)]"
+                  >
+                    <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{cadRegionView.summit ? 'Show Painted Art' : 'Preview Refused Map'}</span>
+                  </button>
+                </div>
               </div>
             </article>
           </div>
@@ -803,31 +1210,69 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 5: CLEAN MINIMAL FOOTER
+          SECTION 6: RAGGED INK MOUNTAIN SILHOUETTE FOOTER (Dota 2 x Ruined King)
           ===================================================================== */}
-      <footer className="border-t border-[var(--border-dark)] bg-[var(--obsidian-deep)] py-12 text-[var(--light-text)]">
+      <div className="parchment-surface">
+        <InkMountainRidge />
+      </div>
+
+      <footer className="bg-[var(--obsidian-deep)] pb-10 pt-4 text-[var(--light-text)] md:pb-14">
         <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 border-b border-[var(--border-dark)] pb-8 md:flex-row md:items-center">
-            <div className="flex items-center gap-3">
-              <BarrierdropCrest className="h-7 w-7" />
-              <div>
-                <div className="font-display text-lg font-bold text-[var(--light-text)]">Barrierdrop</div>
-                <div className="text-xs text-[var(--light-muted)]">
-                  One-page VALORANT tactical match briefs backed by official GRID telemetry.
-                </div>
+          {/* Compact Verification Proof Ledger Strip */}
+          <div className="grid grid-cols-2 gap-6 border-b border-[var(--border-dark)] pb-10 text-center md:grid-cols-4">
+            <div>
+              <div className="font-display text-4xl font-extrabold leading-none text-[var(--mint-brush)]">
+                {audit ? audit.walkforward.expanding_folds : 717}
+              </div>
+              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
+                Zero-Leakage Folds
               </div>
             </div>
+            <div>
+              <div className="font-display text-4xl font-extrabold leading-none text-[var(--signal-crimson)]">
+                {audit ? audit.killed_hypotheses.length : 5} KILLED
+              </div>
+              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
+                Falsified Hypotheses
+              </div>
+            </div>
+            <div>
+              <div className="font-display text-4xl font-extrabold leading-none text-[var(--light-text)]">
+                0 / 12
+              </div>
+              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
+                WebStorm Findings / ijhttp
+              </div>
+            </div>
+            <div>
+              <div className="font-display text-4xl font-extrabold leading-none text-[var(--light-text)]">
+                0 RAW
+              </div>
+              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
+                Strict CSP &amp; License
+              </div>
+            </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-[var(--light-secondary)]">
+          {/* Centered Emblem + Real Navigation Destinations + Legal Attribution */}
+          <div className="mt-10 flex flex-col items-center text-center">
+            <div className="flex items-center gap-3">
+              <BarrierdropCrest className="h-8 w-8" />
+              <span className="font-epic text-xl font-extrabold uppercase tracking-[0.14em] text-[var(--light-text)]">
+                Barrierdrop
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-[var(--light-secondary)]">
               <button
                 type="button"
                 onClick={() => {
                   playSfx('tab');
                   onEnterBrief({ rule: 'all' });
                 }}
-                className="min-h-[44px] hover:text-[var(--mint)]"
+                className="min-h-[44px] px-1 hover:text-[var(--mint-brush)]"
               >
-                Match Brief
+                3-Rule Brief
               </button>
               <button
                 type="button"
@@ -835,7 +1280,7 @@ export function LandingShowcase({
                   playSfx('tab');
                   onEnterSelfScout('haven');
                 }}
-                className="min-h-[44px] hover:text-[var(--mint)]"
+                className="min-h-[44px] px-1 hover:text-[var(--mint-brush)]"
               >
                 C9 Self-Scout
               </button>
@@ -845,15 +1290,15 @@ export function LandingShowcase({
                   playSfx('tab');
                   onEnterAudit();
                 }}
-                className="min-h-[44px] hover:text-[var(--mint)]"
+                className="min-h-[44px] px-1 hover:text-[var(--mint-brush)]"
               >
-                Audit &amp; Proof
+                Audit Evidence
               </button>
               <a
                 href="https://github.com/Faiz-abdurrachman/barrierdrop"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center hover:text-[var(--mint)]"
+                className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--mint-brush)]"
               >
                 GitHub (MIT)
               </a>
@@ -861,16 +1306,16 @@ export function LandingShowcase({
                 href="https://github.com/Faiz-abdurrachman/barrierdrop/blob/main/AI_SHOWCASE.md"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center hover:text-[var(--mint)]"
+                className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--mint-brush)]"
               >
                 AI Showcase
               </a>
             </div>
-          </div>
 
-          <p className="mt-6 text-[11px] leading-relaxed text-[var(--light-muted)]">
-            Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
-          </p>
+            <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-[var(--light-muted)]">
+              Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP hackathon starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
+            </p>
+          </div>
         </div>
       </footer>
     </div>

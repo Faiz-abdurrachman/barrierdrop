@@ -13,11 +13,12 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // 1. Clean v3.0 Landing (/) renders hero, Problem/Urgency/Solution, 3-step User Flow, and live examples
-    await expect(page.getByRole('heading', { name: /See what the camera misses before round one/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Why coaches use Barrierdrop/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /How to prep a match in 60 seconds/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Explore live match briefs/i })).toBeVisible();
+    // 1. v3.1 Restored AAA Showcase Landing (/) with Problem/Urgency/Solution, 3-Step User Flow, 6 Tactical Guides & Battlegrounds
+    await expect(page.getByRole('heading', { name: 'BARRIERDROP', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Why Coaches Use Barrierdrop/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /How to Prep a Match in 3 Steps/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The 6 Tactical Guides/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Battlegrounds/i })).toBeVisible();
 
     const heroImg = page.locator('img.hero-plate-img');
     await expect(heroImg).toBeVisible();
@@ -28,14 +29,18 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.waitForTimeout(800);
     await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
 
-    // Interactive Problem / Urgency / Solution card switch
-    await page.getByRole('button', { name: /Why It Matters Now/i }).click();
+    // Interactive Problem / Urgency / Solution pillar switch
+    await page.getByRole('button', { name: /02 · Why It Matters/i }).click();
     await expect(page.getByRole('button', { name: /Inspect Operator Window/i })).toBeVisible();
 
-    // Interactive Live Map Preview flip on Haven card
-    await page.getByRole('button', { name: /Preview Live Map/i }).first().click();
-    await expect(page.getByRole('button', { name: /Show Art/i }).first()).toBeVisible();
-    await page.getByRole('button', { name: /Show Art/i }).first().click();
+    // Interactive 6 Tactical Guides gimmick switch (Warden -> Cipher)
+    await page.getByRole('button', { name: /Cipher/i }).click();
+    await expect(page.getByText(/Module Brief · Cipher/i)).toBeVisible();
+
+    // Interactive Live 60cm Map preview flip on Haven Battleground
+    await page.getByRole('button', { name: /Preview Live 60cm Map/i }).first().click();
+    await expect(page.getByRole('button', { name: /Show Painted Art/i }).first()).toBeVisible();
+    await page.getByRole('button', { name: /Show Painted Art/i }).first().click();
 
     // Zero horizontal overflow on Landing
     const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -52,8 +57,8 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
     await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-landing-full.png', fullPage: true });
 
-    // 2. Enter /brief via Hero CTA -> FlyQuest Red · Haven 5Hz
-    await page.getByRole('button', { name: /Open Live Match Brief/i }).click();
+    // 2. Enter /brief via Hero Painted Brush CTA -> FlyQuest Red · Haven 5Hz
+    await page.getByRole('button', { name: /Open Live Brief/i }).last().click();
     await expect(page).toHaveURL(/\/brief$/);
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '02 · 0-20s Calibrated Aim Corridor' })).toBeVisible();
@@ -145,7 +150,8 @@ test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () =>
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { name: /See what the camera misses/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'BARRIERDROP', exact: true })).toBeVisible();
+    await page.waitForTimeout(700);
 
     const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(landingOverflowX).toBeLessThanOrEqual(1);
