@@ -7,14 +7,14 @@
 ├────────────────────────┼────────────────────────────────────────────────────┤
 │  Private Environment   │                                                    │
 └────────────────────────┴────────────────────────────────────────────────────┘
-Request 'Barrierdrop Live Edge Contract Suite (12 Assertions)' GET https://barrierdrop.faizzz.web.id
-Request '2. Manifest Lineage, 13 Maps, Summit Refusal & < 512 KB Gzip Budget' GET https://barrierdrop.faizzz.web.id/data/manifest.json
-Request '3. Audit Metrics: 717 Expanding Folds, 4-Class Physics & Zero Raw GRID Files' GET https://barrierdrop.faizzz.web.id/data/audit_metrics.json
-Request '4. Hero Brief (FlyQuest Red 52324) & C9 Self-Scout (Cloud9 GC 3429 & Cloud9 79)' GET https://barrierdrop.faizzz.web.id/data/teams/52324.json
-Request '5. Cloud9 GC (3429): Haven Self-Tell Present & Summit Hard-Refused' GET https://barrierdrop.faizzz.web.id/data/teams/3429.json
-Request '6. CAD Geometry JSON Allowlist Check (Haven)' GET https://barrierdrop.faizzz.web.id/data/maps/haven.json
-Request '7. Anti-Redistribution Probe (Raw GRID Paths MUST NOT Exist!)' GET https://barrierdrop.faizzz.web.id/meta/games.csv
-[?25h
+[0JRequest 'Barrierdrop Live Edge Contract Suite (12 Assertions)' GET https://barrierdrop.faizzz.web.id
+[0JRequest '2. Manifest Lineage, 13 Maps, Summit Refusal & < 512 KB Gzip Budget' GET https://barrierdrop.faizzz.web.id/data/manifest.json
+[0JRequest '3. Audit Metrics: 717 Expanding Folds, 4-Class Physics & Zero Raw GRID Files' GET https://barrierdrop.faizzz.web.id/data/audit_metrics.json
+[0JRequest '4. Hero Brief (FlyQuest Red 52324) & C9 Self-Scout (Cloud9 GC 3429 & Cloud9 79)' GET https://barrierdrop.faizzz.web.id/data/teams/52324.json
+[0JRequest '5. Cloud9 GC (3429): Haven Self-Tell Present & Summit Hard-Refused' GET https://barrierdrop.faizzz.web.id/data/teams/3429.json
+[0JRequest '6. CAD Geometry JSON Allowlist Check (Haven)' GET https://barrierdrop.faizzz.web.id/data/maps/haven.json
+[0JRequest '7. Anti-Redistribution Probe (Raw GRID Paths MUST NOT Exist!)' GET https://barrierdrop.faizzz.web.id/meta/games.csv
+[0J[?25h
 
 
 7 requests completed, 0 have failed tests

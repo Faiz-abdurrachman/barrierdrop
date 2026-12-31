@@ -294,11 +294,17 @@ export function App() {
   const activeMapMeta = manifest.maps.find((m) => m.map_name === selectedMap);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[var(--ink-navy)] text-[var(--light-text)]">
-      {/* GLOBAL PERSISTENT TACTICAL NAVY COMMAND BAR */}
-      <header className="no-print sticky top-0 z-40 border-b border-[var(--border-dark)] bg-[#0f1923]/95 backdrop-blur-xs">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-16 md:gap-3 md:px-6">
-          <div className="flex min-w-0 items-center gap-5">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--obsidian-deep)] text-[var(--light-text)]">
+      {/* GLOBAL COMMAND BAR: Floating transparent Kamui x Ruined King nav on /, solid obsidian-teal on workspaces */}
+      <header
+        className={`no-print z-40 ${
+          route === 'home'
+            ? 'nav-over-hero absolute inset-x-0 top-0'
+            : 'nav-solid-workspace sticky top-0'
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-18 sm:px-6 md:gap-4 md:px-8">
+          <div className="flex min-w-0 items-center gap-4 lg:gap-6">
             <button
               type="button"
               onClick={() => navigate('home')}
@@ -307,10 +313,10 @@ export function App() {
             >
               <BarrierdropCrest className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
               <div className="leading-none">
-                <span className="font-display block text-xl font-extrabold uppercase tracking-wider text-[var(--light-text)] sm:text-2xl">
+                <span className="font-epic block text-xs font-extrabold uppercase tracking-[0.09em] text-[var(--light-text)] sm:text-lg sm:tracking-[0.14em]">
                   Barrierdrop
                 </span>
-                <span className="hidden font-mono-num text-[9px] font-semibold uppercase tracking-widest text-[var(--c9-cyan)] sm:block">
+                <span className="hidden font-mono-num text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--mint-brush)] sm:block">
                   3-Rule Match Briefs
                 </span>
               </div>
@@ -330,13 +336,13 @@ export function App() {
                   key={id}
                   type="button"
                   onClick={() => navigate(id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-mono-num text-xs font-bold uppercase tracking-wider ${
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-epic text-xs font-bold uppercase tracking-[0.14em] transition-colors ${
                     route === id
-                      ? 'border-[var(--signal-crimson)] text-[var(--light-text)]'
-                      : 'border-transparent text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                      ? 'border-[var(--mint-brush)] text-[var(--light-text)]'
+                      : 'border-transparent text-[var(--light-secondary)] hover:text-[var(--light-text)]'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{label}</span>
                 </button>
               ))}
@@ -351,13 +357,17 @@ export function App() {
               aria-pressed={sfxOn}
               aria-label={sfxOn ? 'Mute tactical audio cues' : 'Enable tactical audio cues'}
               title={sfxOn ? 'Tactical SFX On' : 'Tactical SFX Off (click to enable)'}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap border px-2 font-mono-num text-[11px] font-semibold uppercase sm:px-2.5 ${
+              className={`inline-flex min-h-[40px] w-[40px] items-center justify-center gap-1.5 whitespace-nowrap border font-mono-num text-[11px] font-semibold uppercase transition-colors sm:w-auto sm:px-2.5 ${
                 sfxOn
-                  ? 'border-[var(--c9-cyan)] bg-[var(--c9-cyan-soft)] text-[var(--c9-cyan)]'
-                  : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                  ? 'border-[var(--mint-brush)] bg-[var(--c9-cyan-soft)] text-[var(--mint-brush)]'
+                  : 'border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/60 text-[var(--light-secondary)] hover:border-[var(--light-text)] hover:text-[var(--light-text)]'
               }`}
             >
-              {sfxOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              {sfxOn ? (
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
               <span className="hidden sm:inline">{sfxOn ? 'SFX ON' : 'SFX'}</span>
             </button>
 
@@ -370,20 +380,20 @@ export function App() {
                     playSfx('click');
                     setShowHzPopover((v) => !v);
                   }}
-                  className={`inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap border px-2 font-mono-num text-[11px] font-bold sm:px-2.5 ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap border px-2 font-mono-num text-[11px] font-bold sm:px-2.5 ${
                     activeHz === '5Hz'
-                      ? 'border-[var(--c9-cyan)]/60 bg-[var(--c9-cyan-soft)] text-[var(--c9-cyan)]'
-                      : 'border-[var(--signal-crimson)]/60 bg-[var(--signal-crimson-soft)] text-[var(--signal-crimson)]'
+                      ? 'border-[var(--mint-brush)]/60 bg-[var(--c9-cyan-soft)] text-[var(--mint-brush)]'
+                      : 'border-[var(--signal-crimson)]/70 bg-[var(--signal-crimson-soft)] text-[var(--light-text)]'
                   }`}
                 >
-                  <Radio className="h-3 w-3 shrink-0" />
+                  <Radio className="h-3 w-3 shrink-0" aria-hidden="true" />
                   <span className="sm:hidden">{activeHz}</span>
                   <span className="hidden sm:inline">
                     {activeHz === '5Hz' ? '5Hz · 3D Ray' : '1Hz · Nearest Frame'}
                   </span>
                 </button>
                 {showHzPopover && (
-                  <div className="absolute right-0 top-11 z-50 w-72 border-2 border-[var(--border-dark-strong)] bg-[var(--ink-navy-elev)] p-3.5 text-xs text-[var(--light-secondary)] shadow-xl">
+                  <div className="absolute right-0 top-12 z-50 w-72 border-2 border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-3.5 text-xs text-[var(--light-secondary)] shadow-xl">
                     {activeHz === '5Hz'
                       ? '5Hz · 3D Ray. Game Changers 2026 and Masters Toronto feeds carry 5Hz 3D aim vectors and cast velocity (500ms gap ceiling).'
                       : '1Hz · Nearest Frame. VCT Americas 2025 feeds sample movement at 1Hz (1200ms gap ceiling). Barrierdrop snaps to the nearest frame instead of interpolating gaps.'}
@@ -392,15 +402,16 @@ export function App() {
               </div>
             )}
 
-            {/* Primary Chamfered Crimson CTA: Open Live Brief on /, Export Brief on workspace */}
+            {/* Primary CTA: Painted Mint Brush on /, Crimson Export on workspace */}
             {route === 'home' ? (
               <button
                 type="button"
                 onClick={() => navigate('brief')}
-                className="chamfer-sm inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap bg-[var(--signal-crimson)] px-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--bone-paper)] hover:bg-[var(--signal-crimson-dark)] sm:min-h-[40px] sm:gap-1.5 sm:px-4 sm:text-base"
+                className="brush-cta-mint inline-flex min-h-[42px] items-center gap-1 whitespace-nowrap px-4 font-epic text-[11px] font-black uppercase tracking-[0.09em] sm:gap-1.5 sm:px-6 sm:text-xs sm:tracking-[0.12em]"
               >
-                <span>Open Live Brief</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0" />
+                <span className="sm:hidden">Live Brief</span>
+                <span className="hidden sm:inline">Open Live Brief</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             ) : (
               <div className="relative">
@@ -410,28 +421,32 @@ export function App() {
                     playSfx('click');
                     setShowExportMenu((v) => !v);
                   }}
-                  className="chamfer-sm inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap bg-[var(--signal-crimson)] px-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--bone-paper)] hover:bg-[var(--signal-crimson-dark)] sm:min-h-[40px] sm:gap-1.5 sm:px-4 sm:text-base"
+                  className="chamfer-sm inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap bg-[var(--signal-crimson)] px-3.5 font-display text-sm font-bold uppercase tracking-wider text-[var(--paper-card)] hover:bg-[var(--signal-crimson-dark)] sm:px-4 sm:text-base"
                 >
-                  {copiedBrief ? <Check className="h-4 w-4 shrink-0" /> : <Download className="h-4 w-4 shrink-0" />}
+                  {copiedBrief ? (
+                    <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
                   <span className="sm:hidden">{copiedBrief ? 'Copied' : 'Export'}</span>
                   <span className="hidden sm:inline">{copiedBrief ? 'Copied Brief' : 'Export Brief'}</span>
                 </button>
                 {showExportMenu && (
-                  <div className="absolute right-0 top-12 z-50 w-60 border-2 border-[var(--border-dark-strong)] bg-[var(--ink-navy-elev)] p-1.5 shadow-xl">
+                  <div className="absolute right-0 top-12 z-50 w-60 border-2 border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-1.5 shadow-xl">
                     <button
                       type="button"
                       onClick={handleCopyDiscord}
-                      className="flex min-h-[44px] w-full items-center gap-2.5 px-3 text-left text-xs font-semibold text-[var(--light-text)] hover:bg-[var(--ink-navy)]"
+                      className="flex min-h-[44px] w-full items-center gap-2.5 px-3 text-left text-xs font-semibold text-[var(--light-text)] hover:bg-[var(--obsidian)]"
                     >
-                      <Copy className="h-4 w-4 text-[var(--c9-cyan)]" />
+                      <Copy className="h-4 w-4 text-[var(--mint-brush)]" aria-hidden="true" />
                       <span>Copy Discord Markdown</span>
                     </button>
                     <button
                       type="button"
                       onClick={handlePrintCard}
-                      className="flex min-h-[44px] w-full items-center gap-2.5 px-3 text-left text-xs font-semibold text-[var(--light-text)] hover:bg-[var(--ink-navy)]"
+                      className="flex min-h-[44px] w-full items-center gap-2.5 px-3 text-left text-xs font-semibold text-[var(--light-text)] hover:bg-[var(--obsidian)]"
                     >
-                      <Printer className="h-4 w-4 text-[var(--signal-crimson)]" />
+                      <Printer className="h-4 w-4 text-[var(--signal-crimson)]" aria-hidden="true" />
                       <span>Print 1-Page Coach Card</span>
                     </button>
                   </div>
@@ -442,9 +457,9 @@ export function App() {
         </div>
       </header>
 
-      {/* ROUTE 0: EDITORIAL SHOWCASE LANDING (/) */}
+      {/* ROUTE 0: AAA GAME SHOWCASE LANDING (/) */}
       {route === 'home' && (
-        <main className="no-print pb-20 md:pb-0">
+        <main className="no-print pb-14 md:pb-0">
           <LandingShowcase
             manifest={manifest}
             precedent={precedent}
@@ -467,11 +482,6 @@ export function App() {
             }}
             onEnterAudit={() => navigate('audit', { silent: true })}
           />
-          <footer className="border-t border-[var(--border-dark)] bg-[var(--ink-navy-deep)]">
-            <div className="mx-auto max-w-[1440px] px-4 py-5 text-[11px] leading-relaxed text-[var(--light-muted)] md:px-8">
-              Barrierdrop · Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP hackathon starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
-            </div>
-          </footer>
         </main>
       )}
 

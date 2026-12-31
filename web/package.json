@@ -12,9 +12,10 @@
     "verify": "npm run typecheck && npm run build && npm run test:e2e"
   },
   "dependencies": {
+    "@fontsource/archivo": "^6.0.2",
     "@fontsource/barlow-condensed": "^6.0.2",
+    "@fontsource/cinzel": "^6.0.1",
     "@fontsource/jetbrains-mono": "^5.2.5",
-    "@fontsource/space-grotesk": "^6.0.2",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

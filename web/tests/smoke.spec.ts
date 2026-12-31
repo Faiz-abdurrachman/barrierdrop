@@ -13,15 +13,30 @@ test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () =>
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // 1. Editorial Showcase Landing (/) renders bespoke hero art, 3 rules, and 3 live CAD dossiers
+    // 1. AAA Game Showcase Landing (/) renders full-bleed hero cutout, 6 operatives, and 3 battlegrounds
     await expect(page.getByRole('heading', { name: /See what the camera misses/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Deploy Match Brief/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Operatives/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /The Three Rules/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Featured Match Dossiers/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /The Battlegrounds/i })).toBeVisible();
 
     const heroImg = page.locator('img.hero-plate-img');
     await expect(heroImg).toBeVisible();
     const imgWidth = await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
-    expect(imgWidth).toBeGreaterThan(800);
+    expect(imgWidth).toBeGreaterThan(600);
+
+    // Capture above-the-fold Hero BEFORE scrolling to lower interactive sections
+    await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
+
+    // Interactive 6-card Operative showcase switches live dossier readout
+    await page.getByRole('button', { name: /Vector/i }).click();
+    await expect(page.getByRole('heading', { name: 'Vector' })).toBeVisible();
+    await expect(page.getByText(/Field Dossier · Vector/i)).toBeVisible();
+
+    // Interactive Battleground painted-to-CAD flip toggle
+    await page.getByRole('button', { name: /Overlay Live 60cm CAD/i }).click();
+    await expect(page.getByRole('button', { name: /Show Painted Arena/i })).toBeVisible();
+    await page.getByRole('button', { name: /Show Painted Arena/i }).click();
 
     // Zero horizontal overflow on Landing
     const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -31,8 +46,7 @@ test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () =>
     const sfxBtn = page.getByRole('button', { name: /Enable tactical audio cues/i });
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'false');
 
-    // Capture above-the-fold + full landing screenshots for visual QA
-    await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
+    // Capture full-page landing showcase screenshot for visual QA
     await page.screenshot({ path: 'test-results/desktop-landing-full.png', fullPage: true });
 
     // 2. Enter /brief via Hero CTA -> FlyQuest Red · Haven 5Hz
