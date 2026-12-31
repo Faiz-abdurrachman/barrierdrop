@@ -30,7 +30,18 @@ Agents
 Authentication can't be refreshed — run `air logout` then `air login` to re-authenticate
 ```
 
-## 3. Architectural Correction Logged During Stage 2 War-Room (`Flip #17`)
+## 3. Gate-A Live OAuth Check (`2026-12-31 21:28 WIB`)
+
+Running `/home/faiz/.local/bin/air login` interactively on a standard JetBrains account (post-Dec 29 hackathon AI Ultimate promo exhaustion) returned:
+
+```text
+Login failed
+no AI access sources available for your account
+```
+
+**Honesty Decision:** Per our War-Room Gate-A rule, we selected **`No`** on Devpost's *"Did you use JetBrains IDEs with JetBrains Air"* question, committed zero synthetic gateway logs, and anchored the hackathon's JetBrains technology requirement strictly on verified local tooling that executed end-to-end.
+
+## 4. Architectural Correction Logged During Stage 2 War-Room (`Flip #17`)
 
 Installing and inspecting `air 3.3.0` locally corrected a critical misconception before writing code:
 - **`air` CLI is JetBrains' AI Platform Gateway & Agent Manager** (`air login`, `air gateway`, `air agents`, `air policies`, `air plugins`) — it is **not** a git worktree wrapper.
@@ -38,4 +49,4 @@ Installing and inspecting `air 3.3.0` locally corrected a critical misconception
   1. **WebStorm `2026.3.2` (`build WS-263.9005.87`)** — `.idea/inspectionProfiles/Project_Default.xml`, 5 committed `.idea/runConfigurations/*.xml`, and headless static code inspection (`inspect.sh`) that caught 10 real CSS/TypeScript findings missed by `tsc` (resolved cleanly to 0 findings in `webstorm-inspection-report.json`).
   2. **JetBrains IntelliJ HTTP Client (`ijhttp 2026.3`, JBR OpenJDK `25.0.5.1`)** — `.idea/httpRequests/barrierdrop-contract.http` running 12 live production assertions against `https://barrierdrop.faizzz.web.id` (`ijhttp-prod-log.txt`).
   3. **`.junie/guidelines.md`** — repository-level architectural guardrails (GRID license rules, physics contract, strict CSP/Trusted Types, zero hardcoded stats).
-  4. **JetBrains Air `3.3.0` CLI** — installed locally and detecting `antigravity`, `claude-code`, and `codex`; interactive browser OAuth (`air login`) is left cleanly unauthenticated until manual founder sign-in so no fake proxy logs are ever committed.
+  4. **JetBrains Air `3.3.0` CLI** — installed locally and detecting `antigravity`, `claude-code`, and `codex`; interactive OAuth Gate-A tested live and documented verbatim above (`no AI access sources available for your account`).
