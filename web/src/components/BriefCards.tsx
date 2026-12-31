@@ -22,6 +22,8 @@ export function BriefCards({
   showDeviationBadge = false,
 }: BriefCardsProps) {
   const [showRefusalDetail, setShowRefusalDetail] = useState(false);
+  const [showRule1Stats, setShowRule1Stats] = useState(false);
+  const [showRule3Stats, setShowRule3Stats] = useState(false);
 
   const toggleRule = (r: '1' | '2' | '3') => {
     playSfx('click');
@@ -32,31 +34,31 @@ export function BriefCards({
   if (brief.film_tier === 'REFUSED') {
     return (
       <div className="space-y-4">
-        <section className="chamfer-md border-2 border-[var(--signal-crimson)] bg-[var(--bone-card)] p-5 text-[var(--ink-text)]">
-          <div className="hazard-stripe-crimson inline-flex items-center gap-2 border border-[var(--signal-crimson)] px-3 py-1 font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
-            <ShieldAlert className="h-4 w-4 text-[var(--signal-crimson)]" />
+        <section className="rounded-2xl border border-[var(--signal-crimson)]/40 bg-[var(--paper-card)] p-5 text-[var(--ink-text)] shadow-sm">
+          <div className="hazard-stripe-crimson inline-flex items-center gap-2 rounded-full border border-[var(--signal-crimson)]/50 px-3.5 py-1 font-mono-num text-xs font-bold text-[var(--signal-crimson-dark)]">
+            <ShieldAlert className="h-4 w-4 text-[var(--signal-crimson)]" aria-hidden="true" />
             <span>REFUSED · {brief.map_corpus_games} Corpus Games</span>
           </div>
 
-          <h2 className="font-display mt-3 text-4xl font-extrabold uppercase leading-none text-[var(--ink-text)]">
+          <h2 className="font-display mt-3.5 text-2xl font-extrabold leading-tight text-[var(--ink-text)]">
             Brief withheld on {brief.display_name}
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
             {brief.refusal_reason}
           </p>
 
-          <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[var(--border-bone)] py-3 font-mono-num text-xs">
+          <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[var(--paper-inset)] p-3 font-mono-num text-xs">
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Map Corpus</div>
-              <div className="mt-0.5 text-base font-bold text-[var(--ink-text)]">{brief.map_corpus_games}g</div>
+              <div className="text-[10px] font-medium text-[var(--ink-muted)]">Map Corpus</div>
+              <div className="mt-0.5 text-sm font-bold text-[var(--ink-text)]">{brief.map_corpus_games}g</div>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Team Valid</div>
-              <div className="mt-0.5 text-base font-bold text-[var(--ink-text)]">{brief.valid_games}g</div>
+              <div className="text-[10px] font-medium text-[var(--ink-muted)]">Team Valid</div>
+              <div className="mt-0.5 text-sm font-bold text-[var(--ink-text)]">{brief.valid_games}g</div>
             </div>
             <div>
-              <div className="text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Def Full-Buy</div>
-              <div className="mt-0.5 text-base font-bold text-[var(--ink-text)]">{brief.def_fb_rounds} rds</div>
+              <div className="text-[10px] font-medium text-[var(--ink-muted)]">Def Full-Buy</div>
+              <div className="mt-0.5 text-sm font-bold text-[var(--ink-text)]">{brief.def_fb_rounds} rds</div>
             </div>
           </div>
 
@@ -67,16 +69,16 @@ export function BriefCards({
                 playSfx('tab');
                 onJumpMap(brief.redirect_map!);
               }}
-              className="chamfer-sm mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[var(--signal-crimson)] px-4 font-display text-lg font-bold uppercase tracking-wider text-[var(--bone-paper)] transition-colors hover:bg-[var(--signal-crimson-dark)]"
+              className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--signal-crimson)] px-5 text-sm font-bold text-[var(--paper-card)] transition-colors hover:bg-[var(--signal-crimson-dark)]"
             >
               <span>Switch to highest-film map ({brief.redirect_map.toUpperCase()})</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </section>
 
-        <div className="border border-[var(--border-bone)] bg-[var(--bone-inset)] p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-          Percentage bars, directional aim corridors, and win-rate deltas stay locked below 10 corpus map games, 2 team games, or 8 full-buy defense rounds. Raw VOD jump pointers remain unlocked below.
+        <div className="rounded-2xl bg-[var(--paper-inset)] p-4 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          Percentages, aim corridors, and win-rate deltas stay locked below 10 corpus map games, 2 team games, or 8 full-buy defense rounds. Raw VOD timestamps remain accessible below.
         </div>
       </div>
     );
@@ -100,70 +102,64 @@ export function BriefCards({
       {/* Sample-size honesty banner on LOW_FILM or MEDIUM_FILM */}
       {(brief.film_tier === 'LOW_FILM' || brief.film_tier === 'MEDIUM_FILM') && (
         <div
-          className={`flex items-start gap-2 border px-3 py-2 text-xs ${
+          className={`flex items-start gap-2.5 rounded-2xl px-3.5 py-2.5 text-xs ${
             isLowFilm
-              ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson-soft)] text-[var(--signal-crimson-dark)]'
-              : 'border-[var(--border-bone-strong)] bg-[var(--bone-inset)] text-[var(--ink-secondary)]'
+              ? 'bg-[var(--signal-crimson-soft)] text-[var(--signal-crimson-dark)]'
+              : 'bg-[var(--paper-inset)] text-[var(--ink-secondary)]'
           }`}
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-crimson)]" />
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
           <span>
-            <strong className="font-mono-num uppercase">
-              {brief.film_tier.replace('_', ' ')} · {brief.valid_games}g
+            <strong className="font-mono-num">
+              {brief.film_tier.replace('_', ' ')} ({brief.valid_games}g):
             </strong>{' '}
-            —{' '}
             {isLowFilm
-              ? 'Raw counts lead percentages; verify key VOD rounds before match-calling.'
-              : 'Wider CI. Check 95% confidence bands and confirm primary anchor on VOD.'}
+              ? 'Raw counts lead percentages. Confirm key VOD rounds before match-calling.'
+              : 'Moderate sample size. Confirm primary anchor on VOD before locking strat.'}
           </span>
         </div>
       )}
 
-      {/* CARD 01 — Buy-Phase Sentinel Anchor */}
+      {/* CARD 01: Buy-Phase Sentinel Anchor */}
       {c1 && (
         <section
           onClick={() => toggleRule('1')}
           onMouseEnter={() => onSelectRule('1')}
           onMouseLeave={() => onSelectRule('all')}
-          className={`chamfer-md cursor-pointer border-2 bg-[var(--bone-card)] p-4 text-[var(--ink-text)] transition-colors ${
+          className={`cursor-pointer rounded-2xl bg-[var(--paper-card)] p-4 text-[var(--ink-text)] shadow-sm transition-all ${
             activeRule === '1'
-              ? 'border-[var(--c9-cyan-dark)]'
-              : 'border-[var(--border-bone)] hover:border-[var(--ink-navy)]'
+              ? 'ring-2 ring-[var(--c9-cyan-dark)]'
+              : 'border border-[var(--border-bone)] hover:border-[var(--border-bone-strong)]'
           }`}
         >
           <div className="flex items-start justify-between gap-3">
-            <h2 className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
+            <h2 className="text-xs font-bold text-[var(--c9-cyan-dark)]">
               01 · Buy-Phase Sentinel Anchor
             </h2>
             <div className="shrink-0 whitespace-nowrap text-right">
-              <span className="font-display text-3xl font-extrabold leading-none text-[var(--ink-text)]">
-                {isLowFilm
-                  ? `${c1.primary_count}/${c1.anchor_rounds}`
-                  : `${c1.primary_pct.toFixed(1)}%`}
+              <span className="font-display text-2xl font-extrabold leading-none text-[var(--ink-text)]">
+                {isLowFilm ? `${c1.primary_count}/${c1.anchor_rounds}` : `${c1.primary_pct.toFixed(1)}%`}
               </span>
               <span className="ml-1.5 font-mono-num text-[11px] font-medium text-[var(--ink-muted)]">
-                {isLowFilm
-                  ? `(${c1.primary_pct.toFixed(1)}%)`
-                  : `${c1.primary_count}/${c1.anchor_rounds} rds`}
+                {isLowFilm ? `(${c1.primary_pct.toFixed(1)}%)` : `${c1.primary_count}/${c1.anchor_rounds} rds`}
               </span>
             </div>
           </div>
 
-          <p className="mt-1.5 text-xs text-[var(--ink-secondary)]">
-            Stacks buy-phase Sentinel utility on{' '}
+          <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
+            Stacks buy-phase traps on{' '}
             <strong className="font-bold text-[var(--ink-text)]">{c1.primary_site_label}</strong> in{' '}
-            {c1.primary_count}/{c1.anchor_rounds} defense rounds (95% CI {c1.primary_ci95[0]}%-
-            {c1.primary_ci95[1]}%).
+            {c1.primary_count} of {c1.anchor_rounds} defense rounds.
           </p>
 
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
             {c1.anchor_rounds >= 20 &&
               c1.sites
                 .filter((s) => s.pct < 5.0)
                 .map((s) => (
                   <div
                     key={`gap-${s.site}`}
-                    className="inline-flex items-center border border-[var(--signal-crimson)] bg-[var(--signal-crimson-soft)] px-2.5 py-0.5 font-mono-num text-[11px] font-bold text-[var(--signal-crimson-dark)]"
+                    className="inline-flex items-center rounded-full bg-[var(--signal-crimson-soft)] px-3 py-1 font-mono-num text-[11px] font-bold text-[var(--signal-crimson-dark)]"
                   >
                     Un-anchored gap: {s.label} un-anchored {(100 - s.pct).toFixed(1)}% ({s.count}/
                     {c1.anchor_rounds} def rds)
@@ -171,20 +167,19 @@ export function BriefCards({
                 ))}
 
             {showDeviationBadge && c1.deviation_vs_league_pp !== null && (
-              <div className="inline-flex items-center border border-[var(--ink-navy)] bg-[var(--ink-navy)] px-2.5 py-0.5 font-mono-num text-[11px] font-bold text-[var(--bone-paper)]">
+              <div className="inline-flex items-center rounded-full bg-[var(--obsidian)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--light-text)]">
                 {c1.deviation_vs_league_pp >= 0 ? '+' : ''}
-                {c1.deviation_vs_league_pp.toFixed(1)} pp vs {brief.display_name} league median (
-                {c1.league_median_pct}%)
+                {c1.deviation_vs_league_pp.toFixed(1)} pp vs league median ({c1.league_median_pct}%)
               </div>
             )}
           </div>
 
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-3 space-y-2">
             {c1.sites.map((s) => {
               const isDom = s.site === c1.primary_site;
               return (
-                <div key={s.site} className="grid grid-cols-[54px_1fr_64px] items-center gap-2 text-xs">
-                  <span className="font-mono-num font-semibold text-[var(--ink-text)]">{s.label}</span>
+                <div key={s.site} className="grid grid-cols-[54px_1fr_56px] items-center gap-2.5 text-xs">
+                  <span className="font-medium text-[var(--ink-text)]">{s.label}</span>
                   <SvgMeterBar
                     pct={s.pct}
                     tone={isDom ? 'cyan' : 'navy'}
@@ -199,50 +194,58 @@ export function BriefCards({
             })}
           </div>
 
-          {/* Strictly Separated Layer 2: Intent-to-Treat First-Contact vs Conditional Post-Plant */}
-          <div className="mt-3 border border-[var(--border-bone)] bg-[var(--bone-inset)] px-3 py-2 text-[11px]">
-            <div className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-              Scope: League-Wide Full-Buy ({brief.is_three_site ? '3-Site' : '2-Site'} · Not Rival-Only)
-            </div>
-            <div className="mt-1 leading-relaxed text-[var(--ink-secondary)]">
-              Intent-to-treat first-contact away from anchor is flat:{' '}
-              <span className="font-mono-num font-bold text-[var(--ink-text)]">
-                {avoidAllFb.delta_pp >= 0 ? '+' : ''}
-                {avoidAllFb.delta_pp} pp
-              </span>{' '}
-              (p={avoidAllFb.p_value.toFixed(3)}, n={avoidAllFb.arm_a_n + avoidAllFb.arm_b_n}). Conditional post-plant conversion once planted &gt;20m away:{' '}
-              <strong className="text-[var(--ink-text)]">{avoidArm.arm_a_wr_pct}%</strong> vs{' '}
-              {avoidArm.arm_b_wr_pct}% into anchor (
-              <span className="font-mono-num font-bold text-[var(--c9-cyan-dark)]">
-                {avoidArm.delta_pp >= 0 ? '+' : ''}
-                {avoidArm.delta_pp} pp
+          {/* Progressive Disclosure: Keep deep stats 1 click away so card stays clean */}
+          <div className="mt-3 border-t border-[var(--border-bone)] pt-2.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                playSfx('click');
+                setShowRule1Stats((v) => !v);
+              }}
+              className="flex w-full items-center justify-between text-left text-[11px] font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-text)]"
+            >
+              <span>
+                League post-plant lift: +{avoidArm.delta_pp} pp away from anchor (95% CI {c1.primary_ci95[0]}%-
+                {c1.primary_ci95[1]}%)
               </span>
-              , p={avoidArm.p_value.toFixed(4)}).
-            </div>
+              {showRule1Stats ? (
+                <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              )}
+            </button>
+            {showRule1Stats && (
+              <p className="mt-2 rounded-xl bg-[var(--paper-inset)] p-2.5 text-[11px] leading-relaxed text-[var(--ink-secondary)]">
+                League-wide full-buy ({brief.is_three_site ? '3-site' : '2-site'}): intent-to-treat first-contact away from anchor is flat ({avoidAllFb.delta_pp >= 0 ? '+' : ''}
+                {avoidAllFb.delta_pp} pp, p={avoidAllFb.p_value.toFixed(3)}, n=
+                {avoidAllFb.arm_a_n + avoidAllFb.arm_b_n}). Once planted &gt;20m away from anchor, post-plant conversion rises to{' '}
+                <strong>{avoidArm.arm_a_wr_pct}%</strong> vs {avoidArm.arm_b_wr_pct}% into anchor (p=
+                {avoidArm.p_value.toFixed(4)}).
+              </p>
+            )}
           </div>
         </section>
       )}
 
-      {/* CARD 02 — 0-20s Calibrated 3D Aim Corridors + Class D Refusal */}
+      {/* CARD 02: 0-20s Calibrated Aim Corridor */}
       {c2 && (
         <section
           onClick={() => toggleRule('2')}
           onMouseEnter={() => onSelectRule('2')}
           onMouseLeave={() => onSelectRule('all')}
-          className={`chamfer-md cursor-pointer border-2 bg-[var(--bone-card)] p-4 text-[var(--ink-text)] transition-colors ${
+          className={`cursor-pointer rounded-2xl bg-[var(--paper-card)] p-4 text-[var(--ink-text)] shadow-sm transition-all ${
             activeRule === '2'
-              ? 'border-[var(--signal-crimson)]'
-              : 'border-[var(--border-bone)] hover:border-[var(--ink-navy)]'
+              ? 'ring-2 ring-[var(--signal-crimson)]'
+              : 'border border-[var(--border-bone)] hover:border-[var(--border-bone-strong)]'
           }`}
         >
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+            <h2 className="text-xs font-bold text-[var(--signal-crimson-dark)]">
               02 · 0-20s Calibrated Aim Corridor
             </h2>
-            <span className="font-mono-num text-xs font-bold text-[var(--ink-secondary)]">
-              {c2.corridors[0]?.cv_mae_m != null
-                ? `CV ±${c2.corridors[0].cv_mae_m}m`
-                : brief.telemetry_hz}
+            <span className="font-mono-num text-[11px] font-semibold text-[var(--ink-muted)]">
+              {c2.corridors[0]?.cv_mae_m != null ? `CV ±${c2.corridors[0].cv_mae_m}m` : brief.telemetry_hz}
             </span>
           </div>
 
@@ -251,7 +254,7 @@ export function BriefCards({
               {c2.corridors.slice(0, 2).map((cor) => (
                 <div
                   key={cor.ability}
-                  className="flex items-center justify-between gap-2 border border-[var(--border-bone)] bg-[var(--bone-inset)] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-[var(--paper-inset)] px-3.5 py-2.5 text-xs"
                 >
                   <div>
                     <div className="font-mono-num font-bold text-[var(--ink-text)]">
@@ -260,13 +263,13 @@ export function BriefCards({
                         · {cor.origin_sector} ({cor.cast_count})
                       </span>
                     </div>
-                    <div className="text-[11px] text-[var(--ink-secondary)]">
+                    <div className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
                       {cor.physics_class === 'A_BALLISTIC_CORRIDOR'
-                        ? `Band ${cor.p25_m}m-${cor.p75_m}m · ${cor.med_angle_deg}° cone · CV ±${cor.cv_mae_m}m`
+                        ? `Band ${cor.p25_m}m-${cor.p75_m}m · ${cor.med_angle_deg}° cone`
                         : 'Directional cast ray only (no landing guess)'}
                     </div>
                   </div>
-                  <span className="shrink-0 bg-[var(--ink-navy)] px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--bone-paper)]">
+                  <span className="shrink-0 rounded-full bg-[var(--obsidian)] px-2.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--light-text)]">
                     {cor.kinematic_tag === 'STATIONARY_LINEUP'
                       ? 'STATIC'
                       : cor.kinematic_tag === 'RUN_THROW'
@@ -280,13 +283,13 @@ export function BriefCards({
             </div>
           ) : (
             <p className="mt-2 text-xs text-[var(--ink-muted)]">
-              No single Class A or Class C opening cast cleared the 5-cast corridor threshold on this map.
+              No opening utility cast reached the 5-cast threshold on this map.
             </p>
           )}
 
-          {/* Explicit Class D Overlay-Decoupled Refusal Stamp */}
+          {/* Explicit Class D Overlay-Decoupled Refusal Note */}
           {c2.refused_overlays.length > 0 && (
-            <div className="hazard-stripe-crimson mt-2.5 border border-[var(--signal-crimson)] px-3 py-2 text-[11px]">
+            <div className="mt-2.5 rounded-xl bg-[var(--signal-crimson-soft)] px-3.5 py-2 text-[11px]">
               <button
                 type="button"
                 onClick={(e) => {
@@ -294,23 +297,23 @@ export function BriefCards({
                   playSfx('click');
                   setShowRefusalDetail((v) => !v);
                 }}
-                className="flex w-full items-center justify-between gap-2 text-left font-bold text-[var(--signal-crimson-dark)]"
+                className="flex w-full items-center justify-between gap-2 text-left font-semibold text-[var(--signal-crimson-dark)]"
               >
-                <span className="inline-flex items-center gap-1.5 font-mono-num">
-                  <Ban className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" />
+                <span className="inline-flex items-center gap-1.5">
+                  <Ban className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
                   <span>
                     Overlay-Decoupled Refused ({c2.refused_overlays.map((r) => r.ability).join(', ')})
                   </span>
                 </span>
                 {showRefusalDetail ? (
-                  <ChevronUp className="h-3.5 w-3.5 text-[var(--signal-crimson-dark)]" />
+                  <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : (
-                  <ChevronDown className="h-3.5 w-3.5 text-[var(--signal-crimson-dark)]" />
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 )}
               </button>
               {showRefusalDetail && (
-                <p className="mt-2 border-t border-[var(--signal-crimson)]/30 bg-[var(--bone-card)]/95 p-2 leading-relaxed text-[var(--ink-secondary)]">
-                  Target clicks on phased/map overlays (Astra stars, Omen dark-cover, Clove ruse, Brimstone sky-smoke) decouple from the caster 3D view ray. Barrierdrop plots hollow cast-origin rings and withholds landing zones (exact measured speeds live in Audit Evidence).
+                <p className="mt-2 rounded-lg bg-[var(--paper-card)] p-2.5 leading-relaxed text-[var(--ink-secondary)]">
+                  Map-overlay abilities (Astra stars, Omen dark-cover, Clove ruse, Brimstone sky-smoke) decouple from the player 3D view ray. Barrierdrop plots hollow cast-origin rings and withholds landing guesses.
                 </p>
               )}
             </div>
@@ -318,34 +321,34 @@ export function BriefCards({
         </section>
       )}
 
-      {/* CARD 03 — Operator Economy Trigger & 0-20s Window */}
+      {/* CARD 03: Operator Trigger & 0-20s Window */}
       {c3 && (
         <section
           onClick={() => toggleRule('3')}
           onMouseEnter={() => onSelectRule('3')}
           onMouseLeave={() => onSelectRule('all')}
-          className={`chamfer-md cursor-pointer border-2 bg-[var(--bone-card)] p-4 text-[var(--ink-text)] transition-colors ${
+          className={`cursor-pointer rounded-2xl bg-[var(--paper-card)] p-4 text-[var(--ink-text)] shadow-sm transition-all ${
             activeRule === '3'
-              ? 'border-[var(--signal-crimson)]'
-              : 'border-[var(--border-bone)] hover:border-[var(--ink-navy)]'
+              ? 'ring-2 ring-[var(--signal-crimson)]'
+              : 'border border-[var(--border-bone)] hover:border-[var(--border-bone-strong)]'
           }`}
         >
           <div className="flex items-start justify-between gap-2">
-            <h2 className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+            <h2 className="text-xs font-bold text-[var(--signal-crimson-dark)]">
               03 · Operator Trigger &amp; 0-20s Window
             </h2>
-            <span className="font-display text-3xl font-extrabold leading-none text-[var(--ink-text)]">
+            <span className="font-display text-2xl font-extrabold leading-none text-[var(--ink-text)]">
               {(c3.networth_curve[3]?.rate_pct ?? 0).toFixed(1)}%{' '}
-              <span className="font-mono-num text-[11px] font-semibold text-[var(--ink-muted)]">at $35k+</span>
+              <span className="font-mono-num text-[11px] font-medium text-[var(--ink-muted)]">at $35k+</span>
             </span>
           </div>
 
           {c3.team_carriers.length > 0 && (
-            <div className="mt-2 flex flex-wrap gap-1.5 font-mono-num text-[11px]">
+            <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
               {c3.team_carriers.slice(0, 3).map((p) => (
                 <span
                   key={`${p.player}-${p.agent}`}
-                  className="border border-[var(--border-bone)] bg-[var(--bone-inset)] px-2 py-0.5 text-[var(--ink-secondary)]"
+                  className="rounded-full bg-[var(--paper-inset)] px-3 py-1 font-mono-num text-[var(--ink-secondary)]"
                 >
                   <strong className="font-bold text-[var(--ink-text)]">{p.player}</strong> ({p.agent}:{' '}
                   {p.operator_rounds} Op
@@ -373,19 +376,36 @@ export function BriefCards({
             ))}
           </div>
 
-          {/* Full-Buy League 0-20s Op Outcome Swing + Pre-First-Kill Observational Association */}
-          <div className="mt-3 border border-[var(--border-bone)] bg-[var(--bone-inset)] px-3 py-2 text-[11px]">
-            <div className="font-mono-num text-[var(--ink-secondary)]">
-              0-20s Op Swing (n={opSwing.n_fb_op_rounds} FB): Early kill{' '}
-              <strong className="text-[var(--signal-crimson-dark)]">{opSwing.early_kill_0_20s.def_wr_pct}%</strong> → Denied{' '}
-              <strong className="text-[var(--ink-text)]">{opSwing.denied_0_20s.def_wr_pct}%</strong> → Punished 0-25s{' '}
-              <strong className="text-[var(--c9-cyan-dark)]">{opSwing.punished_0_25s.def_wr_pct}%</strong> Def WR.
-            </div>
-            <div className="mt-1 leading-relaxed text-[var(--ink-muted)]">
-              {precedent.operator_economy.anti_op_survives_debiasing
-                ? `Pre-first-kill >=3 anti-Op util: ${antiOp.delta_pp >= 0 ? '+' : ''}${antiOp.delta_pp} pp Atk WR (p=${antiOp.p_value.toFixed(4)}${antiOp.q_value_bh != null ? `, q=${antiOp.q_value_bh.toFixed(4)}` : ''}; observational — variable [0, min(20s, t_fk)] exposure caveat).`
-                : `De-biased pre-first-kill >=3 util delta: ${antiOp.delta_pp >= 0 ? '+' : ''}${antiOp.delta_pp} pp (p=${antiOp.p_value.toFixed(3)}, logged as null in Audit Evidence).`}
-            </div>
+          {/* Clean 1-line 0-20s Op Swing + Collapsible Statistical Caveat */}
+          <div className="mt-3 border-t border-[var(--border-bone)] pt-2.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                playSfx('click');
+                setShowRule3Stats((v) => !v);
+              }}
+              className="flex w-full items-center justify-between gap-2 text-left text-[11px] font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-text)]"
+            >
+              <span>
+                0-20s Op swing:{' '}
+                <strong className="text-[var(--signal-crimson-dark)]">{opSwing.early_kill_0_20s.def_wr_pct}%</strong>{' '}
+                early kill → <strong>{opSwing.denied_0_20s.def_wr_pct}%</strong> denied →{' '}
+                <strong className="text-[var(--c9-cyan-dark)]">{opSwing.punished_0_25s.def_wr_pct}%</strong> punished
+              </span>
+              {showRule3Stats ? (
+                <ChevronUp className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+              )}
+            </button>
+            {showRule3Stats && (
+              <p className="mt-2 rounded-xl bg-[var(--paper-inset)] p-2.5 text-[11px] leading-relaxed text-[var(--ink-muted)]">
+                {precedent.operator_economy.anti_op_survives_debiasing
+                  ? `Across n=${opSwing.n_fb_op_rounds} full-buy Op rounds, pre-first-kill >=3 anti-Op util associates with ${antiOp.delta_pp >= 0 ? '+' : ''}${antiOp.delta_pp} pp Atk WR (p=${antiOp.p_value.toFixed(4)}${antiOp.q_value_bh != null ? `, q=${antiOp.q_value_bh.toFixed(4)}` : ''}; observational with variable [0, min(20s, t_fk)] exposure caveat).`
+                  : `De-biased pre-first-kill >=3 util delta: ${antiOp.delta_pp >= 0 ? '+' : ''}${antiOp.delta_pp} pp (p=${antiOp.p_value.toFixed(3)}, logged as null in Audit Evidence).`}
+              </p>
+            )}
           </div>
         </section>
       )}

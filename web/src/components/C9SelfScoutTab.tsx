@@ -61,24 +61,24 @@ export function C9SelfScoutTab({
         : 'single-AWPer concentration tracked';
       return `C9 VCT Self-Tell (${brief?.display_name} · ${brief?.telemetry_hz}): ${c1.primary_pct.toFixed(1)}% (${c1.primary_count}/${c1.anchor_rounds}) Sentinel concentration on ${c1.primary_site_label}; ${carrierNote}.`;
     }
-    return `Inspect ${team.team_name} defensive structure and sniper economy splits across verified GRID matches.`;
+    return `Inspect ${team.team_name} defensive habits and sniper economy across verified GRID matches.`;
   })();
 
   return (
-    <div className="space-y-4">
-      {/* VCT-Style Roster Switcher & Map Strip (Tactical Navy) */}
-      <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] px-4 py-3">
+    <div className="space-y-5">
+      {/* Clean Soft-Rounded Roster Switcher & Pill Map Bar */}
+      <div className="dark-panel rounded-3xl p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex border border-[var(--border-dark-strong)] bg-[var(--ink-navy-deep)] p-1">
+          <div className="inline-flex rounded-full border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] p-1">
             <button
               type="button"
               onClick={() => {
                 playSfx('tab');
                 onSwitchRoster('c9_gc');
               }}
-              className={`min-h-[40px] px-4 font-display text-lg font-bold uppercase tracking-wider ${
+              className={`min-h-[38px] rounded-full px-4 text-xs font-bold transition-colors ${
                 roster === 'c9_gc'
-                  ? 'bg-[var(--c9-cyan)] text-[var(--ink-navy)]'
+                  ? 'bg-[var(--mint)] text-[var(--mint-ink)]'
                   : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
               }`}
             >
@@ -90,9 +90,9 @@ export function C9SelfScoutTab({
                 playSfx('tab');
                 onSwitchRoster('c9_vct');
               }}
-              className={`min-h-[40px] px-4 font-display text-lg font-bold uppercase tracking-wider ${
+              className={`min-h-[38px] rounded-full px-4 text-xs font-bold transition-colors ${
                 roster === 'c9_vct'
-                  ? 'bg-[var(--signal-crimson)] text-[var(--bone-paper)]'
+                  ? 'bg-[var(--signal-crimson)] text-[var(--paper-card)]'
                   : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
               }`}
             >
@@ -112,14 +112,14 @@ export function C9SelfScoutTab({
                     playSfx(refused ? 'refused' : 'click');
                     onSelectMap(m.map_name);
                   }}
-                  className={`min-h-[40px] border px-3 font-mono-num text-xs font-semibold ${
+                  className={`min-h-[38px] rounded-full border px-3.5 font-mono-num text-xs font-semibold transition-colors ${
                     active && refused
-                      ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson)] text-[var(--bone-paper)]'
+                      ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson)] text-[var(--paper-card)]'
                       : active
-                        ? 'border-[var(--c9-cyan)] bg-[var(--c9-cyan-soft)] text-[var(--c9-cyan)]'
+                        ? 'border-[var(--mint)] bg-[var(--mint)]/15 text-[var(--mint)]'
                         : refused
-                          ? 'border-[var(--signal-crimson)]/40 bg-[var(--ink-navy)] text-[var(--light-secondary)] hover:border-[var(--signal-crimson)]'
-                          : 'border-[var(--border-dark)] bg-[var(--ink-navy)] text-[var(--light-secondary)] hover:border-[var(--border-dark-strong)]'
+                          ? 'border-[var(--signal-crimson)]/40 bg-[var(--obsidian-deep)] text-[var(--light-secondary)] hover:border-[var(--signal-crimson)]'
+                          : 'border-[var(--border-dark)] bg-[var(--obsidian-deep)] text-[var(--light-secondary)] hover:border-[var(--border-dark-strong)]'
                   }`}
                 >
                   {m.display_name} ({m.valid_games}g{refused ? ' · REFUSED' : ''})
@@ -129,28 +129,29 @@ export function C9SelfScoutTab({
           </div>
         </div>
 
-        {/* High-Contrast Self-Tell Alert Strip */}
+        {/* Clean High-Contrast Self-Tell Alert Strip */}
         <div
-          className={`mt-3 flex items-start gap-2.5 border px-3.5 py-2.5 text-xs ${
+          className={`mt-4 flex items-start gap-2.5 rounded-2xl px-4 py-3 text-xs ${
             brief?.film_tier === 'REFUSED'
-              ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson-soft)] text-[var(--light-text)]'
-              : 'border-[var(--c9-cyan)]/45 bg-[var(--c9-cyan-soft)] text-[var(--light-text)]'
+              ? 'bg-[var(--signal-crimson)]/15 text-[var(--light-text)]'
+              : 'bg-[var(--mint)]/10 text-[var(--light-text)]'
           }`}
         >
           <AlertTriangle
             className={`mt-0.5 h-4 w-4 shrink-0 ${
-              brief?.film_tier === 'REFUSED' ? 'text-[var(--signal-crimson)]' : 'text-[var(--c9-cyan)]'
+              brief?.film_tier === 'REFUSED' ? 'text-[var(--signal-crimson)]' : 'text-[var(--mint)]'
             }`}
+            aria-hidden="true"
           />
           <p className="leading-relaxed">{selfTellSummary}</p>
         </div>
       </div>
 
-      {/* Dual-Material War-Table (Left Navy CAD) x Tactical Dossier (Right Warm Bone Paper) */}
+      {/* Split War-Table Map + Warm Alabaster Self-Scout Brief */}
       {cad && brief ? (
         <>
-          <div className="grid grid-cols-1 overflow-hidden border border-[var(--border-dark-strong)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-            <div className="aspect-square max-h-[560px] overflow-hidden bg-[var(--cad-ground)] lg:aspect-auto lg:h-[580px]">
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+            <div className="aspect-square max-h-[560px] overflow-hidden rounded-3xl border border-[var(--border-dark-strong)] bg-[var(--cad-ground)] shadow-xl lg:aspect-auto lg:h-[580px]">
               <BlueprintCanvas
                 cad={cad}
                 brief={brief}
@@ -161,12 +162,12 @@ export function C9SelfScoutTab({
               />
             </div>
 
-            <div className="border-t-2 border-[var(--signal-crimson)] bg-[var(--bone-paper)] p-4 text-[var(--ink-text)] md:p-5 lg:border-l-2 lg:border-t-0">
-              <div className="mb-3 flex items-baseline justify-between border-b border-[var(--border-bone)] pb-2.5">
-                <h2 className="font-display text-3xl font-extrabold uppercase leading-none text-[var(--ink-text)]">
-                  Self-Scout Dossier
+            <div className="rounded-3xl bg-[var(--alabaster)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
+              <div className="mb-4 flex items-baseline justify-between gap-2">
+                <h2 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink-text)]">
+                  Self-Scout Brief
                 </h2>
-                <span className="font-mono-num text-[11px] font-bold uppercase text-[var(--ink-muted)]">
+                <span className="rounded-full bg-[var(--paper-inset)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)]">
                   {team.team_name} · {brief.display_name}
                 </span>
               </div>
@@ -182,11 +183,11 @@ export function C9SelfScoutTab({
           </div>
 
           {brief.key_vod_rounds.length > 0 && (
-            <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] px-4 py-3">
-              <div className="mb-2 font-mono-num text-[11px] font-semibold uppercase tracking-wider text-[var(--light-muted)]">
-                Self-Scout Key VOD Rounds (Click to inspect summary jump pointer)
+            <section className="dark-panel rounded-3xl p-5">
+              <div className="mb-3 font-display text-base font-bold text-[var(--light-text)]">
+                Self-Scout Key VOD Rounds
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                 {brief.key_vod_rounds.map((v) => (
                   <button
                     key={v.slot}
@@ -195,20 +196,22 @@ export function C9SelfScoutTab({
                       playSfx('lock');
                       onOpenVod(v);
                     }}
-                    className="min-h-[44px] border border-[var(--border-dark-strong)] bg-[var(--ink-navy)] px-3 py-1.5 text-left font-mono-num text-xs text-[var(--light-secondary)] hover:border-[var(--c9-cyan)] hover:text-[var(--light-text)]"
+                    className="flex min-h-[64px] flex-col justify-between rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 p-3.5 text-left transition-colors hover:border-[var(--mint)]"
                   >
-                    <span className="font-bold text-[var(--c9-cyan)]">
+                    <div className="font-mono-num text-xs font-bold text-[var(--mint)]">
                       G{v.game_number} · R{v.round_number}
-                    </span>{' '}
-                    · {v.trigger_tag}
+                    </div>
+                    <div className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--light-secondary)]">
+                      {v.trigger_tag}
+                    </div>
                   </button>
                 ))}
               </div>
-            </div>
+            </section>
           )}
         </>
       ) : (
-        <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] p-8 text-center font-mono-num text-xs text-[var(--light-muted)]">
+        <div className="dark-panel rounded-2xl p-8 text-center text-xs text-[var(--light-muted)]">
           Loading {team.team_name} telemetry...
         </div>
       )}

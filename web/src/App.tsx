@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 import {
-  ArrowUpRight,
+  ArrowRight,
   Check,
   Compass,
   Copy,
@@ -90,6 +91,7 @@ export function App() {
   const [sfxOn, setSfxOn] = useState<boolean>(() => isSfxEnabled());
 
   const reqSeqRef = useRef(0);
+  const workspaceRef = useRef<HTMLElement>(null);
 
   const navigate = useCallback((nextRoute: AppRoute, opts?: { silent?: boolean }) => {
     setRoute(nextRoute);
@@ -107,6 +109,22 @@ export function App() {
     }
   }, []);
 
+  // Snappy GSAP transition when entering workspace routes (respects prefers-reduced-motion)
+  useEffect(() => {
+    if (route === 'home') return;
+    const el = workspaceRef.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      void gsap.fromTo(
+        el,
+        { opacity: 0.88, y: 8 },
+        { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity' },
+      );
+    });
+    return () => mm.revert();
+  }, [route]);
+
   // Sync browser Back/Forward navigation
   useEffect(() => {
     const onPop = () => {
@@ -118,8 +136,7 @@ export function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Initial bootstrap: manifest + precedent + default hero (FlyQuest Red 52324 · Haven 5Hz)
-  // Plus non-blocking preload of C9 GC, Summit CAD, and Audit metrics so `/` showcase renders live data.
+  // Initial bootstrap: manifest + precedent + default hero + background preload for landing
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -139,7 +156,6 @@ export function App() {
         setTeamData(td);
         setCadData(cd);
 
-        // Background preload for instant Landing Showcase live dossiers & Audit stats
         Promise.all([
           loadTeamBrief(m.c9_self_scout_ids.c9_gc),
           loadCadMap('summit'),
@@ -164,7 +180,7 @@ export function App() {
     };
   }, []);
 
-  // Load selected team & map lazily with monotonic sequence guard (zero race conditions!)
+  // Load selected team & map lazily with monotonic sequence guard
   useEffect(() => {
     if (!manifest) return;
     const seq = ++reqSeqRef.current;
@@ -202,7 +218,7 @@ export function App() {
     };
   }, [manifest, route, c9Roster, c9Map]);
 
-  // Ensure audit_metrics.json loads if visiting /audit before background preload completes
+  // Ensure audit_metrics.json loads on direct /audit deep-link
   useEffect(() => {
     if (route !== 'audit' || audit) return;
     let alive = true;
@@ -270,8 +286,8 @@ export function App() {
   if (error) {
     return (
       <main className="mx-auto max-w-xl p-6 text-sm">
-        <div className="border-2 border-[var(--signal-crimson)] bg-[var(--ink-navy-elev)] p-5">
-          <h1 className="font-mono-num text-base font-bold text-[var(--signal-crimson)]">Data Load Error</h1>
+        <div className="rounded-2xl border border-[var(--signal-crimson)] bg-[var(--obsidian-elev)] p-6">
+          <h1 className="font-display text-lg font-bold text-[var(--signal-crimson)]">Data Load Error</h1>
           <p className="mt-2 text-[var(--light-secondary)]">{error}</p>
         </div>
       </main>
@@ -280,9 +296,9 @@ export function App() {
 
   if (!manifest || !precedent || !teamData || !cadData || !heroTeamData || !heroCadData) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[var(--ink-navy)] font-mono-num text-xs text-[var(--light-muted)]">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[var(--obsidian-deep)] text-xs text-[var(--light-muted)]">
         <BarrierdropCrest className="h-8 w-8" />
-        <span>Loading Barrierdrop tactical telemetry...</span>
+        <span>Loading Barrierdrop match telemetry...</span>
       </main>
     );
   }
@@ -295,123 +311,79 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--obsidian-deep)] text-[var(--light-text)]">
-      {/* GLOBAL COMMAND BAR: Floating transparent Kamui x Ruined King nav on /, solid obsidian-teal on workspaces */}
-      <header
-        className={`no-print z-40 ${
-          route === 'home'
-            ? 'nav-over-hero absolute inset-x-0 top-0'
-            : 'nav-solid-workspace sticky top-0'
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-18 sm:px-6 md:gap-4 md:px-8">
-          <div className="flex min-w-0 items-center gap-4 lg:gap-6">
-            <button
-              type="button"
-              onClick={() => navigate('home')}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-left sm:gap-2.5"
-              aria-label="Barrierdrop home"
-            >
-              <BarrierdropCrest className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
-              <div className="leading-none">
-                <span className="font-epic block text-xs font-extrabold uppercase tracking-[0.09em] text-[var(--light-text)] sm:text-lg sm:tracking-[0.14em]">
-                  Barrierdrop
-                </span>
-                <span className="hidden font-mono-num text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--mint-brush)] sm:block">
-                  3-Rule Match Briefs
-                </span>
-              </div>
-            </button>
+      {/* SLEEK, FAST, MINIMAL FLOATING NAVBAR (Audited & Decluttered) */}
+      <header className="no-print nav-glass sticky top-0 z-40">
+        <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 px-4 md:px-8">
+          <button
+            type="button"
+            onClick={() => navigate('home')}
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-left"
+            aria-label="Barrierdrop home"
+          >
+            <BarrierdropCrest className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
+            <span className="font-display text-lg font-extrabold tracking-tight text-[var(--light-text)]">
+              Barrierdrop
+            </span>
+          </button>
 
-            {/* Desktop 4 Editorial Command Tabs */}
-            <nav className="hidden items-center gap-1 md:flex" aria-label="Primary sections">
-              {(
-                [
-                  ['home', 'Overview', Compass],
-                  ['brief', '3-Rule Brief', Target],
-                  ['self-scout', 'C9 Self-Scout', ShieldCheck],
-                  ['audit', 'Audit Evidence', Layers],
-                ] as const
-              ).map(([id, label, Icon]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => navigate(id)}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-3.5 font-epic text-xs font-bold uppercase tracking-[0.14em] transition-colors ${
-                    route === id
-                      ? 'border-[var(--mint-brush)] text-[var(--light-text)]'
-                      : 'border-transparent text-[var(--light-secondary)] hover:text-[var(--light-text)]'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{label}</span>
-                </button>
-              ))}
-            </nav>
-          </div>
+          {/* Clean Centered Soft-Pill Navigation Dock */}
+          <nav
+            className="hidden items-center gap-1 rounded-full border border-[var(--border-dark)] bg-[var(--obsidian-elev)]/80 p-1 md:flex"
+            aria-label="Primary sections"
+          >
+            {(
+              [
+                ['home', 'Overview'],
+                ['brief', '3-Rule Brief'],
+                ['self-scout', 'C9 Self-Scout'],
+                ['audit', 'Audit Evidence'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => navigate(id)}
+                className={`min-h-[36px] rounded-full px-4 text-xs font-semibold transition-colors duration-75 ${
+                  route === id
+                    ? 'bg-[var(--light-text)] text-[var(--obsidian-deep)] shadow-sm'
+                    : 'text-[var(--light-secondary)] hover:text-[var(--light-text)]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Optional Web Audio Tactical Micro-SFX Toggle (muted by default) */}
+          {/* Minimal Right Actions: Audio Icon + Single Rounded Primary CTA */}
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={handleToggleSfx}
               aria-pressed={sfxOn}
               aria-label={sfxOn ? 'Mute tactical audio cues' : 'Enable tactical audio cues'}
-              title={sfxOn ? 'Tactical SFX On' : 'Tactical SFX Off (click to enable)'}
-              className={`inline-flex min-h-[40px] w-[40px] items-center justify-center gap-1.5 whitespace-nowrap border font-mono-num text-[11px] font-semibold uppercase transition-colors sm:w-auto sm:px-2.5 ${
+              title={sfxOn ? 'Sound cues on' : 'Sound cues off'}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
                 sfxOn
-                  ? 'border-[var(--mint-brush)] bg-[var(--c9-cyan-soft)] text-[var(--mint-brush)]'
-                  : 'border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)]/60 text-[var(--light-secondary)] hover:border-[var(--light-text)] hover:text-[var(--light-text)]'
+                  ? 'border-[var(--mint)] bg-[var(--mint)]/15 text-[var(--mint)]'
+                  : 'border-[var(--border-dark-strong)] text-[var(--light-secondary)] hover:border-[var(--light-text)] hover:text-[var(--light-text)]'
               }`}
             >
               {sfxOn ? (
-                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                <VolumeX className="h-4 w-4" aria-hidden="true" />
               )}
-              <span className="hidden sm:inline">{sfxOn ? 'SFX ON' : 'SFX'}</span>
             </button>
 
-            {/* Precision Pill (visible on workspace routes) */}
-            {route !== 'home' && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSfx('click');
-                    setShowHzPopover((v) => !v);
-                  }}
-                  className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap border px-2 font-mono-num text-[11px] font-bold sm:px-2.5 ${
-                    activeHz === '5Hz'
-                      ? 'border-[var(--mint-brush)]/60 bg-[var(--c9-cyan-soft)] text-[var(--mint-brush)]'
-                      : 'border-[var(--signal-crimson)]/70 bg-[var(--signal-crimson-soft)] text-[var(--light-text)]'
-                  }`}
-                >
-                  <Radio className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span className="sm:hidden">{activeHz}</span>
-                  <span className="hidden sm:inline">
-                    {activeHz === '5Hz' ? '5Hz · 3D Ray' : '1Hz · Nearest Frame'}
-                  </span>
-                </button>
-                {showHzPopover && (
-                  <div className="absolute right-0 top-12 z-50 w-72 border-2 border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-3.5 text-xs text-[var(--light-secondary)] shadow-xl">
-                    {activeHz === '5Hz'
-                      ? '5Hz · 3D Ray. Game Changers 2026 and Masters Toronto feeds carry 5Hz 3D aim vectors and cast velocity (500ms gap ceiling).'
-                      : '1Hz · Nearest Frame. VCT Americas 2025 feeds sample movement at 1Hz (1200ms gap ceiling). Barrierdrop snaps to the nearest frame instead of interpolating gaps.'}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Primary CTA: Painted Mint Brush on /, Crimson Export on workspace */}
             {route === 'home' ? (
               <button
                 type="button"
                 onClick={() => navigate('brief')}
-                className="brush-cta-mint inline-flex min-h-[42px] items-center gap-1 whitespace-nowrap px-4 font-epic text-[11px] font-black uppercase tracking-[0.09em] sm:gap-1.5 sm:px-6 sm:text-xs sm:tracking-[0.12em]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--mint)] px-4 text-xs font-bold text-[var(--mint-ink)] transition-colors hover:bg-[var(--mint-hover)] sm:px-5"
               >
                 <span className="sm:hidden">Live Brief</span>
                 <span className="hidden sm:inline">Open Live Brief</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             ) : (
               <div className="relative">
@@ -421,7 +393,7 @@ export function App() {
                     playSfx('click');
                     setShowExportMenu((v) => !v);
                   }}
-                  className="chamfer-sm inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap bg-[var(--signal-crimson)] px-3.5 font-display text-sm font-bold uppercase tracking-wider text-[var(--paper-card)] hover:bg-[var(--signal-crimson-dark)] sm:px-4 sm:text-base"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--mint)] px-4 text-xs font-bold text-[var(--mint-ink)] transition-colors hover:bg-[var(--mint-hover)] sm:px-5"
                 >
                   {copiedBrief ? (
                     <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -432,19 +404,19 @@ export function App() {
                   <span className="hidden sm:inline">{copiedBrief ? 'Copied Brief' : 'Export Brief'}</span>
                 </button>
                 {showExportMenu && (
-                  <div className="absolute right-0 top-12 z-50 w-60 border-2 border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-1.5 shadow-xl">
+                  <div className="absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-2xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-1.5 shadow-2xl">
                     <button
                       type="button"
                       onClick={handleCopyDiscord}
-                      className="flex min-h-[44px] w-full items-center gap-2.5 px-3 text-left text-xs font-semibold text-[var(--light-text)] hover:bg-[var(--obsidian)]"
+                      className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian)]"
                     >
-                      <Copy className="h-4 w-4 text-[var(--mint-brush)]" aria-hidden="true" />
-                      <span>Copy Discord Markdown</span>
+                      <Copy className="h-4 w-4 text-[var(--mint)]" aria-hidden="true" />
+                      <span>Copy Discord Summary</span>
                     </button>
                     <button
                       type="button"
                       onClick={handlePrintCard}
-                      className="flex min-h-[44px] w-full items-center gap-2.5 px-3 text-left text-xs font-semibold text-[var(--light-text)] hover:bg-[var(--obsidian)]"
+                      className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian)]"
                     >
                       <Printer className="h-4 w-4 text-[var(--signal-crimson)]" aria-hidden="true" />
                       <span>Print 1-Page Coach Card</span>
@@ -457,9 +429,9 @@ export function App() {
         </div>
       </header>
 
-      {/* ROUTE 0: AAA GAME SHOWCASE LANDING (/) */}
+      {/* ROUTE 0: CLEAN OVERVIEW & USER FLOW LANDING (/) */}
       {route === 'home' && (
-        <main className="no-print pb-14 md:pb-0">
+        <main className="no-print pb-16 md:pb-0">
           <LandingShowcase
             manifest={manifest}
             precedent={precedent}
@@ -487,20 +459,23 @@ export function App() {
 
       {/* WORKSPACE ROUTES (/brief, /self-scout, /audit) */}
       {route !== 'home' && (
-        <main className="no-print mx-auto max-w-[1440px] px-3 pb-24 pt-4 md:px-6 md:pb-10">
-          {/* ROUTE 1: 3-RULE BRIEF (/brief) */}
+        <main
+          ref={workspaceRef}
+          className="no-print mx-auto max-w-[1360px] px-4 pb-24 pt-5 md:px-8 md:pb-12"
+        >
+          {/* ROUTE 1: 3-RULE MATCH BRIEF (/brief) */}
           {route === 'brief' && (
-            <div className="space-y-3">
-              {/* Matchup Control & Layer Ribbon (Compact Single Row on Desktop) */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] px-3.5 py-2">
-                <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2.5">
-                  <label className="flex items-center gap-2 font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--light-muted)]">
+            <div className="space-y-5">
+              {/* Clean Soft-Rounded Matchup Control Toolbar */}
+              <div className="dark-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
+                <div className="grid w-full grid-cols-1 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-[var(--light-secondary)]">
                     <span className="shrink-0">Team</span>
                     <select
                       aria-label="Select target team"
                       value={selectedTeamId}
                       onChange={(e) => handleSelectTeam(e.target.value)}
-                      className="min-h-[38px] w-full border border-[var(--border-dark-strong)] bg-[var(--ink-navy)] px-2.5 text-xs font-semibold text-[var(--light-text)] sm:w-auto"
+                      className="min-h-[42px] w-full rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] px-3 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint)] sm:w-auto"
                     >
                       {manifest.teams.map((t) => (
                         <option key={t.team_id} value={t.team_id}>
@@ -510,7 +485,7 @@ export function App() {
                     </select>
                   </label>
 
-                  <label className="flex items-center gap-2 font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--light-muted)]">
+                  <label className="flex items-center gap-2 text-xs font-semibold text-[var(--light-secondary)]">
                     <span className="shrink-0">Map</span>
                     <select
                       aria-label="Select map"
@@ -520,12 +495,12 @@ export function App() {
                         setSelectedMap(e.target.value);
                         setActiveRule('all');
                       }}
-                      className="min-h-[38px] w-full border border-[var(--border-dark-strong)] bg-[var(--ink-navy)] px-2.5 text-xs font-semibold text-[var(--light-text)] sm:w-auto"
+                      className="min-h-[42px] w-full rounded-xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-deep)] px-3 text-xs font-semibold text-[var(--light-text)] transition-colors hover:border-[var(--mint)] sm:w-auto"
                     >
                       {manifest.maps.map((m) => {
                         const tMap = teamData.maps[m.map_name];
                         const suffix = m.hard_refused_map
-                          ? `REFUSED · ${m.valid_games}g corpus`
+                          ? `Refused · ${m.valid_games}g`
                           : tMap
                             ? `${tMap.valid_games}g · ${tMap.film_tier.replace('_FILM', '')}`
                             : '0g';
@@ -539,21 +514,18 @@ export function App() {
                   </label>
                 </div>
 
+                {/* Clean Pill Map Layer Toggles */}
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="hidden font-mono-num text-[11px] text-[var(--light-muted)] 2xl:inline">
-                    {manifest.corpus_summary.raw_val_series} GRID series ·{' '}
-                    {manifest.corpus_summary.valid_finished_games.toLocaleString()} valid games · Original CAD
-                  </span>
                   <button
                     type="button"
                     onClick={() => {
                       playSfx('click');
                       setShowLayer1((v) => !v);
                     }}
-                    className={`min-h-[38px] border px-2.5 font-mono-num text-[11px] font-bold uppercase ${
+                    className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition-colors ${
                       showLayer1
-                        ? 'border-[var(--c9-cyan)] bg-[var(--c9-cyan-soft)] text-[var(--c9-cyan)]'
-                        : 'border-[var(--border-dark)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                        ? 'border-[var(--mint)] bg-[var(--mint)]/15 text-[var(--mint)]'
+                        : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
                     }`}
                   >
                     Buy-Phase Sentinel
@@ -564,10 +536,10 @@ export function App() {
                       playSfx('click');
                       setShowLayer2((v) => !v);
                     }}
-                    className={`min-h-[38px] border px-2.5 font-mono-num text-[11px] font-bold uppercase ${
+                    className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition-colors ${
                       showLayer2
-                        ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson-soft)] text-[var(--signal-crimson)]'
-                        : 'border-[var(--border-dark)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                        ? 'border-[var(--signal-crimson)] bg-[var(--signal-crimson)]/15 text-[#ff868d]'
+                        : 'border-[var(--border-dark-strong)] text-[var(--light-muted)] hover:text-[var(--light-text)]'
                     }`}
                   >
                     0-20s Corridors &amp; Op
@@ -575,23 +547,49 @@ export function App() {
                 </div>
               </div>
 
-              {/* PRIMARY 58% ILLUMINATED NAVY WAR-TABLE × 42% WARM BONE PAPER TACTICAL DOSSIER */}
-              <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-                <div className="flex flex-col overflow-hidden border-2 border-[var(--border-dark-strong)] bg-[var(--cad-ground)]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-dark)] bg-[var(--ink-navy-deep)] px-3.5 py-2 font-mono-num text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 bg-[var(--c9-cyan)]" aria-hidden="true" />
-                      <span className="font-bold uppercase tracking-wider text-[var(--light-text)]">
+              {/* PRIMARY SPLIT: Interactive 60cm Map (55%) + Clean Warm Alabaster Coach Brief (45%) */}
+              <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+                <div className="flex flex-col overflow-hidden rounded-3xl border border-[var(--border-dark-strong)] bg-[var(--cad-ground)] shadow-xl">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-dark)] bg-[var(--obsidian-elev)]/80 px-5 py-3">
+                    <div>
+                      <div className="font-display text-base font-bold text-[var(--light-text)]">
                         {teamData.team_name} · {activeMapMeta?.display_name ?? selectedMap}
-                      </span>
+                      </div>
+                      <div className="font-mono-num text-[11px] text-[var(--light-muted)]">
+                        {currentBrief
+                          ? `${currentBrief.valid_games} games · ${currentBrief.def_fb_rounds} full-buy defense rounds`
+                          : 'Original 60cm map'}
+                      </div>
                     </div>
-                    <span className="text-[var(--light-muted)]">
-                      {currentBrief
-                        ? `${currentBrief.valid_games}g · ${currentBrief.def_fb_rounds} Def FB · ${currentBrief.film_tier.replace(/_/g, ' ')}`
-                        : '60CM ORIGINAL CAD'}
-                    </span>
+
+                    {/* Telemetry sampling chip neatly placed inside map header */}
+                    <div className="relative">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSfx('click');
+                          setShowHzPopover((v) => !v);
+                        }}
+                        className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 font-mono-num text-[11px] font-semibold ${
+                          activeHz === '5Hz'
+                            ? 'border-[var(--mint)]/50 bg-[var(--mint)]/10 text-[var(--mint)]'
+                            : 'border-[var(--signal-crimson)]/60 bg-[var(--signal-crimson)]/10 text-[#ff868d]'
+                        }`}
+                      >
+                        <Radio className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span>{activeHz === '5Hz' ? '5Hz · 3D Ray' : '1Hz · Nearest Frame'}</span>
+                      </button>
+                      {showHzPopover && (
+                        <div className="absolute right-0 top-10 z-50 w-72 rounded-2xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-4 text-xs leading-relaxed text-[var(--light-secondary)] shadow-2xl">
+                          {activeHz === '5Hz'
+                            ? '5Hz · 3D Ray. Game Changers 2026 and Masters Toronto feeds carry 5Hz 3D aim vectors and cast velocity (500ms gap ceiling).'
+                            : '1Hz · Nearest Frame. VCT Americas 2025 feeds sample movement at 1Hz (1200ms gap ceiling). Barrierdrop snaps to the nearest frame instead of interpolating gaps.'}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div className="aspect-square max-h-[560px] lg:aspect-auto lg:h-[600px]">
+
+                  <div className="aspect-square max-h-[560px] lg:aspect-auto lg:h-[580px]">
                     <BlueprintCanvas
                       cad={cadData}
                       brief={currentBrief}
@@ -604,17 +602,19 @@ export function App() {
                   </div>
                 </div>
 
-                {/* Right Column: Warm Bone Paper Tactical Dossier */}
-                <div className="chamfer-md border-2 border-[var(--ink-navy)] bg-[var(--bone-paper)] p-3.5 text-[var(--ink-text)] md:p-4">
-                  <div className="mb-3 flex items-center justify-between border-b-2 border-[var(--ink-navy)] pb-2">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 bg-[var(--signal-crimson)]" aria-hidden="true" />
-                      <span className="font-display text-xl font-extrabold uppercase tracking-wider text-[var(--ink-text)]">
-                        Tactical Dossier
-                      </span>
+                {/* Right Column: Clean Warm Alabaster 3-Rule Coach Brief */}
+                <div className="rounded-3xl bg-[var(--alabaster)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <div>
+                      <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink-text)]">
+                        3-Rule Coach Brief
+                      </h1>
+                      <p className="text-xs text-[var(--ink-muted)]">
+                        Hover or click any rule to highlight it on the map.
+                      </p>
                     </div>
-                    <span className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                      {activeRule === 'all' ? 'ALL 3 RULES ACTIVE' : `RULE 0${activeRule} ISOLATED`}
+                    <span className="rounded-full bg-[var(--paper-inset)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)]">
+                      {activeRule === 'all' ? 'All 3 active' : `Rule 0${activeRule} focus`}
                     </span>
                   </div>
 
@@ -631,16 +631,15 @@ export function App() {
                       }}
                     />
                   ) : (
-                    <div className="flex flex-col justify-center border border-[var(--border-bone)] bg-[var(--bone-card)] p-6">
-                      <div className="font-mono-num text-xs font-bold uppercase text-[var(--signal-crimson-dark)]">
-                        ZERO FILM · {activeMapMeta?.display_name ?? selectedMap}
+                    <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-6">
+                      <div className="font-mono-num text-xs font-bold text-[var(--signal-crimson-dark)]">
+                        No games recorded on {activeMapMeta?.display_name ?? selectedMap}
                       </div>
-                      <h2 className="font-display mt-2 text-2xl font-extrabold uppercase text-[var(--ink-text)]">
-                        No valid GRID games recorded for {teamData.team_name} on{' '}
-                        {activeMapMeta?.display_name ?? selectedMap}
+                      <h2 className="font-display mt-2 text-xl font-bold text-[var(--ink-text)]">
+                        {teamData.team_name} has zero matches here in our dataset
                       </h2>
-                      <p className="mt-2 text-xs text-[var(--ink-secondary)]">
-                        Jump directly to {teamData.team_name}&apos;s highest-film map in the corpus.
+                      <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+                        Jump straight to {teamData.team_name}&apos;s highest-film map instead.
                       </p>
                       <button
                         type="button"
@@ -648,7 +647,7 @@ export function App() {
                           playSfx('click');
                           setSelectedMap(teamData.default_map);
                         }}
-                        className="chamfer-sm mt-4 inline-flex min-h-[44px] items-center justify-center bg-[var(--ink-navy)] px-4 font-display text-lg font-bold uppercase tracking-wider text-[var(--bone-paper)] hover:bg-[var(--signal-crimson)]"
+                        className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--obsidian)] px-6 text-xs font-bold text-[var(--light-text)] transition-colors hover:bg-[var(--c9-cyan-dark)]"
                       >
                         Open {teamData.default_map.toUpperCase()} Brief
                       </button>
@@ -657,18 +656,23 @@ export function App() {
                 </div>
               </div>
 
-              {/* Bottom Evidence Strip: 5 Key VOD Rounds to Inspect */}
+              {/* Clean Responsive 5-Card VOD Grid (Zero Horizontal Scroll Cutoff!) */}
               {currentBrief && currentBrief.key_vod_rounds.length > 0 && (
-                <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] px-4 py-3">
-                  <div className="mb-2.5 flex items-center justify-between gap-2">
-                    <span className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--c9-cyan)]">
-                      Key VOD Rounds to Inspect (Click for license-safe VOD jump summary)
-                    </span>
-                    <span className="font-mono-num text-[11px] text-[var(--light-muted)]">
-                      {currentBrief.key_vod_rounds.length} / 5 slots
+                <section className="dark-panel rounded-3xl p-5">
+                  <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-base font-bold text-[var(--light-text)]">
+                        Key VOD Rounds to Watch
+                      </h2>
+                      <p className="text-xs text-[var(--light-muted)]">
+                        Click any round to open exact timestamps, opponent context, and copyable VOD reference.
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint)]">
+                      {currentBrief.key_vod_rounds.length} rounds curated
                     </span>
                   </div>
-                  <div className="flex gap-2 overflow-x-auto pb-1">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                     {currentBrief.key_vod_rounds.map((v) => (
                       <button
                         key={v.slot}
@@ -677,16 +681,18 @@ export function App() {
                           playSfx('click');
                           setActiveVod(v);
                         }}
-                        className="min-h-[44px] shrink-0 border border-[var(--border-dark-strong)] bg-[var(--ink-navy)] px-3.5 py-2 text-left font-mono-num text-xs text-[var(--light-secondary)] transition-colors hover:border-[var(--signal-crimson)] hover:text-[var(--light-text)]"
+                        className="flex min-h-[64px] flex-col justify-between rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 p-3.5 text-left transition-colors hover:border-[var(--mint)]"
                       >
-                        <span className="font-bold text-[var(--c9-cyan)]">
+                        <div className="font-mono-num text-xs font-bold text-[var(--mint)]">
                           G{v.game_number} · R{v.round_number}
-                        </span>{' '}
-                        · {v.trigger_tag}
+                        </div>
+                        <div className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--light-secondary)]">
+                          {v.trigger_tag}
+                        </div>
                       </button>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
             </div>
           )}
@@ -719,7 +725,7 @@ export function App() {
                 }}
               />
             ) : (
-              <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] p-6 font-mono-num text-xs text-[var(--light-muted)]">
+              <div className="dark-panel rounded-2xl p-6 text-xs text-[var(--light-muted)]">
                 Loading Cloud9 Self-Scout telemetry...
               </div>
             ))}
@@ -729,14 +735,14 @@ export function App() {
             (audit ? (
               <AuditEvidenceTab audit={audit} precedent={precedent} />
             ) : (
-              <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)] p-6 font-mono-num text-xs text-[var(--light-muted)]">
+              <div className="dark-panel rounded-2xl p-6 text-xs text-[var(--light-muted)]">
                 Loading full-corpus audit metrics...
               </div>
             ))}
 
-          {/* Clean Non-Endorsement Attribution Footer */}
-          <footer className="mt-8 border-t border-[var(--border-dark)] pt-4 text-[11px] leading-relaxed text-[var(--light-muted)]">
-            Barrierdrop · Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP hackathon starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
+          {/* Clean Attribution Footer */}
+          <footer className="mt-10 border-t border-[var(--border-dark)] pt-5 text-[11px] leading-relaxed text-[var(--light-muted)]">
+            Barrierdrop · Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
           </footer>
         </main>
       )}
@@ -744,7 +750,7 @@ export function App() {
       {/* MOBILE BOTTOM 4-TAB THUMB DOCK (>=44px tap targets) */}
       <nav
         aria-label="Mobile navigation"
-        className="no-print fixed inset-x-0 bottom-0 z-40 grid h-14 grid-cols-4 border-t border-[var(--border-dark-strong)] bg-[#0f1923]/95 backdrop-blur-xs md:hidden"
+        className="no-print fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-[var(--border-dark)] bg-[var(--obsidian-deep)]/95 md:hidden"
       >
         {(
           [
@@ -758,11 +764,11 @@ export function App() {
             key={id}
             type="button"
             onClick={() => navigate(id)}
-            className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 font-mono-num text-[10px] font-bold uppercase ${
-              route === id ? 'text-[var(--signal-crimson)]' : 'text-[var(--light-muted)]'
+            className={`flex min-h-[44px] flex-col items-center justify-center gap-1 text-[11px] font-semibold ${
+              route === id ? 'text-[var(--mint)]' : 'text-[var(--light-muted)]'
             }`}
           >
-            <Icon className="h-4 w-4" />
+            <Icon className="h-4 w-4" aria-hidden="true" />
             <span>{label}</span>
           </button>
         ))}

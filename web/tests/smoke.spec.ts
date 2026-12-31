@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () => {
+test.describe('Barrierdrop v3.0 Production E2E, Security & Responsive QA', () => {
   test('Desktop 1440x900: Showcase Landing -> /brief 3 cards & Drawer -> /self-scout & Summit Refusal -> /audit 4 tabs', async ({
     page,
   }) => {
@@ -13,44 +13,47 @@ test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () =>
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
-    // 1. AAA Game Showcase Landing (/) renders full-bleed hero cutout, 6 operatives, and 3 battlegrounds
-    await expect(page.getByRole('heading', { name: /See what the camera misses/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /Deploy Match Brief/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /The Operatives/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /The Three Rules/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /The Battlegrounds/i })).toBeVisible();
+    // 1. Clean v3.0 Landing (/) renders hero, Problem/Urgency/Solution, 3-step User Flow, and live examples
+    await expect(page.getByRole('heading', { name: /See what the camera misses before round one/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Why coaches use Barrierdrop/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /How to prep a match in 60 seconds/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Explore live match briefs/i })).toBeVisible();
 
     const heroImg = page.locator('img.hero-plate-img');
     await expect(heroImg).toBeVisible();
     const imgWidth = await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
     expect(imgWidth).toBeGreaterThan(600);
 
-    // Capture above-the-fold Hero BEFORE scrolling to lower interactive sections
+    // Wait briefly for GSAP hero entrance to settle, then capture clean above-the-fold Hero
+    await page.waitForTimeout(800);
     await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
 
-    // Interactive 6-card Operative showcase switches live dossier readout
-    await page.getByRole('button', { name: /Vector/i }).click();
-    await expect(page.getByRole('heading', { name: 'Vector' })).toBeVisible();
-    await expect(page.getByText(/Field Dossier · Vector/i)).toBeVisible();
+    // Interactive Problem / Urgency / Solution card switch
+    await page.getByRole('button', { name: /Why It Matters Now/i }).click();
+    await expect(page.getByRole('button', { name: /Inspect Operator Window/i })).toBeVisible();
 
-    // Interactive Battleground painted-to-CAD flip toggle
-    await page.getByRole('button', { name: /Overlay Live 60cm CAD/i }).click();
-    await expect(page.getByRole('button', { name: /Show Painted Arena/i })).toBeVisible();
-    await page.getByRole('button', { name: /Show Painted Arena/i }).click();
+    // Interactive Live Map Preview flip on Haven card
+    await page.getByRole('button', { name: /Preview Live Map/i }).first().click();
+    await expect(page.getByRole('button', { name: /Show Art/i }).first()).toBeVisible();
+    await page.getByRole('button', { name: /Show Art/i }).first().click();
 
     // Zero horizontal overflow on Landing
     const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(landingOverflowX).toBeLessThanOrEqual(1);
 
-    // Verify SFX toggle is muted by default and toggles cleanly
+    // Verify SFX toggle is muted by default
     const sfxBtn = page.getByRole('button', { name: /Enable tactical audio cues/i });
     await expect(sfxBtn).toHaveAttribute('aria-pressed', 'false');
 
-    // Capture full-page landing showcase screenshot for visual QA
+    // Scroll to bottom once so GSAP ScrollTrigger reveals complete before fullPage capture
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(700);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-landing-full.png', fullPage: true });
 
     // 2. Enter /brief via Hero CTA -> FlyQuest Red · Haven 5Hz
-    await page.getByRole('button', { name: /Open Live Brief/i }).first().click();
+    await page.getByRole('button', { name: /Open Live Match Brief/i }).click();
     await expect(page).toHaveURL(/\/brief$/);
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '02 · 0-20s Calibrated Aim Corridor' })).toBeVisible();
@@ -62,7 +65,9 @@ test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () =>
     const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(briefOverflowX).toBeLessThanOrEqual(1);
 
+    await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-hero-brief.png', fullPage: false });
+    await page.screenshot({ path: 'test-results/desktop-brief-full.png', fullPage: true });
 
     // Click Card 01 to verify data-active-rule isolation
     await page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' }).click();
@@ -82,6 +87,7 @@ test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () =>
     await page.getByRole('button', { name: 'C9 Self-Scout' }).first().click();
     await expect(page).toHaveURL(/\/self-scout$/);
     await expect(page.getByText(/C9 GC Self-Tell/i)).toBeVisible();
+    await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-c9-self-scout.png', fullPage: false });
 
     // Click Summit map button under Cloud9 GC -> MUST trigger REFUSED hard gate!
@@ -98,6 +104,7 @@ test.describe('Barrierdrop v2.5 Production E2E, Security & Responsive QA', () =>
     await page.getByRole('button', { name: 'Audit Evidence' }).first().click();
     await expect(page).toHaveURL(/\/audit$/);
     await expect(page.getByText(/Class A — Verified Ballistic Aim Corridors/i)).toBeVisible();
+    await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-audit-physics.png', fullPage: false });
 
     await page.getByRole('tab', { name: /Telemetry Hygiene/i }).click();

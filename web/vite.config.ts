@@ -27,5 +27,12 @@ export default defineConfig({
     sourcemap: false,
     cssCodeSplit: false,
     assetsInlineLimit: 0,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          gsap: ['gsap'],
+        },
+      },
+    },
   },
 });

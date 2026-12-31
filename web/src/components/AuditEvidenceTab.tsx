@@ -19,19 +19,19 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
   const igf = audit.hygiene.in_grid_false_audit;
 
   return (
-    <div className="space-y-4">
-      {/* TACTICAL NAVY AUDIT LAB HEADER & 4-TAB BAR */}
-      <div className="border border-[var(--border-dark)] bg-[var(--ink-navy-elev)]">
-        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-dark)] px-4 py-3.5 md:px-5">
+    <div className="space-y-5">
+      {/* CLEAN AUDIT LAB HEADER & SOFT-PILL 4-TAB BAR */}
+      <div className="dark-panel rounded-3xl p-5 md:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[var(--c9-cyan)]">
-              AUDIT LAB // DETERMINISTIC PROOF LEDGER
-            </div>
-            <h1 className="font-display mt-0.5 text-3xl font-extrabold uppercase leading-none text-[var(--light-text)] md:text-4xl">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--light-text)] md:text-3xl">
               Physics Contract, Hygiene &amp; {wf.expanding_folds}-Fold Validation
             </h1>
+            <p className="mt-1 text-xs text-[var(--light-secondary)]">
+              Every rule, walk-forward fold, and disproven hypothesis verified directly from official GRID feeds.
+            </p>
           </div>
-          <div className="font-mono-num text-[11px] text-[var(--light-muted)]">
+          <div className="rounded-full bg-[var(--obsidian-deep)] px-3.5 py-1.5 font-mono-num text-[11px] text-[var(--mint)]">
             {audit.corpus.raw_val_series} raw → {audit.corpus.valid_series_processed} valid series ·{' '}
             {audit.corpus.valid_finished_games.toLocaleString()}g · {audit.corpus.valid_rounds_parsed.toLocaleString()} rounds
           </div>
@@ -40,7 +40,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         <div
           role="tablist"
           aria-label="Audit evidence sections"
-          className="flex flex-wrap gap-1 px-2 pt-1 md:px-4"
+          className="mt-4 flex flex-wrap gap-1.5"
         >
           {(
             [
@@ -59,10 +59,10 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                 playSfx('click');
                 setSubTab(id);
               }}
-              className={`min-h-[44px] border-b-2 px-4 font-mono-num text-xs font-bold uppercase tracking-wider ${
+              className={`min-h-[40px] rounded-full px-4 text-xs font-semibold transition-colors ${
                 subTab === id
-                  ? 'border-[var(--signal-crimson)] bg-[var(--ink-navy)] text-[var(--light-text)]'
-                  : 'border-transparent text-[var(--light-muted)] hover:text-[var(--light-text)]'
+                  ? 'bg-[var(--light-text)] text-[var(--obsidian-deep)] shadow-sm'
+                  : 'bg-[var(--obsidian-deep)]/70 text-[var(--light-secondary)] hover:text-[var(--light-text)]'
               }`}
             >
               {label}
@@ -71,49 +71,41 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         </div>
       </div>
 
-      {/* WARM BONE PAPER EDITORIAL REPORT BODY */}
-      <div className="chamfer-md border-2 border-[var(--ink-navy)] bg-[var(--bone-paper)] p-4 text-[var(--ink-text)] md:p-6">
+      {/* CLEAN WARM ALABASTER AUDIT REPORT BODY */}
+      <div className="rounded-3xl bg-[var(--alabaster)] p-5 text-[var(--ink-text)] shadow-xl md:p-7">
         {/* SUB-TAB 1: 4-CLASS PHYSICS HONESTY CONTRACT */}
         {subTab === 'physics' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                  5Hz Class-A Hits
-                </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
+            <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">5Hz Class-A Hits</div>
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
                   {audit.physics.total_verified_class_a_hits.toLocaleString()}
                 </div>
               </div>
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                  Weighted Aim Angle
-                </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--c9-cyan-dark)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">Weighted Aim Angle</div>
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--c9-cyan-dark)]">
                   {audit.physics.weighted_med_angle_deg}°
                 </div>
               </div>
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                  5-Fold GroupKFold MAE
-                </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--signal-crimson-dark)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">5-Fold GroupKFold MAE</div>
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--signal-crimson-dark)]">
                   ±{audit.physics.weighted_cv_mae_m}m
                 </div>
               </div>
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-                  Harbor high-tide
-                </div>
-                <div className="mt-1.5 font-mono-num text-xs font-bold text-[var(--ink-text)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">Harbor high-tide</div>
+                <div className="mt-2 font-mono-num text-xs font-bold text-[var(--ink-text)]">
                   {audit.physics.high_tide_ray_verification.class} (
                   {audit.physics.high_tide_ray_verification.med_speed_cm_s} cm/s)
                 </div>
               </div>
             </div>
 
-            <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4">
-              <h3 className="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
+            <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 shadow-sm">
+              <h3 className="text-sm font-bold text-[var(--c9-cyan-dark)]">
                 Class A — Verified Ballistic Aim Corridors (5-Fold Series-Grouped CV)
               </h3>
               <div className="mt-3 overflow-x-auto">
@@ -156,12 +148,12 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
               </div>
             </div>
 
-            <div className="border-2 border-[var(--signal-crimson)] bg-[var(--bone-card)] p-4">
+            <div className="rounded-2xl border border-[var(--signal-crimson)]/40 bg-[var(--paper-card)] p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+                <h3 className="text-sm font-bold text-[var(--signal-crimson-dark)]">
                   Class D — Overlay-Decoupled Abilities Explicitly Refused (Landing Zones Withheld)
                 </h3>
-                <span className="hazard-stripe-crimson border border-[var(--signal-crimson)] px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[var(--signal-crimson-dark)]">
+                <span className="rounded-full border border-[var(--signal-crimson)]/40 bg-[var(--signal-crimson)]/10 px-3 py-1 font-mono-num text-[10px] font-bold uppercase text-[var(--signal-crimson-dark)]">
                   ZERO FAKE LANDINGS
                 </span>
               </div>
@@ -198,40 +190,40 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         {/* SUB-TAB 2: TELEMETRY HYGIENE & CAD VERIFICATION */}
         {subTab === 'hygiene' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+            <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">
                   Raw -&gt; Valid Series
                 </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
                   {audit.corpus.raw_val_series} → {audit.corpus.valid_series_processed}
                 </div>
                 <div className="mt-1 font-mono-num text-[11px] text-[var(--ink-muted)]">
                   {audit.corpus.excluded_invalid_series} invalid excluded
                 </div>
               </div>
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">
                   Valid Games / Rounds
                 </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--c9-cyan-dark)]">
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--c9-cyan-dark)]">
                   {audit.corpus.valid_finished_games.toLocaleString()}g /{' '}
                   {audit.corpus.valid_rounds_parsed.toLocaleString()}
                 </div>
               </div>
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">
                   Cadence Separation
                 </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--ink-text)]">
                   {audit.corpus.series_5hz} (5Hz) / {audit.corpus.series_1hz} (1Hz)
                 </div>
               </div>
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-3.5">
-                <div className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-4 shadow-sm">
+                <div className="text-xs font-semibold text-[var(--ink-muted)]">
                   in_grid:false Scrubbed
                 </div>
-                <div className="font-display mt-1 text-3xl font-extrabold leading-none text-[var(--signal-crimson-dark)]">
+                <div className="font-display mt-1.5 text-3xl font-extrabold leading-none text-[var(--signal-crimson-dark)]">
                   {igf.scrubbed_inter_round_reset.toLocaleString()}
                 </div>
                 <div className="mt-1 font-mono-num text-[11px] text-[var(--ink-muted)]">
@@ -241,8 +233,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
-                <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-text)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 text-xs shadow-sm">
+                <h3 className="text-sm font-bold text-[var(--ink-text)]">
                   8-Guard Hygiene Ledger
                 </h3>
                 <dl className="mt-3 space-y-2 font-mono-num">
@@ -277,8 +269,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                 </dl>
               </div>
 
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
-                <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-text)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 text-xs shadow-sm">
+                <h3 className="text-sm font-bold text-[var(--ink-text)]">
                   13-Map valorant-api CAD Verification
                 </h3>
                 <div className="mt-3 max-h-60 overflow-y-auto">
@@ -323,19 +315,19 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         {/* SUB-TAB 3: 717-FOLD EXPANDING WALK-FORWARD + 2026-02-28 HOLDOUT */}
         {subTab === 'walkforward' && (
           <div className="space-y-5">
-            <div className="border-l-4 border-[var(--c9-cyan-dark)] bg-[var(--bone-card)] px-4 py-3 text-xs text-[var(--ink-secondary)]">
+            <div className="rounded-2xl border border-[var(--c9-cyan-dark)]/25 bg-[var(--paper-card)] px-5 py-4 text-xs text-[var(--ink-secondary)] shadow-sm">
               <div className="font-mono-num font-bold uppercase text-[var(--c9-cyan-dark)]">
                 {wf.expanding_folds} Chronological Folds · {wf.holdout_cutoff_date} Future Holdout ({wf.holdout_train_series} train → {wf.holdout_test_series} test)
               </div>
-              <p className="mt-1 leading-relaxed">
-                I trained priors strictly on earlier matches across {wf.expanding_folds} expanding chronological series folds (after {wf.burn_in_series}-series burn-in) and evaluated {wf.holdout_test_series} unseen 2026 series after {wf.holdout_cutoff_date}.
+              <p className="mt-1.5 leading-relaxed">
+                Priors are trained strictly on earlier matches across {wf.expanding_folds} expanding chronological series folds (after {wf.burn_in_series}-series burn-in) and evaluated on {wf.holdout_test_series} unseen 2026 series after {wf.holdout_cutoff_date}.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {/* Task A */}
-              <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
-                <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
+              <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 text-xs shadow-sm">
+                <h3 className="text-sm font-bold text-[var(--c9-cyan-dark)]">
                   Task A — Sentinel Anchor Persistence (Dirichlet-Multinomial)
                 </h3>
                 <dl className="mt-3 space-y-2 font-mono-num">
@@ -367,7 +359,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                   </div>
                   <div className="mt-2 grid grid-cols-3 gap-2 font-mono-num text-[11px]">
                     {Object.entries(exp.task_a_by_prior_games).map(([bucket, m]) => (
-                      <div key={bucket} className="border border-[var(--border-bone)] bg-[var(--bone-inset)] p-2.5">
+                      <div key={bucket} className="rounded-xl border border-[var(--border-bone)] bg-[var(--bone-inset)] p-3">
                         <div className="text-[var(--ink-muted)]">Prior {bucket}g</div>
                         <div className="font-display mt-0.5 text-2xl font-extrabold leading-none text-[var(--ink-text)]">
                           {m.top1_acc_pct ?? 0}%
@@ -381,8 +373,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
 
               {/* Task B & Task C */}
               <div className="space-y-4">
-                <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
-                  <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+                <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 text-xs shadow-sm">
+                  <h3 className="text-sm font-bold text-[var(--signal-crimson-dark)]">
                     Task B — Operator Buy-Trigger Calibration (Auto-Gated ECE &lt;= 0.03)
                   </h3>
                   <dl className="mt-3 space-y-2 font-mono-num">
@@ -422,8 +414,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                   </p>
                 </div>
 
-                <div className="border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
-                  <h3 className="font-mono-num font-bold uppercase tracking-wider text-[var(--ink-text)]">
+                <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 text-xs shadow-sm">
+                  <h3 className="text-sm font-bold text-[var(--ink-text)]">
                     Task C — 5Hz Corridor Causal [P25..P75] Containment
                   </h3>
                   <dl className="mt-3 space-y-2 font-mono-num">
@@ -456,14 +448,14 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         {subTab === 'killed' && (
           <div className="space-y-5">
             <div>
-              <h3 className="font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--signal-crimson-dark)]">
+              <h3 className="text-sm font-bold text-[var(--signal-crimson-dark)]">
                 Empirical Falsification Ledger (Hypotheses Killed Before Shipping)
               </h3>
-              <div className="mt-3 space-y-2.5">
+              <div className="mt-3 space-y-3">
                 {audit.killed_hypotheses.map((kh) => (
                   <div
                     key={kh.id}
-                    className="border-l-4 border-[var(--signal-crimson)] bg-[var(--bone-card)] p-4 text-xs shadow-2xs"
+                    className="rounded-2xl border border-[var(--signal-crimson)]/30 bg-[var(--paper-card)] p-4 text-xs shadow-sm"
                   >
                     <div className="flex items-center gap-2 font-mono-num font-bold text-[var(--signal-crimson-dark)]">
                       <FileWarning className="h-4 w-4 shrink-0" />
@@ -483,8 +475,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             </div>
 
             {/* Causal De-Biasing Transparency Card */}
-            <div className="space-y-2 border border-[var(--border-bone)] bg-[var(--bone-card)] p-4 text-xs">
-              <div className="font-mono-num font-bold uppercase text-[var(--ink-text)]">
+            <div className="space-y-2 rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-5 text-xs shadow-sm">
+              <div className="text-sm font-bold text-[var(--ink-text)]">
                 Causal De-Biasing Transparency (Anti-Collider &amp; Exposure-Window Audit)
               </div>
               <p className="leading-relaxed text-[var(--ink-secondary)]">
@@ -515,26 +507,26 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             </div>
 
             {/* GRID License & Security Compliance Attestation */}
-            <div className="border-2 border-[var(--ink-navy)] bg-[var(--ink-navy)] p-4 text-xs text-[var(--light-text)]">
-              <div className="flex items-center gap-2 font-mono-num font-bold uppercase text-[var(--c9-cyan)]">
+            <div className="rounded-2xl bg-[var(--obsidian-elev)] p-5 text-xs text-[var(--light-text)] shadow-md">
+              <div className="flex items-center gap-2 font-mono-num font-bold uppercase text-[var(--mint)]">
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>GRID LICENSE.md §4(b) &amp; §6 + Browser Security Attestation</span>
               </div>
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--mint)]" />
                   <span>Raw GRID files committed: {audit.license_attestation.raw_grid_files_committed}</span>
                 </div>
                 <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--mint)]" />
                   <span>Riot minimap PNGs used: {audit.license_attestation.riot_minimap_pngs_used}</span>
                 </div>
                 <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--mint)]" />
                   <span>Public team scope: {audit.license_attestation.public_teams_cap_mode}</span>
                 </div>
                 <div className="inline-flex items-center gap-2 text-[var(--light-secondary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--c9-cyan)]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--mint)]" />
                   <span>Strict CSP + Trusted Types + zero raw HTML injection</span>
                 </div>
               </div>
