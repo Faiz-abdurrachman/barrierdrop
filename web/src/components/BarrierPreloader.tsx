@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { Check, Volume2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import type { CadMapData } from '../types/schema';
 import { BarrierdropCrest } from './BarrierdropCrest';
 
@@ -10,28 +10,14 @@ interface BarrierPreloaderProps {
   onComplete: (triggeredByClick: boolean) => void;
 }
 
-const SYNC_STAGES = [
-  { at: 0, code: 'PHASE 01', text: 'SYNCING 1,983 OFFICIAL PRO GAMES' },
-  { at: 26, code: 'PHASE 02', text: 'TRACING 13 ORIGINAL 60CM BLUEPRINTS' },
-  { at: 58, code: 'PHASE 03', text: 'LOCKING 717-FOLD CHRONOLOGICAL PRIORS' },
-  { at: 88, code: 'BARRIER DROP', text: 'WAR-TABLE ARMED · ENTERING ARENA' },
-] as const;
-
-const LOCK_CHECKS = [
-  { at: 18, label: '1,983 GAMES' },
-  { at: 44, label: '13 60CM MAPS' },
-  { at: 72, label: '717 FOLDS' },
-  { at: 92, label: '0 RAW LEAK' },
-] as const;
-
 const BAR_SEGMENTS = Array.from({ length: 24 }, (_, idx) => idx);
 const MIN_SHOW_MS = 2900;
 
 /**
- * AAA VALORANT Buy-Phase Breach Preloader:
- * - Full-bleed atmospheric arena plate + live 60cm Haven CAD wireframe ghost
- * - Giant monumental background counter (00 -> 100) + dual counter-rotating SVG radar reticles
- * - Glowing emerald Buy-Phase energy barrier laser seam + 4 locking telemetry pills
+ * High-Impact Minimal VALORANT Buy-Phase Breach Preloader (v4.4):
+ * - Zero text clutter: architectural corner brackets, bold arena shutters, crisp 60cm Haven CAD + buy-phase barriers
+ * - High-contrast monumental counter (00 -> 100), sharper dual counter-rotating radar reticles, glowing crest
+ * - Punchy horizontal Buy-Phase laser seam + bold glowing 24-block progress gauge + centered Drop Barrier CTA
  * - Multi-beat GSAP curtain breach split on completion (~3.4s total, 100% zero inline styles).
  */
 export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloaderProps) {
@@ -81,13 +67,13 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
 
     // Beat 1: Buy-Phase barrier seam flares bright emerald-white
     void tl.to(laserSeamRef.current, {
-      scaleY: 3.4,
+      scaleY: 4,
       opacity: 1,
       duration: 0.14,
       ease: 'power2.out',
     });
 
-    // Beat 2: Center reticle punches forward & HUD dissolves cleanly
+    // Beat 2: Center reticle punches forward & HUD frame dissolves cleanly
     void tl.to(
       centerStageRef.current,
       {
@@ -142,7 +128,6 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
       if (completedRef.current) return;
       const elapsed = now - startTime;
       const rawRatio = Math.min(1, elapsed / totalMs);
-      // Staged tactical acceleration curve (crisp start, brief telemetry hold, snappy punch to 100%)
       const eased = 1 - Math.pow(1 - rawRatio, 2.35);
       const maxAllowed = dataReadyRef.current ? 100 : 94;
       const nextPct = Math.min(maxAllowed, Math.round(eased * 100));
@@ -162,12 +147,9 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const currentStage =
-    [...SYNC_STAGES].reverse().find((s) => pct >= s.at) ?? SYNC_STAGES[0];
-  const countdownText =
-    pct >= 96 ? 'DROP' : pct >= 66 ? '0:01' : pct >= 33 ? '0:02' : '0:03';
   const paddedPct = String(pct).padStart(2, '0');
   const activeBlocks = Math.round((pct / 100) * BAR_SEGMENTS.length);
+  const phaseLabel = pct >= 96 ? 'READY' : 'BUY PHASE';
 
   return (
     <div
@@ -176,10 +158,10 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
       aria-label="Loading Barrierdrop VALORANT telemetry"
       className="no-print fixed inset-0 z-50 overflow-hidden select-none"
     >
-      {/* TOP TACTICAL SHUTTER WITH ATMOSPHERIC ARENA PLATE */}
+      {/* TOP TACTICAL SHUTTER WITH HIGH-CONTRAST ARENA PLATE */}
       <div
         ref={topShutterRef}
-        className="preloader-shutter-top absolute inset-x-0 top-0 h-1/2 overflow-hidden border-b border-[var(--mint-brush)]/45"
+        className="preloader-shutter-top absolute inset-x-0 top-0 h-1/2 overflow-hidden border-b-2 border-[var(--mint-brush)]/70"
       >
         <img
           src="/art/hero-world-bg.webp"
@@ -193,7 +175,7 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
       {/* BOTTOM TACTICAL SHUTTER WITH MATCHED ARENA PLATE */}
       <div
         ref={bottomShutterRef}
-        className="preloader-shutter-bottom absolute inset-x-0 bottom-0 h-1/2 overflow-hidden border-t border-[var(--signal-crimson)]/35"
+        className="preloader-shutter-bottom absolute inset-x-0 bottom-0 h-1/2 overflow-hidden border-t-2 border-[var(--signal-crimson)]/55"
       >
         <img
           src="/art/hero-world-bg.webp"
@@ -204,15 +186,15 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
         <div className="preloader-scan-vignette absolute inset-0" aria-hidden="true" />
       </div>
 
-      {/* LIVE 60CM HAVEN CAD WIREFRAME BLUEPRINT GHOST */}
+      {/* CRISP LIVE 60CM HAVEN CAD WIREFRAME & BUY-PHASE BARRIERS */}
       {cad && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center p-8 opacity-45"
+          className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center p-6 opacity-75 sm:p-10"
         >
           <svg
             viewBox={cad.viewbox}
-            className="h-full max-h-[760px] w-full max-w-[760px]"
+            className="h-full max-h-[800px] w-full max-w-[800px]"
           >
             {cad.floor_paths.map((d, idx) => (
               <path key={`pf-${idx}`} d={d} className="preloader-cad-path" />
@@ -220,176 +202,153 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
             {cad.site_hulls.map((sh) => (
               <path key={`ps-${sh.id}`} d={sh.d} className="preloader-cad-site" />
             ))}
+            {cad.barrier_paths.map((d, idx) => (
+              <path key={`pb-${idx}`} d={d} className="preloader-cad-barrier" />
+            ))}
           </svg>
         </div>
       )}
 
-      {/* HORIZONTAL BUY-PHASE ENERGY BARRIER LASER SEAM */}
+      {/* HIGH-LUMINANCE HORIZONTAL BUY-PHASE ENERGY BARRIER LASER SEAM */}
       <div
         ref={laserSeamRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/2 z-10 h-[2px] -translate-y-1/2 overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-1/2 z-10 h-[3px] -translate-y-1/2 overflow-hidden"
       >
         <div className="preloader-laser-beam h-full w-full" />
         <div className="preloader-laser-flare absolute inset-y-0 left-0 w-1/3" />
       </div>
 
-      {/* 4-CORNER VALORANT BROADCAST TELEMETRY HUD FRAME */}
+      {/* ARCHITECTURAL 4-CORNER FRAME + CENTERED DROP BARRIER CTA (ZERO TEXT CLUTTER) */}
       <div
         ref={hudFrameRef}
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-7"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-8"
       >
-        {/* Top HUD Rail */}
-        <div className="flex items-start justify-between gap-4 font-mono-num text-[10px] uppercase tracking-[0.16em]">
-          <div className="flex items-center gap-2.5 text-[var(--light-secondary)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--mint-brush)] shadow-[0_0_10px_var(--mint-brush)]" />
-            <div>
-              <div className="font-bold text-[var(--light-text)]">BARRIERDROP // PROTOCOL 2026</div>
-              <div className="mt-0.5 text-[var(--light-muted)]">GRID VDP · 5HZ &amp; 1HZ TELEMETRY</div>
-            </div>
-          </div>
-
-          <div className="text-right">
-            <div className="font-bold text-[var(--mint-brush)]">BUY PHASE // {countdownText}</div>
-            <div className="mt-0.5 hidden text-[var(--light-muted)] sm:block">
-              HAVEN 60CM CAD · ZERO RIOT PNGS
-            </div>
-          </div>
+        <div className="flex items-start justify-between">
+          <span
+            aria-hidden="true"
+            className="h-6 w-6 border-l-2 border-t-2 border-[var(--mint-brush)]/75"
+          />
+          <span
+            aria-hidden="true"
+            className="h-6 w-6 border-r-2 border-t-2 border-[var(--mint-brush)]/75"
+          />
         </div>
 
-        {/* Bottom HUD Rail: 4 Locking Telemetry Chips + Interactive Sound Breach Button */}
-        <div className="flex flex-col items-center justify-between gap-3 sm:flex-row sm:items-end">
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:justify-start">
-            {LOCK_CHECKS.map((chk) => {
-              const locked = pct >= chk.at;
-              return (
-                <span
-                  key={chk.label}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono-num text-[10px] font-bold tracking-[0.1em] transition-colors duration-200 ${
-                    locked
-                      ? 'border-[var(--mint-brush)]/55 bg-[var(--mint-brush)]/14 text-[var(--mint-brush)]'
-                      : 'border-[var(--border-dark)] bg-[var(--obsidian-deep)]/80 text-[var(--light-muted)]'
-                  }`}
-                >
-                  {locked ? (
-                    <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--light-muted)]/50" aria-hidden="true" />
-                  )}
-                  <span>{chk.label}</span>
-                </span>
-              );
-            })}
-          </div>
+        <div className="flex items-end justify-between">
+          <span
+            aria-hidden="true"
+            className="h-6 w-6 border-b-2 border-l-2 border-[var(--mint-brush)]/65"
+          />
 
           {!exiting && (
             <button
               type="button"
               disabled={!dataReady}
               onClick={() => triggerExit(true)}
-              className="pointer-events-auto brush-chip-mint inline-flex min-h-[42px] shrink-0 items-center gap-2 px-5 font-epic text-[11px] font-extrabold uppercase tracking-[0.1em] disabled:opacity-45"
+              className="pointer-events-auto brush-cta-mint inline-flex min-h-[44px] shrink-0 items-center gap-2.5 px-7 font-epic text-xs font-extrabold uppercase tracking-[0.14em] disabled:opacity-45"
             >
-              <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{dataReady ? 'Drop Barrier · Sound On' : 'Syncing Telemetry...'}</span>
+              <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{dataReady ? 'Drop Barrier · Sound On' : 'Loading...'}</span>
             </button>
           )}
+
+          <span
+            aria-hidden="true"
+            className="h-6 w-6 border-b-2 border-r-2 border-[var(--signal-crimson)]/70"
+          />
         </div>
       </div>
 
-      {/* CENTERPIECE: MONUMENTAL COUNTER + DUAL ROTATING RADAR CREST + 24-BLOCK GAUGE */}
+      {/* CENTERPIECE: SHARP RADAR CREST + LASER HORIZON + BARRIERDROP + BOLD GLOWING GAUGE */}
       <div
         ref={centerStageRef}
-        className="pointer-events-none relative z-15 flex h-full w-full flex-col items-center justify-center px-5 text-center"
+        className="pointer-events-none relative z-15 flex h-full w-full flex-col items-center justify-center px-5 pb-10 text-center"
       >
-        {/* Giant Ghosted Stroked Percentage Numeral */}
-        <div
-          aria-hidden="true"
-          className="preloader-monumental-num absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        >
-          {paddedPct}
-        </div>
-
-        {/* Dual Counter-Rotating Tactical Radar SVG + Glowing BarrierdropCrest */}
-        <div className="relative flex h-44 w-44 items-center justify-center sm:h-52 sm:w-52">
+        {/* High-Contrast Dual Counter-Rotating Tactical Radar SVG + Glowing BarrierdropCrest */}
+        <div className="relative flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56">
           <svg
             viewBox="0 0 240 240"
             aria-hidden="true"
             className="absolute inset-0 h-full w-full"
           >
-            {/* Outer clockwise dashed compass ring */}
+            {/* Outer clockwise tactical compass ring */}
             <g className="preloader-ring-cw">
               <circle
                 cx="120"
                 cy="120"
                 r="108"
                 fill="none"
-                stroke="rgba(114, 212, 180, 0.28)"
-                strokeWidth="1.5"
-                strokeDasharray="10 8"
+                stroke="rgba(114, 212, 180, 0.56)"
+                strokeWidth="2.4"
+                strokeDasharray="14 8"
               />
               <path
-                d="M120 4 V18 M120 222 V236 M4 120 H18 M222 120 H236"
-                stroke="rgba(114, 212, 180, 0.72)"
-                strokeWidth="2"
+                d="M120 2 V20 M120 220 V238 M2 120 H20 M220 120 H238"
+                stroke="rgba(114, 212, 180, 1)"
+                strokeWidth="3.2"
                 strokeLinecap="round"
               />
             </g>
 
-            {/* Inner counter-clockwise emerald & crimson tactical arcs */}
+            {/* Inner counter-clockwise sharp emerald & crimson arcs */}
             <g className="preloader-ring-ccw">
               <circle
                 cx="120"
                 cy="120"
-                r="82"
+                r="84"
                 fill="none"
-                stroke="rgba(114, 212, 180, 0.55)"
-                strokeWidth="2"
-                strokeDasharray="68 46 28 46"
+                stroke="rgba(114, 212, 180, 0.92)"
+                strokeWidth="3.2"
+                strokeDasharray="72 42 32 42"
               />
               <circle
                 cx="120"
                 cy="120"
-                r="72"
+                r="73"
                 fill="none"
-                stroke="rgba(201, 42, 50, 0.52)"
-                strokeWidth="1.5"
-                strokeDasharray="34 78"
+                stroke="rgba(232, 75, 84, 0.9)"
+                strokeWidth="2.6"
+                strokeDasharray="38 74"
               />
             </g>
 
-            {/* Corner targeting brackets */}
+            {/* Bold corner targeting sights */}
             <path
-              d="M36 56 V36 H56 M184 36 H204 V56 M204 184 V204 H184 M56 204 H36 V184"
+              d="M32 56 V32 H56 M184 32 H208 V56 M208 184 V208 H184 M56 208 H32 V184"
               fill="none"
-              stroke="rgba(243, 240, 232, 0.28)"
-              strokeWidth="1.5"
+              stroke="rgba(243, 240, 232, 0.78)"
+              strokeWidth="2.6"
             />
           </svg>
 
-          <div className="preloader-crest-ring relative z-10 flex h-24 w-24 items-center justify-center rounded-full border border-[var(--mint-brush)]/55 bg-[var(--obsidian-deep)]/95 sm:h-28 sm:w-28">
-            <BarrierdropCrest className="h-14 w-14 sm:h-16 sm:w-16" />
+          <div className="preloader-crest-ring relative z-10 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[var(--mint-brush)] bg-[var(--obsidian-deep)] sm:h-32 sm:w-32">
+            <BarrierdropCrest className="h-16 w-16 sm:h-20 sm:w-20" />
           </div>
         </div>
 
-        {/* Brand Wordmark & Phase Callout */}
-        <div className="relative z-10 mt-5">
-          <div className="wordmark-engraved font-epic text-3xl font-extrabold uppercase tracking-[0.2em] text-[var(--light-text)] sm:text-5xl">
-            Barrierdrop
-          </div>
-          <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)]/90 px-3.5 py-1 font-mono-num text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--mint-brush)] sm:text-[11px]">
-            <span>{currentStage.code}</span>
-            <span className="opacity-45">·</span>
-            <span className="text-[var(--light-text)]">{paddedPct}%</span>
-          </div>
+        {/* Bold Authoritative Brand Wordmark */}
+        <div className="preloader-wordmark relative z-10 mt-7 font-epic text-4xl font-extrabold uppercase tracking-[0.22em] text-[var(--light-text)] sm:text-6xl">
+          Barrierdrop
         </div>
 
-        {/* 24-Block Pure-SVG Segmented Tactical Load Gauge */}
+        {/* Clean Single-Row Status + Tall Glowing 24-Block Tactical Gauge */}
         <div className="relative z-10 mt-5 w-full max-w-md px-2">
+          <div className="mb-2.5 flex items-baseline justify-between font-mono-num uppercase">
+            <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.2em] text-[var(--mint-brush)]">
+              <span className="h-2 w-2 rounded-full bg-[var(--mint-brush)] shadow-[0_0_10px_var(--mint-brush)]" />
+              <span>{phaseLabel}</span>
+            </span>
+            <span className="text-base font-extrabold tracking-[0.1em] text-[var(--light-text)] sm:text-lg">
+              {paddedPct}%
+            </span>
+          </div>
+
           <svg
-            viewBox="0 0 240 10"
+            viewBox="0 0 240 12"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="h-2.5 w-full"
+            className="preloader-bar-svg h-3.5 w-full"
           >
             {BAR_SEGMENTS.map((idx) => {
               const filled = idx < activeBlocks;
@@ -397,10 +356,10 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
               return (
                 <rect
                   key={idx}
-                  x={idx * 10 + 1}
+                  x={idx * 10 + 0.8}
                   y={1}
-                  width={7.6}
-                  height={8}
+                  width={8}
+                  height={10}
                   rx={1.5}
                   className={
                     filled
@@ -413,12 +372,9 @@ export function BarrierPreloader({ dataReady, cad, onComplete }: BarrierPreloade
               );
             })}
           </svg>
-
-          <div className="mt-2.5 min-h-[18px] font-mono-num text-[11px] font-semibold tracking-[0.14em] text-[var(--light-secondary)]">
-            {currentStage.text}
-          </div>
         </div>
       </div>
     </div>
   );
 }
+

@@ -523,58 +523,52 @@ select:disabled {
   animation-duration: 860ms;
 }
 
-/* AAA VALORANT Buy-Phase Breach Preloader */
+/* AAA VALORANT Buy-Phase Breach Preloader (v4.4 High-Contrast Sharp) */
 .preloader-shutter-top {
-  background-color: #030a0c;
+  background-color: #02080a;
   background-image:
-    radial-gradient(ellipse 72% 110% at 50% 100%, rgba(28, 128, 108, 0.34), transparent 72%),
-    radial-gradient(ellipse 35% 75% at 12% 10%, rgba(20, 82, 78, 0.24), transparent 70%);
+    radial-gradient(ellipse 75% 115% at 50% 100%, rgba(34, 158, 130, 0.44), transparent 72%),
+    radial-gradient(ellipse 40% 78% at 14% 12%, rgba(22, 98, 92, 0.3), transparent 70%);
 }
 
 .preloader-shutter-bottom {
-  background-color: #030a0c;
+  background-color: #02080a;
   background-image:
-    radial-gradient(ellipse 72% 110% at 50% 0%, rgba(201, 42, 50, 0.18), transparent 72%),
-    radial-gradient(ellipse 35% 75% at 88% 92%, rgba(24, 92, 86, 0.22), transparent 70%);
+    radial-gradient(ellipse 75% 115% at 50% 0%, rgba(218, 48, 58, 0.28), transparent 72%),
+    radial-gradient(ellipse 40% 78% at 86% 90%, rgba(24, 108, 98, 0.28), transparent 70%);
 }
 
 .preloader-arena-plate {
-  opacity: 0.17;
-  filter: saturate(0.85) contrast(1.12);
+  opacity: 0.25;
+  filter: saturate(1.06) contrast(1.24);
 }
 
 .preloader-scan-vignette {
   background:
-    radial-gradient(circle at 50% 50%, transparent 22%, rgba(3, 10, 12, 0.86) 82%),
-    linear-gradient(180deg, rgba(3, 10, 12, 0.72) 0%, transparent 25%, transparent 75%, rgba(3, 10, 12, 0.85) 100%);
+    radial-gradient(circle at 50% 50%, transparent 18%, rgba(2, 8, 10, 0.84) 80%),
+    linear-gradient(180deg, rgba(2, 8, 10, 0.68) 0%, transparent 24%, transparent 76%, rgba(2, 8, 10, 0.82) 100%);
 }
 
-/* Ghosted Monumental Display Counter Behind Reticle */
-.preloader-monumental-num {
-  font-family: "Outfit", sans-serif;
-  font-size: clamp(8rem, 24vw, 18rem);
-  font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(114, 212, 180, 0.16);
-  text-shadow: 0 0 60px rgba(114, 212, 180, 0.08);
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Live 60cm Haven CAD Wireframe Ghost Layer */
+/* Sharp Live 60cm Haven CAD Wireframe & Buy-Phase Barriers */
 .preloader-cad-path {
-  fill: rgba(18, 52, 56, 0.14);
-  stroke: rgba(114, 212, 180, 0.28);
-  stroke-width: 2.2;
+  fill: rgba(18, 60, 64, 0.2);
+  stroke: rgba(114, 212, 180, 0.5);
+  stroke-width: 2.8;
   stroke-linejoin: round;
 }
 
 .preloader-cad-site {
-  fill: rgba(114, 212, 180, 0.12);
-  stroke: rgba(114, 212, 180, 0.55);
-  stroke-width: 2;
+  fill: rgba(114, 212, 180, 0.18);
+  stroke: rgba(114, 212, 180, 0.84);
+  stroke-width: 2.8;
+}
+
+.preloader-cad-barrier {
+  fill: none;
+  stroke: rgba(114, 212, 180, 0.58);
+  stroke-width: 3;
+  stroke-dasharray: 12 7;
+  filter: drop-shadow(0 0 6px rgba(114, 212, 180, 0.7));
 }
 
 /* Rotating Dual Tactical Radar Rings */
@@ -598,27 +592,27 @@ select:disabled {
 
 .preloader-ring-cw {
   transform-origin: 120px 120px;
-  animation: reticleSpin 16s linear infinite;
+  animation: reticleSpin 14s linear infinite;
 }
 
 .preloader-ring-ccw {
   transform-origin: 120px 120px;
-  animation: reticleCounterSpin 11s linear infinite;
+  animation: reticleCounterSpin 9.5s linear infinite;
 }
 
-/* Glowing Buy-Phase Energy Barrier Laser Beam + Sweeping Flare */
+/* High-Luminance Buy-Phase Energy Barrier Laser Beam + Sweeping Flare */
 .preloader-laser-beam {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(114, 212, 180, 0.28) 12%,
-    rgba(114, 212, 180, 0.92) 50%,
-    rgba(201, 42, 50, 0.48) 88%,
+    rgba(114, 212, 180, 0.52) 10%,
+    rgba(148, 245, 212, 1) 50%,
+    rgba(232, 75, 84, 0.78) 90%,
     transparent 100%
   );
   box-shadow:
-    0 0 14px rgba(114, 212, 180, 0.72),
-    0 0 34px rgba(114, 212, 180, 0.34);
+    0 0 18px rgba(114, 212, 180, 0.92),
+    0 0 44px rgba(114, 212, 180, 0.48);
 }
 
 @keyframes barrierSweep {
@@ -639,34 +633,51 @@ select:disabled {
 }
 
 .preloader-laser-flare {
-  background: linear-gradient(90deg, transparent, rgba(243, 240, 232, 0.95), rgba(114, 212, 180, 0.9), transparent);
-  animation: barrierSweep 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  background: linear-gradient(90deg, transparent, #ffffff, rgba(114, 212, 180, 0.98), transparent);
+  animation: barrierSweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes crestHalo {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(114, 212, 180, 0.34), 0 0 42px rgba(114, 212, 180, 0.22), 0 20px 40px rgba(0, 0, 0, 0.78);
+    box-shadow:
+      0 0 0 0 rgba(114, 212, 180, 0.52),
+      0 0 48px rgba(114, 212, 180, 0.36),
+      0 22px 44px rgba(0, 0, 0, 0.86);
   }
   50% {
-    box-shadow: 0 0 0 14px rgba(114, 212, 180, 0), 0 0 56px rgba(114, 212, 180, 0.34), 0 20px 40px rgba(0, 0, 0, 0.78);
+    box-shadow:
+      0 0 0 18px rgba(114, 212, 180, 0),
+      0 0 68px rgba(114, 212, 180, 0.52),
+      0 22px 44px rgba(0, 0, 0, 0.86);
   }
 }
 
 .preloader-crest-ring {
-  animation: crestHalo 1.8s ease-in-out infinite;
+  animation: crestHalo 1.65s ease-in-out infinite;
+}
+
+.preloader-wordmark {
+  text-shadow:
+    0 4px 28px rgba(0, 0, 0, 0.92),
+    0 0 36px rgba(114, 212, 180, 0.28);
+}
+
+.preloader-bar-svg {
+  filter: drop-shadow(0 0 8px rgba(114, 212, 180, 0.28));
 }
 
 .preloader-bar-track {
-  fill: rgba(243, 240, 232, 0.11);
+  fill: rgba(243, 240, 232, 0.16);
 }
 
 .preloader-bar-fill {
-  fill: var(--mint-brush);
+  fill: #7ef0c7;
 }
 
 .preloader-bar-fill-hot {
-  fill: var(--signal-crimson);
+  fill: #f04852;
 }
+
 
 /* Blueprint drafting surface strictly inside actual 60cm CAD War-Table */
 .war-table-grid {
