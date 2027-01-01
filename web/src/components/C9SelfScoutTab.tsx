@@ -164,12 +164,17 @@ export function C9SelfScoutTab({
               />
             </div>
 
-            <div className="parchment-surface rounded-3xl border border-[var(--border-bone-strong)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
-              <div className="mb-4 flex items-baseline justify-between gap-2">
-                <h2 className="font-epic text-2xl font-extrabold uppercase tracking-[0.04em] text-[var(--ink-text)]">
-                  Self-Scout Brief
-                </h2>
-                <span className="rounded-full bg-[var(--paper-card)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)] shadow-2xs">
+            <div className="dossier-shell rounded-3xl p-5 text-[var(--light-text)] md:p-6">
+              <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3.5">
+                <div>
+                  <h2 className="font-epic text-xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] sm:text-2xl">
+                    Self-Scout Brief
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[var(--light-muted)]">
+                    Tap any rule to isolate it on the map.
+                  </p>
+                </div>
+                <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
                   {team.team_name} · {brief.display_name}
                 </span>
               </div>
@@ -185,9 +190,19 @@ export function C9SelfScoutTab({
           </div>
 
           {brief.key_vod_rounds.length > 0 && (
-            <section className="dark-panel rounded-3xl p-5">
-              <div className="mb-3 font-display text-base font-bold text-[var(--light-text)]">
-                Self-Scout Key VOD Rounds
+            <section className="dossier-shell rounded-3xl p-5">
+              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-epic text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
+                    Self-Scout Key VOD Rounds
+                  </h2>
+                  <p className="text-xs text-[var(--light-muted)]">
+                    Tap any round to open match context and copyable VOD reference.
+                  </p>
+                </div>
+                <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
+                  {brief.key_vod_rounds.length} rounds curated
+                </span>
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                 {brief.key_vod_rounds.map((v) => (
@@ -198,9 +213,9 @@ export function C9SelfScoutTab({
                       playSfx('lock');
                       onOpenVod(v);
                     }}
-                    className="flex min-h-[64px] flex-col justify-between rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 p-3.5 text-left transition-colors hover:border-[var(--mint)]"
+                    className="dossier-card-slate flex min-h-[72px] flex-col justify-between rounded-2xl p-3.5 text-left transition-colors hover:border-[var(--mint-brush)]"
                   >
-                    <div className="font-mono-num text-xs font-bold text-[var(--mint)]">
+                    <div className="font-mono-num text-xs font-bold text-[var(--mint-brush)]">
                       G{v.game_number} · R{v.round_number}
                     </div>
                     <div className="mt-1 line-clamp-2 text-xs leading-snug text-[var(--light-secondary)]">

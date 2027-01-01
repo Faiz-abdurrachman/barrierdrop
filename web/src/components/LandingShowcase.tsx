@@ -743,8 +743,8 @@ export function LandingShowcase({
                   </div>
                 </div>
 
-                {/* Right Crisp Paper Dossier: Plain Explanation + Pure-SVG Proportional Bars + Ribbon CTA */}
-                <div className="flex flex-col justify-between rounded-2xl bg-[var(--paper-card)] p-6 text-[var(--ink-text)] shadow-2xl sm:p-7">
+                {/* Right Warm Archival Bone Dossier: Plain Explanation + Pure-SVG Proportional Bars + Ribbon CTA */}
+                <div className="dossier-archival-paper flex flex-col justify-between rounded-2xl p-6 text-[var(--ink-text)] sm:p-7">
                   <div>
                     <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {activePillar.narrative}
@@ -1036,7 +1036,7 @@ export function LandingShowcase({
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-between rounded-2xl bg-[var(--paper-card)] p-6 text-[var(--ink-text)] shadow-2xl sm:p-7">
+                <div className="dossier-archival-paper flex flex-col justify-between rounded-2xl p-6 text-[var(--ink-text)] sm:p-7">
                   <div>
                     <div className="flex items-center justify-between border-b border-[var(--border-bone)] pb-3">
                       <span className="font-epic text-sm font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)]">
@@ -1313,112 +1313,11 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 7: RAGGED INK MOUNTAIN SILHOUETTE FOOTER
+          SECTION 7: RAGGED INK MOUNTAIN SILHOUETTE TRANSITION INTO UNIFIED FOOTER
           ===================================================================== */}
       <div className="parchment-surface">
         <InkMountainRidge />
       </div>
-
-      <footer className="bg-[var(--obsidian-deep)] pb-10 pt-4 text-[var(--light-text)] md:pb-14">
-        <div className="mx-auto max-w-[1280px] px-4 md:px-8">
-          <div className="grid grid-cols-2 gap-6 border-b border-[var(--border-dark)] pb-10 text-center md:grid-cols-4">
-            <div>
-              <div className="font-display text-4xl font-extrabold leading-none text-[var(--mint-brush)]">
-                {audit ? audit.walkforward.expanding_folds : 717}
-              </div>
-              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
-                Zero-Leakage Folds
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-4xl font-extrabold leading-none text-[var(--signal-crimson)]">
-                {audit ? audit.killed_hypotheses.length : 5} KILLED
-              </div>
-              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
-                Falsified Hypotheses
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-4xl font-extrabold leading-none text-[var(--light-text)]">
-                0 / 12
-              </div>
-              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
-                WebStorm Findings / ijhttp
-              </div>
-            </div>
-            <div>
-              <div className="font-display text-4xl font-extrabold leading-none text-[var(--light-text)]">
-                0 RAW
-              </div>
-              <div className="mt-1.5 text-xs font-semibold text-[var(--light-secondary)]">
-                Strict CSP &amp; License
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-col items-center text-center">
-            <div className="flex items-center gap-3">
-              <BarrierdropCrest className="h-9 w-9" />
-              <span className="font-epic text-xl font-extrabold uppercase tracking-[0.14em] text-[var(--light-text)]">
-                Barrierdrop
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-[var(--light-secondary)]">
-              <button
-                type="button"
-                onClick={() => {
-                  playSfx('tab');
-                  onEnterBrief({ rule: 'all' });
-                }}
-                className="min-h-[44px] px-1 hover:text-[var(--mint-brush)]"
-              >
-                3-Rule Brief
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  playSfx('tab');
-                  onEnterSelfScout('haven');
-                }}
-                className="min-h-[44px] px-1 hover:text-[var(--mint-brush)]"
-              >
-                C9 Self-Scout
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  playSfx('tab');
-                  onEnterAudit();
-                }}
-                className="min-h-[44px] px-1 hover:text-[var(--mint-brush)]"
-              >
-                Audit Evidence
-              </button>
-              <a
-                href="https://github.com/Faiz-abdurrachman/barrierdrop"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--mint-brush)]"
-              >
-                GitHub (MIT)
-              </a>
-              <a
-                href="https://github.com/Faiz-abdurrachman/barrierdrop/blob/main/AI_SHOWCASE.md"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center px-1 hover:text-[var(--mint-brush)]"
-              >
-                AI Showcase
-              </a>
-            </div>
-
-            <p className="mt-6 max-w-3xl text-[11px] leading-relaxed text-[var(--light-muted)]">
-              Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP hackathon starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

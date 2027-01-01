@@ -79,6 +79,9 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
     const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(briefOverflowX).toBeLessThanOrEqual(1);
 
+    await expect(page.locator('footer').getByRole('button', { name: /Play Soundtrack/i })).toBeVisible();
+    await expect(page.locator('footer').getByRole('button', { name: /Summit Refusal Gate/i })).toBeVisible();
+
     await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-hero-brief.png', fullPage: false });
     await page.screenshot({ path: 'test-results/desktop-brief-full.png', fullPage: true });
@@ -105,7 +108,7 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
     await page.screenshot({ path: 'test-results/desktop-c9-self-scout.png', fullPage: false });
 
     // Click Summit map button under Cloud9 GC -> MUST trigger REFUSED hard gate!
-    await page.getByRole('button', { name: /Summit/i }).click();
+    await page.locator('main').getByRole('button', { name: /Summit/i }).click();
     await expect(page.getByText(/REFUSED · 3 Corpus Games/i)).toBeVisible();
     await expect(page.locator('main').getByText(/OBSERVED CORRIDORS ONLY/i)).toBeVisible();
     await page.waitForTimeout(250);

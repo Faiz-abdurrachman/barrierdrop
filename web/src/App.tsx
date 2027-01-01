@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
   Compass,
@@ -11,7 +12,6 @@ import {
   Radio,
   ShieldCheck,
   Target,
-  Volume2,
   VolumeX,
 } from 'lucide-react';
 import type {
@@ -33,6 +33,7 @@ import { buildDiscordBriefMarkdown } from './lib/exportBrief';
 import { isSfxEnabled, playSfx, toggleSfx } from './lib/sfx';
 import { BarrierdropCrest } from './components/BarrierdropCrest';
 import { LandingShowcase } from './components/LandingShowcase';
+import { SiteFooter } from './components/SiteFooter';
 import { BlueprintCanvas } from './components/BlueprintCanvas';
 import { BriefCards } from './components/BriefCards';
 import { RoundEvidenceDrawer } from './components/RoundEvidenceDrawer';
@@ -355,14 +356,16 @@ export function App() {
               ))}
             </nav>
           ) : (
-            <nav className="hidden items-center gap-2 md:flex" aria-label="Primary sections">
+            <nav className="hidden items-center gap-1.5 md:flex" aria-label="Primary sections">
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="nav-brush-link text-xs font-bold uppercase tracking-[0.08em] text-[var(--light-muted)] hover:text-[var(--light-text)]"
+                className="nav-brush-link gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--light-muted)] hover:text-[var(--light-text)]"
               >
-                Overview
+                <ArrowLeft className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                <span>Overview</span>
               </button>
+              <span className="mx-1 h-4 w-px bg-[var(--border-dark-strong)]" aria-hidden="true" />
               {(
                 [
                   ['brief', '3-Rule Brief'],
@@ -387,24 +390,34 @@ export function App() {
             </nav>
           )}
 
-          {/* Right Actions: Audio Cue Toggle + Compact Painted Brush CTA */}
+          {/* Right Actions: Live Soundtrack Toggle + Compact Painted Brush CTA */}
           <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
               onClick={handleToggleSfx}
               aria-pressed={sfxOn}
-              aria-label={sfxOn ? 'Mute tactical audio cues' : 'Enable tactical audio cues'}
-              title={sfxOn ? 'Sound cues on' : 'Sound cues off'}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+              aria-label={sfxOn ? 'Mute soundtrack and tactical audio cues' : 'Enable tactical audio cues and soundtrack'}
+              title={sfxOn ? 'Soundtrack & SFX On (click to mute)' : 'Play Barrierdrop Soundtrack & SFX'}
+              className={`inline-flex h-10 items-center justify-center gap-2 rounded-full border px-3 font-mono-num text-[11px] font-bold transition-colors ${
                 sfxOn
                   ? 'border-[var(--mint-brush)] bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]'
-                  : 'border-[var(--border-dark-strong)] text-[var(--light-secondary)] hover:border-[var(--light-text)] hover:text-[var(--light-text)]'
+                  : 'border-[var(--border-dark-strong)] text-[var(--light-secondary)] hover:border-[var(--mint-brush)]/60 hover:text-[var(--light-text)]'
               }`}
             >
               {sfxOn ? (
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                <>
+                  <span className="inline-flex h-3 items-end gap-0.5" aria-hidden="true">
+                    <span className="eq-bar" />
+                    <span className="eq-bar eq-bar-mid" />
+                    <span className="eq-bar eq-bar-end" />
+                  </span>
+                  <span className="hidden sm:inline">BGM</span>
+                </>
               ) : (
-                <VolumeX className="h-4 w-4" aria-hidden="true" />
+                <>
+                  <VolumeX className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden lg:inline">BGM</span>
+                </>
               )}
             </button>
 
@@ -464,7 +477,7 @@ export function App() {
 
       {/* ROUTE 0: PURE STORYTELLING LANDING PAGE (/) */}
       {route === 'home' && (
-        <main className="no-print pb-16 md:pb-0">
+        <main className="no-print">
           <LandingShowcase
             manifest={manifest}
             precedent={precedent}
@@ -494,7 +507,7 @@ export function App() {
       {route !== 'home' && (
         <main
           ref={workspaceRef}
-          className="no-print mx-auto max-w-[1380px] px-4 pb-24 pt-5 md:px-8 md:pb-12"
+          className="no-print mx-auto max-w-[1380px] px-4 pb-10 pt-5 md:px-8 md:pb-12"
         >
           {/* ROUTE 1: 3-RULE MATCH BRIEF (/brief) */}
           {route === 'brief' && (
@@ -676,18 +689,18 @@ export function App() {
                   </div>
                 </div>
 
-                {/* Right Column: Weathered Parchment 3-Rule Coach Brief (Cohesive with Landing Page!) */}
-                <div className="parchment-surface rounded-3xl border border-[var(--border-bone-strong)] p-5 text-[var(--ink-text)] shadow-xl md:p-6">
-                  <div className="mb-4 flex items-center justify-between gap-2">
+                {/* Right Column: Calm Obsidian-Teal Tactical Dossier 3-Rule Coach Brief */}
+                <div className="dossier-shell rounded-3xl p-5 text-[var(--light-text)] md:p-6">
+                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3.5">
                     <div>
-                      <h1 className="font-epic text-2xl font-extrabold uppercase tracking-[0.04em] text-[var(--ink-text)]">
+                      <h1 className="font-epic text-xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] sm:text-2xl">
                         3-Rule Coach Brief
                       </h1>
-                      <p className="text-xs text-[var(--ink-secondary)]">
+                      <p className="mt-0.5 text-xs text-[var(--light-muted)]">
                         Tap any rule to isolate it on the map.
                       </p>
                     </div>
-                    <span className="rounded-full bg-[var(--paper-card)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--ink-secondary)] shadow-2xs">
+                    <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
                       {activeRule === 'all' ? 'All 3 active' : `Rule 0${activeRule} focus`}
                     </span>
                   </div>
@@ -705,14 +718,14 @@ export function App() {
                       }}
                     />
                   ) : (
-                    <div className="rounded-2xl border border-[var(--border-bone)] bg-[var(--paper-card)] p-6">
-                      <div className="font-mono-num text-xs font-bold text-[var(--signal-crimson-dark)]">
+                    <div className="dossier-card-slate rounded-2xl p-6">
+                      <div className="font-mono-num text-xs font-bold text-[#ff8f96]">
                         No games recorded on {activeMapMeta?.display_name ?? selectedMap}
                       </div>
-                      <h2 className="font-display mt-2 text-xl font-bold text-[var(--ink-text)]">
+                      <h2 className="font-display mt-2 text-xl font-bold text-[var(--light-text)]">
                         {teamData.team_name} has zero matches here in our dataset
                       </h2>
-                      <p className="mt-2 text-sm text-[var(--ink-secondary)]">
+                      <p className="mt-2 text-sm text-[var(--light-secondary)]">
                         Jump straight to {teamData.team_name}&apos;s highest-film map instead.
                       </p>
                       <button
@@ -721,7 +734,7 @@ export function App() {
                           playSfx('click');
                           setSelectedMap(teamData.default_map);
                         }}
-                        className="brush-ribbon-dark mt-4 inline-flex min-h-[46px] items-center justify-center px-7 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
+                        className="brush-chip-mint mt-5 inline-flex min-h-[46px] items-center justify-center px-7 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
                       >
                         Open {teamData.default_map.toUpperCase()} Brief
                       </button>
@@ -732,13 +745,13 @@ export function App() {
 
               {/* Clean Responsive 5-Card VOD Grid (Zero Horizontal Scroll Cutoff!) */}
               {currentBrief && currentBrief.key_vod_rounds.length > 0 && (
-                <section className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-5 shadow-xl">
+                <section className="dossier-shell rounded-3xl p-5">
                   <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h2 className="font-epic text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
                         Key VOD Rounds to Watch
                       </h2>
-                      <p className="text-xs text-[var(--light-secondary)]">
+                      <p className="text-xs text-[var(--light-muted)]">
                         Tap any round to open match context, economy state, and copyable VOD reference.
                       </p>
                     </div>
@@ -755,7 +768,7 @@ export function App() {
                           playSfx('click');
                           setActiveVod(v);
                         }}
-                        className="flex min-h-[68px] flex-col justify-between rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 p-3.5 text-left transition-colors hover:border-[var(--mint-brush)]"
+                        className="dossier-card-slate flex min-h-[72px] flex-col justify-between rounded-2xl p-3.5 text-left transition-colors hover:border-[var(--mint-brush)]"
                       >
                         <div className="font-mono-num text-xs font-bold text-[var(--mint-brush)]">
                           G{v.game_number} · R{v.round_number}
@@ -813,13 +826,30 @@ export function App() {
                 Loading full-corpus audit metrics...
               </div>
             ))}
-
-          {/* Clean Attribution Footer */}
-          <footer className="mt-10 border-t border-[var(--border-dark)] pt-5 text-[11px] leading-relaxed text-[var(--light-muted)]">
-            Barrierdrop · Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP starter feeds (zero raw feeds redistributed; hackathon demonstration only). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
-          </footer>
         </main>
       )}
+
+      {/* UNIFIED INTERACTIVE FOOTER ACROSS ALL PAGES (Landing + Brief + Self-Scout + Audit) */}
+      <SiteFooter
+        currentRoute={route}
+        audit={audit}
+        sfxOn={sfxOn}
+        onToggleSfx={handleToggleSfx}
+        onNavigate={(nextRoute) => navigate(nextRoute, { silent: true })}
+        onQuickJumpBrief={(opts) => {
+          if (opts.teamId) setSelectedTeamId(opts.teamId);
+          if (opts.mapName) setSelectedMap(opts.mapName);
+          setActiveRule(opts.rule ?? 'all');
+          navigate('brief', { silent: true });
+        }}
+        onQuickJumpSelfScout={(mapName) => {
+          setC9Roster('c9_gc');
+          setC9Map(mapName ?? 'haven');
+          setActiveRule('all');
+          navigate('self-scout', { silent: true });
+        }}
+        showProofStrip={route === 'home'}
+      />
 
       {/* MOBILE BOTTOM 4-TAB THUMB DOCK (>=44px tap targets + painted active indicator) */}
       <nav
