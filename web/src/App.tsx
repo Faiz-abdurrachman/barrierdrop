@@ -414,7 +414,11 @@ export function App() {
   return (
     <>
       {showPreloader && (
-        <BarrierPreloader dataReady={dataReady} onComplete={handlePreloaderComplete} />
+        <BarrierPreloader
+          dataReady={dataReady}
+          cad={heroCadData}
+          onComplete={handlePreloaderComplete}
+        />
       )}
 
       {dataReady && manifest && precedent && teamData && cadData && heroTeamData && heroCadData && (

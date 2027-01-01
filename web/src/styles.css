@@ -523,36 +523,149 @@ select:disabled {
   animation-duration: 860ms;
 }
 
-/* Buy-Phase Barrier Preloader Curtain Shutters */
+/* AAA VALORANT Buy-Phase Breach Preloader */
 .preloader-shutter-top {
-  background-color: #040d0f;
-  background-image: radial-gradient(ellipse 75% 110% at 50% 100%, rgba(30, 120, 102, 0.34), transparent 72%);
+  background-color: #030a0c;
+  background-image:
+    radial-gradient(ellipse 72% 110% at 50% 100%, rgba(28, 128, 108, 0.34), transparent 72%),
+    radial-gradient(ellipse 35% 75% at 12% 10%, rgba(20, 82, 78, 0.24), transparent 70%);
 }
 
 .preloader-shutter-bottom {
-  background-color: #040d0f;
-  background-image: radial-gradient(ellipse 75% 110% at 50% 0%, rgba(201, 42, 50, 0.16), transparent 72%);
+  background-color: #030a0c;
+  background-image:
+    radial-gradient(ellipse 72% 110% at 50% 0%, rgba(201, 42, 50, 0.18), transparent 72%),
+    radial-gradient(ellipse 35% 75% at 88% 92%, rgba(24, 92, 86, 0.22), transparent 70%);
+}
+
+.preloader-arena-plate {
+  opacity: 0.17;
+  filter: saturate(0.85) contrast(1.12);
+}
+
+.preloader-scan-vignette {
+  background:
+    radial-gradient(circle at 50% 50%, transparent 22%, rgba(3, 10, 12, 0.86) 82%),
+    linear-gradient(180deg, rgba(3, 10, 12, 0.72) 0%, transparent 25%, transparent 75%, rgba(3, 10, 12, 0.85) 100%);
+}
+
+/* Ghosted Monumental Display Counter Behind Reticle */
+.preloader-monumental-num {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(8rem, 24vw, 18rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(114, 212, 180, 0.16);
+  text-shadow: 0 0 60px rgba(114, 212, 180, 0.08);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Live 60cm Haven CAD Wireframe Ghost Layer */
+.preloader-cad-path {
+  fill: rgba(18, 52, 56, 0.14);
+  stroke: rgba(114, 212, 180, 0.28);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.preloader-cad-site {
+  fill: rgba(114, 212, 180, 0.12);
+  stroke: rgba(114, 212, 180, 0.55);
+  stroke-width: 2;
+}
+
+/* Rotating Dual Tactical Radar Rings */
+@keyframes reticleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reticleCounterSpin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.preloader-ring-cw {
+  transform-origin: 120px 120px;
+  animation: reticleSpin 16s linear infinite;
+}
+
+.preloader-ring-ccw {
+  transform-origin: 120px 120px;
+  animation: reticleCounterSpin 11s linear infinite;
+}
+
+/* Glowing Buy-Phase Energy Barrier Laser Beam + Sweeping Flare */
+.preloader-laser-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(114, 212, 180, 0.28) 12%,
+    rgba(114, 212, 180, 0.92) 50%,
+    rgba(201, 42, 50, 0.48) 88%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 14px rgba(114, 212, 180, 0.72),
+    0 0 34px rgba(114, 212, 180, 0.34);
+}
+
+@keyframes barrierSweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.preloader-laser-flare {
+  background: linear-gradient(90deg, transparent, rgba(243, 240, 232, 0.95), rgba(114, 212, 180, 0.9), transparent);
+  animation: barrierSweep 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes crestHalo {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(114, 212, 180, 0.28), 0 18px 38px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 0 0 rgba(114, 212, 180, 0.34), 0 0 42px rgba(114, 212, 180, 0.22), 0 20px 40px rgba(0, 0, 0, 0.78);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(114, 212, 180, 0), 0 18px 38px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 0 0 14px rgba(114, 212, 180, 0), 0 0 56px rgba(114, 212, 180, 0.34), 0 20px 40px rgba(0, 0, 0, 0.78);
   }
 }
 
 .preloader-crest-ring {
-  animation: crestHalo 1.9s ease-in-out infinite;
+  animation: crestHalo 1.8s ease-in-out infinite;
 }
 
 .preloader-bar-track {
-  fill: rgba(243, 240, 232, 0.12);
+  fill: rgba(243, 240, 232, 0.11);
 }
 
 .preloader-bar-fill {
   fill: var(--mint-brush);
+}
+
+.preloader-bar-fill-hot {
+  fill: var(--signal-crimson);
 }
 
 /* Blueprint drafting surface strictly inside actual 60cm CAD War-Table */
@@ -854,7 +967,10 @@ a:focus-visible {
   .brush-ribbon-crimson,
   .nav-brush-link::after,
   .eq-bar,
-  .preloader-crest-ring {
+  .preloader-crest-ring,
+  .preloader-ring-cw,
+  .preloader-ring-ccw,
+  .preloader-laser-flare {
     transition: none !important;
     transform: none !important;
     animation: none !important;

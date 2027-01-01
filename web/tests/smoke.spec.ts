@@ -178,7 +178,10 @@ test.describe('Barrierdrop v4.2 Production E2E, Preloader, Export, VALORANT Map 
     });
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator(PRELOADER_SELECTOR)).toBeVisible();
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: 'test-results/mobile-preloader-390.png', fullPage: false });
     await expect(page.locator(PRELOADER_SELECTOR)).toHaveCount(0, { timeout: 8000 });
     await expect(page.getByRole('heading', { name: 'BARRIERDROP', exact: true })).toBeVisible();
     await page.waitForTimeout(500);

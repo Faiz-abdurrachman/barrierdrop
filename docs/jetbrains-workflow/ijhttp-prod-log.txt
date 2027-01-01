@@ -15,7 +15,6 @@ Request '4. Hero Brief (FlyQuest Red 52324) & C9 Self-Scout (Cloud9 GC 3429 & Cl
 Request '5. Cloud9 GC (3429): Haven Self-Tell Present & Summit Hard-Refused' GET https://barrierdrop.faizzz.web.id/data/teams/3429.json
 Request '6. CAD Geometry JSON Allowlist Check (Haven)' GET https://barrierdrop.faizzz.web.id/data/maps/haven.json
 Request '7. Anti-Redistribution Probe (Raw GRID Paths MUST NOT Exist!)' GET https://barrierdrop.faizzz.web.id/meta/games.csv
-[?25h
 
 
 7 requests completed, 0 have failed tests
