@@ -11,11 +11,13 @@
 - **Primary Category:** Category 1: VALORANT / Game Changers (Tactical Scouting, Utility Placement & Operator Profiler)
 - **Bonus Track:** Best AI-Powered Workflow Story
 - **Live Demo URL:** `https://barrierdrop.faizzz.web.id`
+- **Live YouTube Demo URL (Public, 2:41):** `https://youtu.be/gkrByRHEl1A`
+- **Live Devpost Submission URL:** `https://devpost.com/software/barrierdrop-3-rule-valorant-match-briefs`
 - **Public Repository URL (MIT License):** `https://github.com/Faiz-abdurrachman/barrierdrop`
 - **AI Workflow Story URL (Bonus Track):** `https://github.com/Faiz-abdurrachman/barrierdrop/blob/main/AI_SHOWCASE.md`
 - **Methodology & Proofs URL:** `https://github.com/Faiz-abdurrachman/barrierdrop/blob/main/METHODOLOGY.md`
 - **JetBrains Air Devpost Checkbox (Gate A):** Select **`No`** (verified locally in `docs/jetbrains-workflow/air-session-log.md`; active verified JetBrains tools are **WebStorm `2026.3.2`**, **IntelliJ HTTP Client `ijhttp 2026.3`**, and **`.junie/guidelines.md`**)
-- **Built With:** `jetbrains-webstorm`, `jetbrains-http-client`, `python`, `uv`, `numpy`, `scipy`, `orjson`, `react`, `typescript`, `tailwindcss`, `zod`, `vite`, `gsap`, `playwright`, `cloudflare-pages`, `grid-esports`
+- **Built With:** `webstorm`, `jetbrains`, `jetbrains-http-client`, `python`, `uv`, `numpy`, `scipy`, `orjson`, `react`, `typescript`, `tailwindcss`, `zod`, `vite`, `gsap`, `playwright`, `cloudflare-pages`, `grid-esports`
 
 ---
 
