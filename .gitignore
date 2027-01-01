@@ -62,3 +62,4 @@ demo-video/snapshots/
 demo-video/.cache/
 demo-video/.media/
 demo-video/.hyperframes/
+demo-video/.waveform-cache/
