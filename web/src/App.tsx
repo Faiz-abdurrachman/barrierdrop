@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   FileText,
+  HelpCircle,
   Layers,
   Printer,
   Radio,
@@ -42,6 +43,7 @@ import { RoundEvidenceDrawer } from './components/RoundEvidenceDrawer';
 import { PrintCoachCard } from './components/PrintCoachCard';
 import { C9SelfScoutTab } from './components/C9SelfScoutTab';
 import { AuditEvidenceTab } from './components/AuditEvidenceTab';
+import { WarTableGuideModal } from './components/WarTableGuideModal';
 
 type AppRoute = 'home' | 'brief' | 'self-scout' | 'audit';
 
@@ -89,6 +91,7 @@ export function App() {
   const [showLayer2, setShowLayer2] = useState(true);
   const [showHzPopover, setShowHzPopover] = useState(false);
   const [showExportMenu, setShowExportMenu] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
   const [copiedBrief, setCopiedBrief] = useState(false);
   const [exportToast, setExportToast] = useState<string | null>(null);
   const [activeVod, setActiveVod] = useState<KeyVodRound | null>(null);
@@ -146,6 +149,7 @@ export function App() {
     setRoute(nextRoute);
     setShowHzPopover(false);
     setShowExportMenu(false);
+    setShowGuide(false);
     if (!opts?.silent) {
       playSfx('tab');
     }
@@ -501,8 +505,8 @@ export function App() {
             </nav>
           )}
 
-          {/* Right Actions: Live Soundtrack Toggle + Compact Painted Brush CTA */}
-          <div className="flex shrink-0 items-center gap-2.5">
+          {/* Right Actions: Live Soundtrack Toggle + Guide + Compact Painted Brush CTA */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <button
               type="button"
               data-bgm-toggle="true"
@@ -510,7 +514,7 @@ export function App() {
               aria-pressed={sfxOn}
               aria-label={sfxOn ? 'Mute soundtrack and tactical audio cues' : 'Enable tactical audio cues and soundtrack'}
               title={sfxOn ? 'Soundtrack & SFX On (click to mute)' : 'Play Barrierdrop Soundtrack & SFX'}
-              className={`inline-flex h-10 items-center justify-center gap-2 rounded-full border px-3 font-mono-num text-[11px] font-bold transition-colors ${
+              className={`inline-flex h-9 w-9 items-center justify-center gap-2 rounded-full border font-mono-num text-[11px] font-bold transition-colors sm:h-10 sm:w-auto sm:px-3 ${
                 sfxOn
                   ? 'border-[var(--mint-brush)] bg-[var(--mint-brush)]/15 text-[var(--mint-brush)]'
                   : 'border-[var(--border-dark-strong)] text-[var(--light-secondary)] hover:border-[var(--mint-brush)]/60 hover:text-[var(--light-text)]'
@@ -533,11 +537,28 @@ export function App() {
               )}
             </button>
 
+            {route !== 'home' && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSfx('click');
+                  setShowExportMenu(false);
+                  setShowGuide(true);
+                }}
+                aria-label="Open interactive coach guide"
+                title="How to read and use Barrierdrop (5 steps)"
+                className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-[var(--border-dark-strong)] font-mono-num text-[11px] font-bold text-[var(--light-secondary)] transition-colors hover:border-[var(--mint-brush)]/65 hover:text-[var(--light-text)] sm:h-10 sm:w-auto sm:px-3"
+              >
+                <HelpCircle className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
+                <span className="hidden sm:inline">Guide</span>
+              </button>
+            )}
+
             {route === 'home' ? (
               <button
                 type="button"
                 onClick={() => navigate('brief')}
-                className="brush-chip-mint inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap px-5 font-epic text-xs font-extrabold uppercase tracking-[0.1em] sm:px-6"
+                className="brush-chip-mint inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap px-4 font-epic text-xs font-extrabold uppercase tracking-[0.1em] sm:px-6"
               >
                 <span className="sm:hidden">Launch App</span>
                 <span className="hidden sm:inline">Launch War-Table</span>
@@ -553,7 +574,7 @@ export function App() {
                     playSfx('click');
                     setShowExportMenu((v) => !v);
                   }}
-                  className="brush-chip-mint inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap px-5 font-epic text-xs font-extrabold uppercase tracking-[0.1em] sm:px-6"
+                  className="brush-chip-mint inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap px-3.5 font-epic text-[11px] font-extrabold uppercase tracking-[0.09em] sm:min-h-[42px] sm:px-6 sm:text-xs sm:tracking-[0.1em]"
                 >
                   {copiedBrief ? (
                     <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -641,18 +662,34 @@ export function App() {
           {/* ROUTE 1: 3-RULE MATCH BRIEF (/brief) */}
           {route === 'brief' && (
             <div className="space-y-5">
-              {/* Crisp 1-Line Quick-Start Cue for Direct Deep-Link Visitors */}
-              <div className="hidden items-center justify-between gap-4 px-1 font-mono-num text-[11px] text-[var(--light-muted)] md:flex">
-                <span>
+              {/* Crisp 1-Line Quick-Start Cue + Interactive 5-Step Guide Trigger */}
+              <div className="flex flex-wrap items-center justify-between gap-2.5 px-1 font-mono-num text-[11px] text-[var(--light-muted)]">
+                <span className="hidden md:inline">
                   <strong className="text-[var(--mint-brush)]">1.</strong> Choose Team &amp; Map
                   <span className="mx-2 opacity-40">·</span>
                   <strong className="text-[var(--mint-brush)]">2.</strong> Filter Round Clock or tap any pin on the 60cm map
                   <span className="mx-2 opacity-40">·</span>
                   <strong className="text-[var(--mint-brush)]">3.</strong> Export Discord, .md, or 1-Page Coach Card
                 </span>
-                <span className="text-[var(--light-secondary)]">
+                <span className="md:hidden text-[var(--light-secondary)]">
                   {manifest.teams.length} teams · {manifest.maps.length} maps
                 </span>
+                <div className="flex items-center gap-3">
+                  <span className="hidden text-[var(--light-secondary)] md:inline">
+                    {manifest.teams.length} teams · {manifest.maps.length} maps
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSfx('click');
+                      setShowGuide(true);
+                    }}
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[var(--mint-brush)]/40 bg-[var(--mint-brush)]/10 px-3 font-mono-num text-[11px] font-bold text-[var(--mint-brush)] transition-colors hover:border-[var(--mint-brush)] hover:bg-[var(--mint-brush)]/18"
+                  >
+                    <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>How to Read (5 Steps)</span>
+                  </button>
+                </div>
               </div>
 
               {/* Cohesive Obsidian-Mist Matchup Control Bar + VALORANT Round Phase Timeline */}
@@ -1028,6 +1065,37 @@ export function App() {
           <span>{exportToast}</span>
         </div>
       )}
+
+      {/* INTERACTIVE 5-STEP COACH GUIDE & 60CM MAP LEGEND MODAL */}
+      <WarTableGuideModal
+        open={showGuide}
+        manifest={manifest}
+        audit={audit}
+        onClose={() => setShowGuide(false)}
+        onLoadHeroBrief={() =>
+          openBriefForScenario({
+            teamId: manifest.default_hero.team_id,
+            mapName: manifest.default_hero.map_name,
+          })
+        }
+        onFocusRule={(rule) => {
+          if (route !== 'brief' && route !== 'self-scout') {
+            navigate('brief', { silent: true });
+          }
+          setActiveRule(rule);
+        }}
+        onOpenExportMenu={() => {
+          if (route === 'home') navigate('brief', { silent: true });
+          setShowExportMenu(true);
+        }}
+        onOpenSummitRefusal={() => {
+          setC9Roster('c9_gc');
+          setC9Map('summit');
+          setActiveRule('all');
+          navigate('self-scout', { silent: true });
+        }}
+        onOpenAudit={() => navigate('audit', { silent: true })}
+      />
 
       {/* CLICKABLE SLIDE-OVER ROUND EVIDENCE DRAWER */}
       <RoundEvidenceDrawer vod={activeVod} onClose={() => setActiveVod(null)} />
