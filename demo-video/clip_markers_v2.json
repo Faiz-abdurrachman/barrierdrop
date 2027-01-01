@@ -1,0 +1,30 @@
+{
+  "clip_v2_brief": {
+    "duration": 47.4,
+    "markers": {
+      "click_rule1": 3.596,
+      "click_pin": 5.931,
+      "click_rule2": 12.243,
+      "click_refused_overlays": 15.155,
+      "click_rule3": 21.782,
+      "click_vod_drawer": 34.181,
+      "click_guide": 39.05,
+      "click_guide_map": 42.106,
+      "click_export": 43.998,
+      "click_download_md": 46.268
+    }
+  },
+  "clip_v2_selfscout": {
+    "duration": 21.5,
+    "markers": {
+      "click_summit_refused": 12.384
+    }
+  },
+  "clip_v2_audit": {
+    "duration": 16.6,
+    "markers": {
+      "click_walkforward": 4.623,
+      "click_killed": 7.769
+    }
+  }
+}

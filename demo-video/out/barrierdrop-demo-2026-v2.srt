@@ -1,0 +1,59 @@
+1
+00:00:00,500 --> 00:00:03,986
+During VALORANT buy phase, broadcasts watch one player.
+
+2
+00:00:04,286 --> 00:00:08,277
+Nine others place Sentinel traps off-camera before the barrier drops.
+
+3
+00:00:08,827 --> 00:00:17,765
+Coaches get ten minutes before stage. Meet Barrierdrop: 1,983 pro games distilled into three clear rules.
+
+4
+00:00:18,215 --> 00:00:21,565
+No endless VOD scrubbing. Pick any rival and map.
+
+5
+00:00:21,845 --> 00:00:25,080
+Barrierdrop builds one stage-ready match brief in seconds.
+
+6
+00:00:25,580 --> 00:00:34,709
+Live on Haven, Rule One exposes FlyQuest Red right away: they leave Site A open 98.6 percent of defense rounds.
+
+7
+00:00:35,059 --> 00:00:44,690
+Rule Two enforces strict physics: Sova and Breach plot verified 3D aim rays, while map-overlay smokes refuse fake landing dots.
+
+8
+00:00:45,040 --> 00:00:54,210
+Rule Three maps the Operator curve, climbing to 71.1 percent above 35k bank with a 36-point early swing.
+
+9
+00:00:54,560 --> 00:01:00,237
+Click any Key VOD round to copy its replay tag, or open the five-step Coach Guide.
+
+10
+00:01:00,587 --> 00:01:05,497
+One click ships the brief to Discord, Markdown, or a clean one-page stage card.
+
+11
+00:01:05,977 --> 00:01:15,885
+Flip inward with Cloud9 Self-Scout. On Haven, Cloud9 Game Changers stacks 91.4 percent of buy-phase traps on Site C.
+
+12
+00:01:16,265 --> 00:01:24,920
+Switch to Summit, with only three games. Instead of guessing on thin film, Barrierdrop refuses the brief and locks every percentage.
+
+13
+00:01:25,400 --> 00:01:39,370
+Audit Evidence backs every claim live across 179,284 five-hertz hits, 717 chronological folds, and five hypotheses we disproved before shipping.
+
+14
+00:01:39,820 --> 00:01:53,197
+Verified in WebStorm 2026.3.2 with zero inspection findings across 22 files, and 12 live edge checks passing in IntelliJ HTTP Client.
+
+15
+00:01:53,747 --> 00:01:58,409
+Barrierdrop. Three rules. Zero bluffing. Try the live War-Table now.

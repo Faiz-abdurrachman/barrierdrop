@@ -11,7 +11,7 @@
 - **Primary Category:** Category 1: VALORANT / Game Changers (Tactical Scouting, Utility Placement & Operator Profiler)
 - **Bonus Track:** Best AI-Powered Workflow Story
 - **Live Demo URL:** `https://barrierdrop.faizzz.web.id`
-- **Live YouTube Demo URL (Public, 2:41):** `https://youtu.be/gkrByRHEl1A`
+- **Live YouTube Demo URL (Public, 2:03 Commercial Cut):** `https://youtu.be/kjRisRrivR8`
 - **Live Devpost Submission URL:** `https://devpost.com/software/barrierdrop-3-rule-valorant-match-briefs`
 - **Public Repository URL (MIT License):** `https://github.com/Faiz-abdurrachman/barrierdrop`
 - **AI Workflow Story URL (Bonus Track):** `https://github.com/Faiz-abdurrachman/barrierdrop/blob/main/AI_SHOWCASE.md`
@@ -96,11 +96,12 @@ Built for the Cloud9 x JetBrains Sky's The Limit Hackathon 2026 (Category 1: VAL
 
 Chapters:
 0:00 The Buy-Phase Blind Spot
-0:23 4-Step Coach Prep Flow
-0:38 Live War-Table Walkthrough (FlyQuest Red on Haven, 5Hz)
-1:30 Cloud9 Self-Scout & Summit 3-Game Hard Refusal Gate
-1:52 Audit Evidence Lab (179,284 5Hz Hits, 717 Folds, 5 Killed Hypotheses)
-2:14 WebStorm 2026.3.2 + IntelliJ HTTP Client Verification & Close
+0:18 3-Step Match Prep Workflow
+0:25 Live War-Table: 3 Rules + 1-Page Stage Card
+1:06 Cloud9 Self-Scout & Summit 3-Game Hard Refusal
+1:25 Audit Evidence Lab (179,284 5Hz Hits, 717 Folds, 5 Killed)
+1:40 WebStorm 2026.3.2 & IntelliJ HTTP Client Verification
+1:53 Barrierdrop Live War-Table
 
 Note: Derived aggregates strictly follow GRID Esports LICENSE.md with zero raw feeds redistributed and zero Riot minimap PNGs used.
 ```

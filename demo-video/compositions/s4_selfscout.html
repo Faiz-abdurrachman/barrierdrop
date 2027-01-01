@@ -1,0 +1,231 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #061012;
+      font-family: 'Archivo', sans-serif;
+    }
+    .top-band {
+      position: absolute;
+      left: 176px;
+      right: 176px;
+      top: 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+    }
+    .band-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #4FD1A5;
+    }
+    .band-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #B4C8CA;
+      text-transform: uppercase;
+    }
+    .callout-slot {
+      position: relative;
+      height: 64px;
+      width: 1020px;
+    }
+    .callout-strip {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #0B1B1E;
+      border: 1.5px solid rgba(79, 209, 165, 0.48);
+      border-left: 6px solid #4FD1A5;
+      border-radius: 10px;
+      padding: 0 26px;
+      white-space: nowrap;
+    }
+    .callout-strip.crimson {
+      border-color: rgba(224, 58, 66, 0.68);
+      border-left-color: #E03A42;
+      background: #1B0A0D;
+    }
+    .cs-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #4FD1A5;
+      text-transform: uppercase;
+    }
+    .callout-strip.crimson .cs-tag { color: #FF7B82; }
+    .cs-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #F3F0E8;
+      letter-spacing: -0.01em;
+    }
+    .cs-sub {
+      font-family: 'Archivo', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: #CBE0E2;
+    }
+    .stage-frame {
+      position: absolute;
+      left: 176px;
+      top: 104px;
+      width: 1568px;
+      height: 882px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(79, 209, 165, 0.28);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: #071417;
+    }
+    .live-video {
+      width: 1568px;
+      height: 882px;
+      object-fit: cover;
+      display: block;
+    }
+    #crimson-flash {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 90px rgba(224, 58, 66, 0.48);
+      border: 3px solid rgba(224, 58, 66, 0.8);
+      border-radius: 14px;
+      pointer-events: none;
+      z-index: 25;
+    }
+    #dip-veil {
+      position: absolute;
+      inset: 0;
+      background: #061012;
+      pointer-events: none;
+      z-index: 45;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div class="top-band">
+      <div class="band-left">
+        <div class="live-dot" id="s4-dot"></div>
+        <div class="band-kicker" style="white-space:nowrap;" data-layout-ignore>CLOUD9 SELF-SCOUT</div>
+      </div>
+      <div class="callout-slot" data-layout-allow-overlap>
+        <div class="callout-strip" id="c9-haven">
+          <span class="cs-tag" data-layout-ignore>CLOUD9 GC · HAVEN</span>
+          <span class="cs-val">91.4%</span>
+          <span class="cs-sub">Site C traps (+31.8 pp vs median)</span>
+        </div>
+        <div class="callout-strip crimson" id="c9-summit">
+          <span class="cs-tag" data-layout-ignore>REFUSED · SUMMIT</span>
+          <span class="cs-val">3g &lt; 10</span>
+          <span class="cs-sub">Percentages locked · Zero bluffing</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-frame" id="s4-frame" data-layout-allow-overflow>
+      <video
+        id="vid-selfscout"
+        class="clip live-video"
+        src="assets/clip_v2_selfscout.mp4"
+        data-start="0"
+        data-duration="19.423"
+        muted
+      ></video>
+      <div id="crimson-flash" data-layout-allow-overlap></div>
+    </div>
+
+    <div id="dip-veil" data-layout-allow-overlap></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#s4-frame', { x: 92, filter: 'blur(12px)', opacity: 0.7 });
+    gsap.set('#c9-haven', { autoAlpha: 0, y: -10, filter: 'blur(6px)' });
+    gsap.set('#c9-summit', { autoAlpha: 0, scale: 0.94, filter: 'blur(8px)' });
+    gsap.set('#crimson-flash', { opacity: 0 });
+    gsap.set('#dip-veil', { opacity: 0 });
+
+    // Horizontal Whip Smear landing crisp
+    tl.to('#s4-frame', { x: 0, filter: 'blur(0px)', opacity: 1, duration: 0.30, ease: 'expo.out' }, 0.0);
+    tl.to('#c9-haven', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 0.55);
+
+    // Exact click frame on Summit (3g < 10) -> Hard Refusal Colour Flip + crimson border pulse!
+    tl.to('#c9-haven', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.16, ease: 'power3.in' }, 12.384);
+    tl.to('#s4-dot', { backgroundColor: '#E03A42', duration: 0.18 }, 12.504);
+    tl.to('#crimson-flash', { opacity: 0.92, duration: 0.14, ease: 'power2.out' }, 12.524);
+    tl.to('#crimson-flash', { opacity: 0.32, duration: 0.55, ease: 'power2.out' }, 12.664);
+    tl.to('#c9-summit', { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 12.544);
+
+    // Clean 3-frame dip cut into Scene 5
+    tl.to('#dip-veil', { opacity: 0.65, duration: 0.14, ease: 'power2.in' }, 19.283);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s4"] = tl;
+    tl.seek(0);
+  </script>
+</template>

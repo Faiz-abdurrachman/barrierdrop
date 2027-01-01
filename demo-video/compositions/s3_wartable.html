@@ -1,0 +1,298 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #061012;
+      font-family: 'Archivo', sans-serif;
+    }
+    /* Band 1: Dedicated Commercial Header Strip (0..104px, ZERO overlap with live app!) */
+    .top-band {
+      position: absolute;
+      left: 176px;
+      right: 176px;
+      top: 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+    }
+    .band-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #4FD1A5;
+      box-shadow: 0 0 14px rgba(79, 209, 165, 0.8);
+    }
+    .band-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #B4C8CA;
+      text-transform: uppercase;
+    }
+    .callout-slot {
+      position: relative;
+      height: 64px;
+      width: 1020px;
+    }
+    .callout-strip {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #0B1B1E;
+      border: 1.5px solid rgba(79, 209, 165, 0.48);
+      border-left: 6px solid #4FD1A5;
+      border-radius: 10px;
+      padding: 0 26px;
+      white-space: nowrap;
+    }
+    .callout-strip.crimson {
+      border-color: rgba(224, 58, 66, 0.58);
+      border-left-color: #E03A42;
+      background: #170C0E;
+    }
+    .cs-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #4FD1A5;
+      text-transform: uppercase;
+    }
+    .callout-strip.crimson .cs-tag { color: #FF7B82; }
+    .cs-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: #F3F0E8;
+      letter-spacing: -0.01em;
+    }
+    .cs-sub {
+      font-family: 'Archivo', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: #CBE0E2;
+    }
+
+    /* Band 2: Supersampled 1568x882 (exact 16:9) Live Production Stage */
+    .stage-frame {
+      position: absolute;
+      left: 176px;
+      top: 104px;
+      width: 1568px;
+      height: 882px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(79, 209, 165, 0.28);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: #071417;
+    }
+    .cam-stage {
+      width: 1568px;
+      height: 882px;
+      transform-origin: center center;
+    }
+    .live-video {
+      width: 1568px;
+      height: 882px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Carry-Across 1-Page Print Card Overlay (centered inside Band 2 so captions stay crystal clear!) */
+    #print-overlay {
+      position: absolute;
+      left: 176px;
+      top: 104px;
+      width: 1568px;
+      height: 882px;
+      border-radius: 14px;
+      background: rgba(6, 16, 18, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+    }
+    .print-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #061012;
+      background: #4FD1A5;
+      padding: 8px 24px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .print-sheet {
+      width: 1080px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      border: 2px solid rgba(243, 240, 232, 0.35);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="top-band">
+      <div class="band-left">
+        <div class="live-dot"></div>
+        <div class="band-kicker" style="white-space:nowrap;" data-layout-ignore>LIVE WAR-TABLE · HAVEN 5HZ</div>
+      </div>
+      <div class="callout-slot" data-layout-allow-overlap>
+        <div class="callout-strip" id="cc-1">
+          <span class="cs-tag" data-layout-ignore>RULE 01</span>
+          <span class="cs-val">98.6%</span>
+          <span class="cs-sub">Site A left open (2/140 rds)</span>
+        </div>
+        <div class="callout-strip" id="cc-2">
+          <span class="cs-tag" data-layout-ignore>RULE 02</span>
+          <span class="cs-val">3D RAYS</span>
+          <span class="cs-sub">Class D smokes refuse fake dots</span>
+        </div>
+        <div class="callout-strip crimson" id="cc-3">
+          <span class="cs-tag" data-layout-ignore>RULE 03</span>
+          <span class="cs-val">71.1% OP</span>
+          <span class="cs-sub">At 35k+ bank · +36.3 pp swing</span>
+        </div>
+        <div class="callout-strip" id="cc-4">
+          <span class="cs-tag" data-layout-ignore>VERIFY</span>
+          <span class="cs-val">2 CLICKS</span>
+          <span class="cs-sub">VOD tags + 5-step Coach Guide</span>
+        </div>
+        <div class="callout-strip" id="cc-5">
+          <span class="cs-tag" data-layout-ignore>EXPORT</span>
+          <span class="cs-val">1-PAGE</span>
+          <span class="cs-sub">Discord · Markdown · Stage Print</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-frame" id="s3-frame" data-layout-allow-overflow>
+      <div class="cam-stage" id="s3-cam">
+        <video
+          id="vid-brief"
+          class="clip live-video"
+          src="assets/clip_v2_brief.mp4"
+          data-start="0"
+          data-duration="39.400"
+          data-playback-rate="1.2"
+          muted
+        ></video>
+      </div>
+    </div>
+
+    <div id="print-overlay" data-layout-allow-overlap>
+      <div class="print-pill" id="print-pill">INK-SAVER 1-PAGE LANDSCAPE STAGE CARD</div>
+      <img class="print-sheet" id="print-sheet" src="assets/print-coach-card.png" alt="1-Page Stage Print Card" />
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#s3-frame', { scale: 1.035, opacity: 0.25, filter: 'blur(8px)' });
+    gsap.set('#s3-cam', { scale: 1, x: 0, y: 0 });
+    gsap.set(['#cc-1', '#cc-2', '#cc-3', '#cc-4', '#cc-5'], { autoAlpha: 0, y: -10, filter: 'blur(6px)' });
+    gsap.set('#print-overlay', { autoAlpha: 0 });
+    gsap.set('#print-sheet', { y: 72, scale: 0.94, opacity: 0 });
+    gsap.set('#print-pill', { y: -14, opacity: 0 });
+
+    tl.to('#s3-frame', { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }, 0.0);
+
+    // Rule 01
+    tl.to('#cc-1', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 3.097);
+    tl.to('#s3-cam', { scale: 1.05, x: 31.2, y: -14, duration: 0.72, ease: 'power2.inOut' }, 3.097);
+
+    // Rule 02
+    tl.to('#cc-1', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 10.083);
+    tl.to('#cc-2', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 10.303);
+    tl.to('#s3-cam', { scale: 1.05, x: -31.2, y: 10, duration: 0.72, ease: 'power2.inOut' }, 10.283);
+
+    // Rule 03
+    tl.to('#cc-2', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 18.032);
+    tl.to('#cc-3', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 18.252);
+    tl.to('#s3-cam', { scale: 1.05, x: -31.2, y: -14.1, duration: 0.72, ease: 'power2.inOut' }, 18.232);
+
+    // Verify (VOD + Guide) -> reset zoom to 1.0 for clean full-modal view
+    tl.to('#cc-3', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 28.344);
+    tl.to('#s3-cam', { scale: 1.0, x: 0, y: 0, duration: 0.55, ease: 'power2.inOut' }, 28.384);
+    tl.to('#cc-4', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 28.604);
+
+    // Export -> Carry-Across Print Card!
+    tl.to('#cc-4', { autoAlpha: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 37.330);
+    tl.to('#cc-5', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 37.510);
+    tl.to('#print-overlay', { autoAlpha: 1, duration: 0.30, ease: 'power2.out' }, 37.550);
+    tl.to('#print-pill', { y: 0, opacity: 1, duration: 0.34, ease: 'expo.out' }, 37.600);
+    tl.to('#print-sheet', { y: 0, scale: 1, opacity: 1, duration: 0.50, ease: 'expo.out' }, 37.630);
+
+    // Outgoing whip into Scene 4
+    tl.to('#s3-frame', { x: -48, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 40.237);
+    tl.to('#print-overlay', { x: -48, filter: 'blur(8px)', duration: 0.18, ease: 'power3.in' }, 40.237);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s3"] = tl;
+    tl.seek(0);
+  </script>
+</template>

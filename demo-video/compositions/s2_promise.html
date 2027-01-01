@@ -1,0 +1,256 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #061012;
+      font-family: 'Archivo', sans-serif;
+    }
+    #ivory-stage {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #F3F0E8;
+      color: #071618;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 140px;
+      z-index: 10;
+    }
+    .top-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #0F6A51;
+      margin-bottom: 24px;
+    }
+    .ed-headline {
+      font-family: 'Outfit', sans-serif;
+      font-size: 78px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      text-align: center;
+      margin-bottom: 64px;
+      white-space: nowrap;
+    }
+    .hw {
+      display: inline-block;
+      color: #A7B0AE;
+      margin: 0 7px;
+    }
+    .steps-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 36px;
+      width: 100%;
+      max-width: 1520px;
+      margin-bottom: 64px;
+    }
+    .step-col {
+      flex: 1;
+      border-top: 3px solid #071618;
+      padding-top: 24px;
+    }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0F6A51;
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #071618;
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-family: 'Archivo', sans-serif;
+      font-size: 29px;
+      font-weight: 500;
+      color: #34494C;
+      line-height: 1.35;
+    }
+
+    /* Matchup Selector Pill -> Object Becomes The World Portal */
+    #matchup-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: #061012;
+      color: #F3F0E8;
+      border-radius: 999px;
+      padding: 24px 52px;
+      box-shadow: 0 24px 60px rgba(6,16,18,0.22);
+      z-index: 20;
+    }
+    .pill-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #4FD1A5;
+    }
+    .pill-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #F3F0E8;
+      white-space: nowrap;
+    }
+    .pill-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 29px;
+      font-weight: 700;
+      color: #4FD1A5;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    /* Full-frame obsidian portal expanding out from matchup pill */
+    #world-portal {
+      position: absolute;
+      left: 50%;
+      top: 790px;
+      width: 780px;
+      height: 92px;
+      margin-left: -390px;
+      margin-top: -46px;
+      background: #061012;
+      border-radius: 999px;
+      z-index: 30;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="ivory-stage" data-layout-allow-overflow>
+      <div class="top-kicker" id="s2-kicker">END-TO-END WORKFLOW · UNDER 2 MINUTES</div>
+      <div class="ed-headline" id="s2-headline"><span class="hw">Pick</span> <span class="hw">any</span> <span class="hw">rival.</span> <span class="hw">Get</span> <span class="hw accent">3</span> <span class="hw accent">honest</span> <span class="hw">rules.</span></div>
+
+      <div class="steps-row" id="s2-steps">
+        <div class="step-col" id="st-1">
+          <div class="step-num">STEP 01</div>
+          <div class="step-title">Lock Matchup</div>
+          <div class="step-desc">38 pro teams across 13 original 60cm maps.</div>
+        </div>
+        <div class="step-col" id="st-2">
+          <div class="step-num">STEP 02</div>
+          <div class="step-title">Isolate 3 Rules</div>
+          <div class="step-desc">Buy-phase traps, 3D aim rays &amp; Operator triggers.</div>
+        </div>
+        <div class="step-col" id="st-3">
+          <div class="step-num">STEP 03</div>
+          <div class="step-title">Ship Stage Card</div>
+          <div class="step-desc">Export to Discord, Markdown, or 1-page print.</div>
+        </div>
+      </div>
+
+      <div id="matchup-pill">
+        <div class="pill-dot"></div>
+        <div class="pill-text">FlyQuest Red  ×  Haven</div>
+        <div class="pill-meta">5HZ LIVE BRIEF →</div>
+      </div>
+    </div>
+
+    <div id="world-portal" data-layout-allow-overlap data-layout-allow-overflow></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Transition #2: Editorial Ivory Colour Flood from bottom
+    gsap.set('#ivory-stage', { y: 1080 });
+    gsap.set('#s2-kicker', { opacity: 0 });
+    gsap.set('.step-col', { opacity: 0, y: 20 });
+    gsap.set('#matchup-pill', { opacity: 0, scaleX: 0.42, filter: 'blur(8px)' });
+    gsap.set('#world-portal', { autoAlpha: 0, scaleX: 1, scaleY: 1, borderRadius: '999px' });
+
+    tl.to('#ivory-stage', { y: 0, duration: 0.46, ease: 'power2.inOut' }, 0.0);
+    tl.to('#s2-kicker', { opacity: 1, duration: 0.24, ease: 'power2.out' }, 0.34);
+
+    // Word-by-word ink transition (grey -> crisp obsidian/emerald, dead-still positions!)
+    tl.to('.hw:not(.accent)', { color: '#071618', duration: 0.14, stagger: 0.085, ease: 'power2.out' }, 0.42);
+    tl.to('.hw.accent', { color: '#0F6A51', duration: 0.16, stagger: 0.09, ease: 'power2.out' }, 0.72);
+
+    // 3 clean workflow columns stagger cleanly
+    tl.to('.step-col', { opacity: 1, y: 0, duration: 0.42, stagger: 0.13, ease: 'expo.out' }, 1.15);
+
+    // Beat 2: Matchup Selector Pill morphs wide cleanly!
+    tl.to('#matchup-pill', { opacity: 1, scaleX: 1, filter: 'blur(0px)', duration: 0.36, ease: 'power3.out' }, 3.920);
+
+    // Transition #3: Object Becomes The World (pill grows past 1920x1080 -> launches Live War-Table!)
+    tl.set('#world-portal', { autoAlpha: 1 }, 6.695);
+    tl.to(['#s2-kicker', '#s2-headline', '#s2-steps'], { opacity: 0, filter: 'blur(12px)', duration: 0.28, ease: 'power2.in' }, 6.695);
+    tl.to('#matchup-pill', { opacity: 0, duration: 0.16, ease: 'power2.in' }, 6.745);
+    tl.to('#world-portal', {
+      scaleX: 2.8,
+      scaleY: 19.0,
+      y: -260,
+      borderRadius: '0px',
+      duration: 0.56,
+      ease: 'power2.inOut'
+    }, 6.735);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2"] = tl;
+    tl.seek(0);
+  </script>
+</template>

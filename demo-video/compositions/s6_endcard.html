@@ -1,0 +1,164 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #061012;
+      color: #F3F0E8;
+      font-family: 'Archivo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .end-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 46%, rgba(79,209,165,0.16) 0%, rgba(6,16,18,0.98) 58%);
+      pointer-events: none;
+    }
+    .end-stack {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .end-lockup {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 34px;
+    }
+    .end-crest {
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+    .end-wordmark {
+      font-family: 'Outfit', sans-serif;
+      font-size: 104px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: #F3F0E8;
+    }
+    .end-tagline {
+      font-family: 'Archivo', sans-serif;
+      font-size: 40px;
+      font-weight: 600;
+      color: #D2E1E2;
+      letter-spacing: -0.01em;
+      margin-bottom: 52px;
+    }
+    .end-cta {
+      background: #4FD1A5;
+      color: #061012;
+      font-family: 'Outfit', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 22px 54px;
+      border-radius: 999px;
+      box-shadow: 0 20px 56px rgba(79, 209, 165, 0.28);
+      margin-bottom: 44px;
+    }
+    .end-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #9CB4B7;
+      letter-spacing: 0.04em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div class="end-glow" data-layout-allow-overlap></div>
+    <div class="end-stack">
+      <div class="end-lockup">
+        <div class="end-crest" id="ec-crest"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path class="crest-shield" d="M20 2 L35 9.5 L35 26.5 L20 38 L5 26.5 L5 9.5 Z" fill="#071618" stroke="#4FD1A5" stroke-width="2.1" stroke-linejoin="miter"/>
+  <path class="crest-b-left" d="M9.5 12.5 L17.5 12.5 L15.5 27.5 L9.5 23.5 Z" fill="#F3F0E8"/>
+  <path class="crest-b-top" d="M23 12.5 L30.5 12.5 L30.5 19.5 L21.5 19.5 Z" fill="#F3F0E8"/>
+  <path class="crest-b-red" d="M22.5 22 L30.5 22 L30.5 24 L23.5 29.5 L21 27.5 Z" fill="#E03A42"/>
+  <path class="crest-slash" d="M19.5 6.5 L22.5 6.5 L19.2 31.5 L16.2 28.8 Z" fill="#4FD1A5"/>
+  <path class="crest-tip" d="M14.5 28.5 L18.5 34 L22.8 29.5 L19 30.8 Z" fill="#4FD1A5"/>
+</svg></div>
+        <div class="end-wordmark" id="ec-word">BARRIERDROP</div>
+      </div>
+      <div class="end-tagline" id="ec-tag">Three rules. Zero bluffing.</div>
+      <div class="end-cta" id="ec-cta">barrierdrop.faizzz.web.id</div>
+      <div class="end-meta" id="ec-meta">github.com/Faiz-abdurrachman/barrierdrop  ·  MIT  ·  Cloud9 × JetBrains</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#ec-crest', { scale: 0.78, opacity: 0 });
+    gsap.set('#ec-crest .crest-slash', { y: -14, opacity: 0 });
+    gsap.set('#ec-word', { clipPath: 'inset(0 100% 0 0)', opacity: 1 });
+    gsap.set('#ec-tag', { opacity: 0, filter: 'blur(8px)' });
+    gsap.set('#ec-cta', { opacity: 0, y: 20, scale: 0.96 });
+    gsap.set('#ec-meta', { opacity: 0 });
+
+    tl.to('#ec-crest', { scale: 1, opacity: 1, duration: 0.44, ease: 'expo.out' }, 0.12);
+    tl.to('#ec-crest .crest-slash', { y: 0, opacity: 1, duration: 0.28, ease: 'expo.out' }, 0.34);
+    tl.to('#ec-word', { clipPath: 'inset(0 0% 0 0)', duration: 0.48, ease: 'expo.out' }, 0.44);
+    tl.to('#ec-tag', { opacity: 1, filter: 'blur(0px)', duration: 0.36, ease: 'power3.out' }, 1.340);
+    tl.to('#ec-cta', { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: 'expo.out' }, 2.440);
+    tl.to('#ec-meta', { opacity: 1, duration: 0.36, ease: 'power2.out' }, 2.840);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s6"] = tl;
+    tl.seek(0);
+  </script>
+</template>

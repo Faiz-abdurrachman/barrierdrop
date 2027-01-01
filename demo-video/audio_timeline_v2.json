@@ -1,0 +1,191 @@
+{
+  "version": "v2-commercial",
+  "voice": "am_michael",
+  "speed": 1.03,
+  "total_duration": 122.909,
+  "word_count": 230,
+  "scenes": {
+    "s1": {
+      "start": 0.0,
+      "end": 17.925,
+      "duration": 17.925
+    },
+    "s2": {
+      "start": 17.925,
+      "end": 25.24,
+      "duration": 7.315
+    },
+    "s3": {
+      "start": 25.24,
+      "end": 65.657,
+      "duration": 40.417
+    },
+    "s4": {
+      "start": 65.657,
+      "end": 85.08,
+      "duration": 19.423
+    },
+    "s5": {
+      "start": 85.08,
+      "end": 113.357,
+      "duration": 28.277
+    },
+    "s6": {
+      "start": 113.357,
+      "end": 122.909,
+      "duration": 9.552
+    }
+  },
+  "beats": [
+    {
+      "id": "s1_01",
+      "scene": "s1",
+      "start": 0.5,
+      "end": 3.986,
+      "duration": 3.486,
+      "show_caption": false,
+      "text": "During VALORANT buy phase, broadcasts watch one player.",
+      "caption": "During VALORANT buy phase, broadcasts watch 1 player."
+    },
+    {
+      "id": "s1_02",
+      "scene": "s1",
+      "start": 4.286,
+      "end": 8.277,
+      "duration": 3.991,
+      "show_caption": false,
+      "text": "Nine others place Sentinel traps off-camera before the barrier drops.",
+      "caption": "9 others place Sentinel traps off-camera before barrier drop."
+    },
+    {
+      "id": "s1_03",
+      "scene": "s1",
+      "start": 8.827,
+      "end": 17.765,
+      "duration": 8.938,
+      "show_caption": false,
+      "text": "Coaches get ten minutes before stage. Meet Barrierdrop: 1,983 pro games distilled into three clear rules.",
+      "caption": "Barrierdrop: 1,983 pro games distilled into 3 clear rules."
+    },
+    {
+      "id": "s2_01",
+      "scene": "s2",
+      "start": 18.215,
+      "end": 21.565,
+      "duration": 3.35,
+      "show_caption": false,
+      "text": "No endless VOD scrubbing. Pick any rival and map.",
+      "caption": "No endless VOD scrubbing. Pick any rival and map."
+    },
+    {
+      "id": "s2_02",
+      "scene": "s2",
+      "start": 21.845,
+      "end": 25.08,
+      "duration": 3.235,
+      "show_caption": false,
+      "text": "Barrierdrop builds one stage-ready match brief in seconds.",
+      "caption": "One stage-ready match brief in seconds."
+    },
+    {
+      "id": "s3_01",
+      "scene": "s3",
+      "start": 25.58,
+      "end": 34.709,
+      "duration": 9.129,
+      "show_caption": true,
+      "text": "Live on Haven, Rule One exposes FlyQuest Red right away: they leave Site A open 98.6 percent of defense rounds.",
+      "caption": "Rule 01: Site A left un-anchored 98.6% (2 of 140 rounds)."
+    },
+    {
+      "id": "s3_02",
+      "scene": "s3",
+      "start": 35.059,
+      "end": 44.69,
+      "duration": 9.631,
+      "show_caption": true,
+      "text": "Rule Two enforces strict physics: Sova and Breach plot verified 3D aim rays, while map-overlay smokes refuse fake landing dots.",
+      "caption": "Rule 02: Verified 3D aim rays + Class D smoke refusal."
+    },
+    {
+      "id": "s3_03",
+      "scene": "s3",
+      "start": 45.04,
+      "end": 54.21,
+      "duration": 9.17,
+      "show_caption": true,
+      "text": "Rule Three maps the Operator curve, climbing to 71.1 percent above 35k bank with a 36-point early swing.",
+      "caption": "Rule 03: 71.1% Op rate at 35k+ bank \u00b7 36.3 pp early swing."
+    },
+    {
+      "id": "s3_04",
+      "scene": "s3",
+      "start": 54.56,
+      "end": 60.237,
+      "duration": 5.677,
+      "show_caption": true,
+      "text": "Click any Key VOD round to copy its replay tag, or open the five-step Coach Guide.",
+      "caption": "Key VOD replay tags + 5-step interactive Coach Guide."
+    },
+    {
+      "id": "s3_05",
+      "scene": "s3",
+      "start": 60.587,
+      "end": 65.497,
+      "duration": 4.91,
+      "show_caption": true,
+      "text": "One click ships the brief to Discord, Markdown, or a clean one-page stage card.",
+      "caption": "1-click Discord copy, Markdown (.md), or 1-page print card."
+    },
+    {
+      "id": "s4_01",
+      "scene": "s4",
+      "start": 65.977,
+      "end": 75.885,
+      "duration": 9.908,
+      "show_caption": true,
+      "text": "Flip inward with Cloud9 Self-Scout. On Haven, Cloud9 Game Changers stacks 91.4 percent of buy-phase traps on Site C.",
+      "caption": "C9 Self-Scout: 91.4% Site C stack (+31.8 pp vs median)."
+    },
+    {
+      "id": "s4_02",
+      "scene": "s4",
+      "start": 76.265,
+      "end": 84.92,
+      "duration": 8.655,
+      "show_caption": true,
+      "text": "Switch to Summit, with only three games. Instead of guessing on thin film, Barrierdrop refuses the brief and locks every percentage.",
+      "caption": "Summit (3g < 10): Hard refusal gate locks thin percentages."
+    },
+    {
+      "id": "s5_01",
+      "scene": "s5",
+      "start": 85.4,
+      "end": 99.37,
+      "duration": 13.97,
+      "show_caption": true,
+      "text": "Audit Evidence backs every claim live across 179,284 five-hertz hits, 717 chronological folds, and five hypotheses we disproved before shipping.",
+      "caption": "Audit Lab: 179,284 5Hz hits \u00b7 717 folds \u00b7 5 killed hypotheses."
+    },
+    {
+      "id": "s5_02",
+      "scene": "s5",
+      "start": 99.82,
+      "end": 113.197,
+      "duration": 13.377,
+      "show_caption": false,
+      "text": "Verified in WebStorm 2026.3.2 with zero inspection findings across 22 files, and 12 live edge checks passing in IntelliJ HTTP Client.",
+      "caption": "WebStorm 2026.3.2: 0 findings (22 files) \u00b7 ijhttp: 12/12 pass."
+    },
+    {
+      "id": "s6_01",
+      "scene": "s6",
+      "start": 113.747,
+      "end": 118.409,
+      "duration": 4.662,
+      "show_caption": false,
+      "text": "Barrierdrop. Three rules. Zero bluffing. Try the live War-Table now.",
+      "caption": "Barrierdrop \u00b7 Three rules. Zero bluffing. barrierdrop.faizzz.web.id"
+    }
+  ]
+}

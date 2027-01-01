@@ -1,0 +1,326 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #061012;
+      color: #F3F0E8;
+      font-family: 'Archivo', sans-serif;
+    }
+    .top-band {
+      position: absolute;
+      left: 176px;
+      right: 176px;
+      top: 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .band-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #4FD1A5;
+      text-transform: uppercase;
+    }
+    .audit-pills {
+      display: flex;
+      gap: 14px;
+    }
+    .a-pill {
+      background: #0B1B1E;
+      border: 1.5px solid rgba(79, 209, 165, 0.42);
+      border-radius: 10px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .a-pill.red { border-color: rgba(224, 58, 66, 0.58); background: #190B0E; }
+    .a-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #F3F0E8;
+    }
+    .a-lbl {
+      font-family: 'Archivo', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #B6CBCB;
+    }
+    .stage-frame {
+      position: absolute;
+      left: 176px;
+      top: 104px;
+      width: 1568px;
+      height: 882px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(79, 209, 165, 0.28);
+      background: #071417;
+      z-index: 10;
+    }
+    .live-video {
+      width: 1568px;
+      height: 882px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Part 5B: Spacious JetBrains Engineering Bento Stage */
+    #jb-stage {
+      position: absolute;
+      inset: 0;
+      background: #061012;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 84px 128px;
+    }
+    .jb-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,209,165,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,209,165,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .jb-inner {
+      position: relative;
+      z-index: 32;
+      width: 100%;
+      max-width: 1620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .jb-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #4FD1A5;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .jb-headline {
+      font-family: 'Outfit', sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #F3F0E8;
+      text-align: center;
+      margin-bottom: 54px;
+    }
+    .bento-2 {
+      display: flex;
+      gap: 36px;
+      width: 100%;
+      margin-bottom: 36px;
+    }
+    .b-card {
+      flex: 1;
+      background: #0B1B1E;
+      border: 1.5px solid rgba(79, 209, 165, 0.34);
+      border-radius: 16px;
+      padding: 44px 48px;
+    }
+    .b-tool {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #4FD1A5;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .b-hero-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 1.0;
+      color: #F3F0E8;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: baseline;
+      gap: 22px;
+    }
+    .num-old { color: #E03A42; text-decoration: line-through; opacity: 0.85; }
+    .num-arrow { color: #6B8B8F; font-size: 56px; }
+    .num-new { color: #4FD1A5; }
+    .b-desc {
+      font-family: 'Archivo', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: #D2E0E1;
+      line-height: 1.38;
+    }
+    .ledger-bar {
+      width: 100%;
+      background: rgba(11, 27, 30, 0.92);
+      border: 1.5px solid rgba(243, 240, 232, 0.16);
+      border-radius: 12px;
+      padding: 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #D8E6E7;
+    }
+    .ledger-bar span { color: #4FD1A5; }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div class="top-band">
+      <div class="band-kicker" style="white-space:nowrap;" data-layout-ignore>AUDIT EVIDENCE LAB</div>
+      <div class="audit-pills">
+        <div class="a-pill" id="ac-1">
+          <span class="a-num">179,284</span>
+          <span class="a-lbl">5Hz Hits</span>
+        </div>
+        <div class="a-pill" id="ac-2">
+          <span class="a-num">717</span>
+          <span class="a-lbl">Folds</span>
+        </div>
+        <div class="a-pill red" id="ac-3">
+          <span class="a-num">5</span>
+          <span class="a-lbl">Killed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-frame" id="s5-frame" data-layout-allow-overflow>
+      <video
+        id="vid-audit"
+        class="clip live-video"
+        src="assets/clip_v2_audit.mp4"
+        data-start="0"
+        data-duration="14.990"
+        muted
+      ></video>
+    </div>
+
+    <div id="jb-stage" data-layout-allow-overlap>
+      <div class="jb-grid-bg" data-layout-allow-overlap></div>
+      <div class="jb-inner">
+        <div class="jb-eyebrow" id="jb-eye">ENGINEERING VERIFICATION · CLOUD9 × JETBRAINS 2026</div>
+        <div class="jb-headline" id="jb-head">Engineered and verified with JetBrains.</div>
+
+        <div class="bento-2">
+          <div class="b-card" id="jb-c1">
+            <div class="b-tool">WEBSTORM 2026.3.2</div>
+            <div class="b-hero-num">
+              <span class="num-old">10</span>
+              <span class="num-arrow">→</span>
+              <span class="num-new">0</span>
+            </div>
+            <div class="b-desc">Headless inspections resolved to zero defects across all 22 web/src files + 5 Run Configs.</div>
+          </div>
+
+          <div class="b-card" id="jb-c2">
+            <div class="b-tool">INTELLIJ HTTP CLIENT</div>
+            <div class="b-hero-num">
+              <span class="num-new">12 / 12</span>
+            </div>
+            <div class="b-desc">Live production edge assertions passing via ijhttp 2026.3 (CSP, refusal gates &amp; anti-leak).</div>
+          </div>
+        </div>
+
+        <div class="ledger-bar" id="jb-bar">
+          <div id="jb-l1"><span>14/14</span> E2E + PYTEST</div>
+          <div id="jb-l2"><span>291.6 KB</span> GZIPPED JSON</div>
+          <div id="jb-l3"><span>0 LEAKS</span> GRID · MIT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set('#s5-frame', { scale: 1.03, opacity: 0.3 });
+    gsap.set(['#ac-1', '#ac-2', '#ac-3'], { autoAlpha: 0, y: -12, filter: 'blur(6px)' });
+    gsap.set('#jb-stage', { autoAlpha: 0, y: 72 });
+    gsap.set(['#jb-eye', '#jb-head'], { opacity: 0, filter: 'blur(6px)' });
+    gsap.set(['#jb-c1', '#jb-c2'], { opacity: 0, y: 26 });
+    gsap.set('#jb-bar', { opacity: 0, y: 18 });
+    gsap.set(['#jb-l1', '#jb-l2', '#jb-l3'], { opacity: 0, y: 10 });
+
+    tl.to('#s5-frame', { scale: 1, opacity: 1, duration: 0.36, ease: 'expo.out' }, 0.0);
+    tl.to('#ac-1', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 0.65);
+    tl.to('#ac-2', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 4.743);
+    tl.to('#ac-3', { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 7.889);
+
+    // Architectural slide-up into JetBrains Proof Bento
+    tl.to('#jb-stage', { autoAlpha: 1, y: 0, duration: 0.44, ease: 'expo.out' }, 14.490);
+    tl.to('#jb-eye', { opacity: 1, filter: 'blur(0px)', duration: 0.24, ease: 'power2.out' }, 14.730);
+    tl.to('#jb-head', { opacity: 1, filter: 'blur(0px)', duration: 0.32, ease: 'power3.out' }, 14.810);
+    tl.to('#jb-c1', { opacity: 1, y: 0, duration: 0.46, ease: 'expo.out' }, 15.050);
+    tl.to('#jb-c2', { opacity: 1, y: 0, duration: 0.46, ease: 'expo.out' }, 17.890);
+    tl.to('#jb-bar', { opacity: 1, y: 0, duration: 0.36, ease: 'expo.out' }, 20.090);
+    tl.to('#jb-l1', { opacity: 1, y: 0, duration: 0.36, ease: 'expo.out' }, 20.490);
+    tl.to('#jb-l2', { opacity: 1, y: 0, duration: 0.36, ease: 'expo.out' }, 22.890);
+    tl.to('#jb-l3', { opacity: 1, y: 0, duration: 0.36, ease: 'expo.out' }, 25.090);
+    tl.to('#jb-stage', { opacity: 0.25, duration: 0.26, ease: 'power3.in' }, 28.017);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s5"] = tl;
+    tl.seek(0);
+  </script>
+</template>

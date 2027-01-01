@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8.svg)](LICENSE)
 
-> **Live Demo:** [https://barrierdrop.faizzz.web.id](https://barrierdrop.faizzz.web.id) · **Video Demo (2:41):** [https://youtu.be/gkrByRHEl1A](https://youtu.be/gkrByRHEl1A) · **Devpost:** [Barrierdrop](https://devpost.com/software/barrierdrop-3-rule-valorant-match-briefs)  
+> **Live Demo:** [https://barrierdrop.faizzz.web.id](https://barrierdrop.faizzz.web.id) · **Video Demo (2:03):** [https://youtu.be/kjRisRrivR8](https://youtu.be/kjRisRrivR8) · **Devpost:** [Barrierdrop](https://devpost.com/software/barrierdrop-3-rule-valorant-match-briefs)  
 > **Track:** Cloud9 × JetBrains Sky's The Limit Hackathon 2026 — Category 1 (VALORANT / Game Changers) + Best AI-Powered Workflow Story  
 > **Methodology & Proofs:** [METHODOLOGY.md](METHODOLOGY.md) · [AI_SHOWCASE.md](AI_SHOWCASE.md) · [docs/verified-metrics.json](docs/verified-metrics.json)
 
