@@ -1,0 +1,251 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #061012;
+      overflow: hidden;
+      font-family: 'Archivo', sans-serif;
+      color: #F3F0E8;
+    }
+    .ch3-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(79, 209, 165, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 209, 165, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    /* Elevated Studio Browser Stage: y=16..976 (exact 1600x900 viewport + 60px chrome) */
+    .ch3-stage {
+      position: absolute;
+      left: 160px;
+      top: 16px;
+      width: 1600px;
+      height: 960px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0A1417;
+      border: 1.5px solid rgba(79, 209, 165, 0.36);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+    .ch3-chrome {
+      height: 60px;
+      padding: 0 24px;
+      background: #0B1519;
+      border-bottom: 1px solid rgba(79, 209, 165, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch3-chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .ch3-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+    .ch3-url {
+      margin-left: 12px;
+      padding: 7px 18px;
+      border-radius: 8px;
+      background: rgba(18, 35, 40, 0.92);
+      border: 1px solid rgba(79, 209, 165, 0.32);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 600;
+      color: #E2EFEA;
+      white-space: nowrap;
+    }
+    .ch3-rail {
+      display: flex;
+      gap: 10px;
+    }
+    .ch3-rail-item {
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #8BA39C;
+      white-space: nowrap;
+    }
+    .ch3-viewport {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: #061012;
+    }
+    #ch3-cam-rig {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+      transform-origin: center center;
+    }
+    #ch3-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: cover;
+    }
+    /* Crisp Ink-Saver 1-Page Landscape Print Card Showcase Overlay */
+    #ch3-print-showcase {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: rgba(6, 16, 18, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .ch3-print-badge {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(79, 209, 165, 0.16);
+      border: 1.5px solid #4FD1A5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #4FD1A5;
+      letter-spacing: 0.05em;
+    }
+    #ch3-print-img {
+      height: 736px;
+      width: auto;
+      border-radius: 10px;
+      border: 2px solid rgba(243, 240, 232, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78);
+    }
+  </style>
+
+  <div id="root" data-composition-id="ch3" data-width="1920" data-height="1080">
+    <div class="ch3-bg-grid" data-layout-ignore="true"></div>
+    <div class="ch3-stage">
+      <div class="ch3-chrome" data-layout-ignore="true">
+        <div class="ch3-chrome-left">
+          <span class="ch3-dot" style="background:#C92A32;"></span>
+          <span class="ch3-dot" style="background:#F59E0B;"></span>
+          <span class="ch3-dot" style="background:#4FD1A5;"></span>
+          <div class="ch3-url">https://barrierdrop.faizzz.web.id/brief</div>
+        </div>
+        <div class="ch3-rail">
+          <div id="ch3-r1" class="ch3-rail-item">01 TRAPS</div>
+          <div id="ch3-r2" class="ch3-rail-item">02 3D RAYS</div>
+          <div id="ch3-r3" class="ch3-rail-item">03 OP CURVE</div>
+          <div id="ch3-r4" class="ch3-rail-item">04 VOD &amp; EXPORT</div>
+        </div>
+      </div>
+
+      <div class="ch3-viewport">
+        <div id="ch3-cam-rig" data-layout-allow-overflow="true">
+          <video
+            id="ch3-vid"
+            class="clip"
+            src="assets/clip_02_brief.mp4"
+            muted
+            playsinline
+            data-start="0"
+            data-duration="48.000"
+            data-playback-rate="1.05"
+            data-hf-media-start-basis="local"
+          ></video>
+        </div>
+
+        <div id="ch3-print-showcase" data-hold="true">
+          <div class="ch3-print-badge">1-PAGE INK-SAVER PRINT CARD · A4 / US-LETTER</div>
+          <img id="ch3-print-img" src="assets/print-coach-card.png" alt="1-page landscape coach print card" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch3-print-showcase", { autoAlpha: 0, y: 24 }, { autoAlpha: 0, y: 24, duration: 0.01 }, 0);
+
+    // Rail highlights + mathematically clamped camera punch-ins synced to clip_02_brief.mp4 events
+    tl.fromTo("#ch3-r1", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)" },
+      { color: "#4FD1A5", borderColor: "#4FD1A5", backgroundColor: "rgba(79,209,165,0.18)", duration: 0.3 }, 4.465);
+    tl.fromTo("#ch3-cam-rig", { scale: 1, x: 0, y: 0 }, { scale: 1.08, x: -42, y: 18, duration: 0.85, ease: "power2.inOut" }, 4.465);
+
+    tl.to("#ch3-cam-rig", { scale: 1.08, x: 44, y: -10, duration: 0.90, ease: "power2.inOut" }, 11.897);
+
+    tl.to("#ch3-r1", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)", duration: 0.25 }, 18.350);
+    tl.fromTo("#ch3-r2", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)" },
+      { color: "#FF7B82", borderColor: "#FF6B73", backgroundColor: "rgba(201,42,50,0.22)", duration: 0.3 }, 18.350);
+    tl.to("#ch3-cam-rig", { scale: 1.08, x: -44, y: 6, duration: 0.85, ease: "power2.inOut" }, 18.350);
+
+    tl.to("#ch3-r2", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)", duration: 0.25 }, 28.398);
+    tl.fromTo("#ch3-r3", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)" },
+      { color: "#F59E0B", borderColor: "#F59E0B", backgroundColor: "rgba(245,158,11,0.18)", duration: 0.3 }, 28.398);
+    tl.to("#ch3-cam-rig", { scale: 1.07, x: -38, y: -16, duration: 0.85, ease: "power2.inOut" }, 28.398);
+
+    // Reset smoothly to 1.0x full frame for Key VOD Drawer & 5-Step Interactive Guide Modal
+    tl.to("#ch3-r3", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)", duration: 0.25 }, 36.709);
+    tl.fromTo("#ch3-r4", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)" },
+      { color: "#4FD1A5", borderColor: "#4FD1A5", backgroundColor: "rgba(79,209,165,0.18)", duration: 0.3 }, 36.709);
+    tl.to("#ch3-cam-rig", { scale: 1.0, x: 0, y: 0, duration: 0.70, ease: "power2.out" }, 36.209);
+
+    // Beat 7 finale: Reveal real 1-page ink-saver landscape Coach Print Card with slow alive push-in
+    tl.to("#ch3-print-showcase", { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" }, 47.650);
+    tl.fromTo("#ch3-print-img", { scale: 0.97 }, { scale: 1.02, duration: 4.077, ease: "none" }, 47.650);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ch3"] = tl;
+  </script>
+</template>

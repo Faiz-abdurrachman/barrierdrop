@@ -1,0 +1,235 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #061012;
+      overflow: hidden;
+      font-family: 'Archivo', sans-serif;
+      color: #F3F0E8;
+    }
+    .ch4-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(79, 209, 165, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 209, 165, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .ch4-stage {
+      position: absolute;
+      left: 160px;
+      top: 16px;
+      width: 1600px;
+      height: 960px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0A1417;
+      border: 1.5px solid rgba(79, 209, 165, 0.36);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+    .ch4-chrome {
+      height: 60px;
+      padding: 0 24px;
+      background: #0B1519;
+      border-bottom: 1px solid rgba(79, 209, 165, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch4-chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .ch4-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+    .ch4-url-stack {
+      position: relative;
+      margin-left: 12px;
+      width: 600px;
+      height: 40px;
+    }
+    .ch4-url {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 600px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: rgba(18, 35, 40, 0.92);
+      border: 1px solid rgba(79, 209, 165, 0.32);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: #E2EFEA;
+      white-space: nowrap;
+    }
+    #ch4-url-audit {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .ch4-badges {
+      display: flex;
+      gap: 10px;
+    }
+    .ch4-badge {
+      padding: 6px 15px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #8BA39C;
+      white-space: nowrap;
+    }
+    .ch4-viewport {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: #061012;
+    }
+    #ch4-cam-rig {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+      transform-origin: center center;
+    }
+    #ch4-vid-self,
+    #ch4-vid-audit {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: cover;
+    }
+  </style>
+
+  <div id="root" data-composition-id="ch4" data-width="1920" data-height="1080">
+    <div class="ch4-bg-grid" data-layout-ignore="true"></div>
+    <div class="ch4-stage">
+      <div class="ch4-chrome" data-layout-ignore="true">
+        <div class="ch4-chrome-left">
+          <span class="ch4-dot" style="background:#C92A32;"></span>
+          <span class="ch4-dot" style="background:#F59E0B;"></span>
+          <span class="ch4-dot" style="background:#4FD1A5;"></span>
+          <div class="ch4-url-stack" data-layout-allow-overlap="true">
+            <div id="ch4-url-self" class="ch4-url">https://barrierdrop.faizzz.web.id/self-scout</div>
+            <div id="ch4-url-audit" class="ch4-url">https://barrierdrop.faizzz.web.id/audit</div>
+          </div>
+        </div>
+        <div class="ch4-badges">
+          <div id="ch4-b1" class="ch4-badge">C9 SELF-SCOUT</div>
+          <div id="ch4-b2" class="ch4-badge">HARD REFUSAL (&lt;10g)</div>
+          <div id="ch4-b3" class="ch4-badge">AUDIT · 717 FOLDS</div>
+        </div>
+      </div>
+
+      <div class="ch4-viewport">
+        <div id="ch4-cam-rig" data-layout-allow-overflow="true">
+          <video
+            id="ch4-vid-self"
+            class="clip"
+            src="assets/clip_03_selfscout.mp4"
+            muted
+            playsinline
+            data-start="0"
+            data-media-start="0.50"
+            data-duration="22.728"
+            data-playback-rate="0.94"
+            data-hf-media-start-basis="local"
+          ></video>
+          <video
+            id="ch4-vid-audit"
+            class="clip"
+            src="assets/clip_04_audit.mp4"
+            muted
+            playsinline
+            data-start="22.728"
+            data-media-start="0.45"
+            data-duration="21.961"
+            data-playback-rate="0.78"
+            data-hf-media-start-basis="local"
+          ></video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ch4-b1", { color: "#4FD1A5", borderColor: "#4FD1A5", backgroundColor: "rgba(79,209,165,0.18)" },
+      { color: "#4FD1A5", borderColor: "#4FD1A5", backgroundColor: "rgba(79,209,165,0.18)", duration: 0.01 }, 0);
+
+    // Beat 2: Summit 3g Hard Refusal Gate -> highlight crimson badge & clamped zoom
+    tl.to("#ch4-b1", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)", duration: 0.25 }, 12.969);
+    tl.fromTo("#ch4-b2", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)" },
+      { color: "#FF7B82", borderColor: "#FF6B73", backgroundColor: "rgba(201,42,50,0.24)", duration: 0.3 }, 12.969);
+    tl.fromTo("#ch4-cam-rig", { scale: 1, x: 0, y: 0 }, { scale: 1.07, x: -40, y: 8, duration: 0.85, ease: "power2.inOut" }, 13.519);
+
+    // Cut cleanly to /audit at split_t
+    tl.to("#ch4-cam-rig", { scale: 1.0, x: 0, y: 0, duration: 0.35, ease: "power2.out" }, 22.378);
+    tl.to("#ch4-url-self", { autoAlpha: 0, duration: 0.2 }, 22.728);
+    tl.fromTo("#ch4-url-audit", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 22.728);
+    tl.to("#ch4-b2", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)", duration: 0.25 }, 22.728);
+    tl.fromTo("#ch4-b3", { color: "#8BA39C", borderColor: "rgba(255,255,255,0.14)", backgroundColor: "rgba(255,255,255,0.04)" },
+      { color: "#4FD1A5", borderColor: "#4FD1A5", backgroundColor: "rgba(79,209,165,0.18)", duration: 0.3 }, 22.728);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ch4"] = tl;
+  </script>
+</template>

@@ -46,7 +46,8 @@ export function C9SelfScoutTab({
 
   const selfTellSummary = (() => {
     if (brief?.film_tier === 'REFUSED') {
-      return `${team.team_name} · ${brief.display_name} (${brief.valid_games}g) locked below 10-game floor. Switch to Haven.`;
+      const targetMap = brief.redirect_map ? team.maps[brief.redirect_map]?.display_name ?? brief.redirect_map : 'Haven';
+      return `${team.team_name} · ${brief.display_name} (${brief.valid_games}g) locked below 10-game floor. Switch to ${targetMap}.`;
     }
     if (roster === 'c9_gc' && c1) {
       const carriersStr = topCarriers

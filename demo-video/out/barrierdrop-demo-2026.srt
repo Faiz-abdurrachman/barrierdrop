@@ -1,0 +1,75 @@
+1
+00:00:00,850 --> 00:00:05,685
+Broadcasts watch 1 player during buy phase.
+
+2
+00:00:05,945 --> 00:00:09,951
+9 players place traps off-camera before drop.
+
+3
+00:00:10,251 --> 00:00:22,991
+1,983 GRID pro games · 38 teams · 13 original 60cm maps.
+
+4
+00:00:23,441 --> 00:00:25,778
+Full match prep loop in under 2 minutes.
+
+5
+00:00:26,018 --> 00:00:30,578
+01 Lock rival & map  ·  02 Isolate 3 round-phase rules.
+
+6
+00:00:30,818 --> 00:00:37,661
+03 Verify VODs & gates  ·  04 Export 1-page stage card.
+
+7
+00:00:38,111 --> 00:00:42,066
+Live app: FlyQuest Red · Haven (5Hz telemetry).
+
+8
+00:00:42,326 --> 00:00:49,498
+Rule 01: Site A un-anchored 98.6% (2 of 140 rounds).
+
+9
+00:00:49,758 --> 00:00:55,951
+Interactive Round Clock & 60cm pin telemetry.
+
+10
+00:00:56,211 --> 00:01:05,999
+Rule 02: Verified 3D rays + Class D smoke refusal.
+
+11
+00:01:06,259 --> 00:01:14,310
+Rule 03: 71.1% Op rate at 35k+ bank · 36.3 pp swing.
+
+12
+00:01:14,570 --> 00:01:22,030
+Key VOD drawer + 5-step interactive Coach Guide.
+
+13
+00:01:22,290 --> 00:01:29,538
+1-click Discord copy, .md export & 1-page print card.
+
+14
+00:01:29,988 --> 00:01:42,427
+C9 Self-Scout: 91.4% Site C stack (+31.8 pp vs median).
+
+15
+00:01:42,707 --> 00:01:52,276
+Summit (3g < 10): Hard refusal locks thin percentages.
+
+16
+00:01:52,616 --> 00:02:08,040
+Audit Lab: 179,284 5Hz hits (6.65 deg, ±5.52m) + 717 folds.
+
+17
+00:02:08,300 --> 00:02:14,227
+5 killed hypotheses published · 0 raw GRID leaks.
+
+18
+00:02:14,677 --> 00:02:31,624
+WebStorm 2026.3.2: 0 findings · ijhttp: 12/12 live pass.
+
+19
+00:02:32,004 --> 00:02:36,410
+Barrierdrop · barrierdrop.faizzz.web.id

@@ -1,0 +1,206 @@
+{
+  "voice": "am_michael",
+  "speed": 1.09,
+  "total_duration": 160.61,
+  "word_count": 325,
+  "chapters": {
+    "ch1": {
+      "start": 0.0,
+      "end": 23.191,
+      "duration": 23.191
+    },
+    "ch2": {
+      "start": 23.191,
+      "end": 37.861,
+      "duration": 14.67
+    },
+    "ch3": {
+      "start": 37.861,
+      "end": 89.738,
+      "duration": 51.877
+    },
+    "ch4": {
+      "start": 89.738,
+      "end": 134.427,
+      "duration": 44.689
+    },
+    "ch5": {
+      "start": 134.427,
+      "end": 160.61,
+      "duration": 26.183
+    }
+  },
+  "beats": [
+    {
+      "id": "ch1_01",
+      "chapter": "ch1",
+      "start": 0.85,
+      "end": 5.685,
+      "duration": 4.835,
+      "text": "Watch any VALORANT broadcast during buy phase: the observer follows one player.",
+      "caption": "Broadcasts watch 1 player during buy phase."
+    },
+    {
+      "id": "ch1_02",
+      "chapter": "ch1",
+      "start": 5.945,
+      "end": 9.951,
+      "duration": 4.006,
+      "text": "Nine others drop Sentinel traps off-camera before the barrier falls.",
+      "caption": "9 players place traps off-camera before drop."
+    },
+    {
+      "id": "ch1_03",
+      "chapter": "ch1",
+      "start": 10.251,
+      "end": 22.991,
+      "duration": 12.74,
+      "text": "Coaches get ten minutes before stage. Barrierdrop distills 1,983 pro GRID games across 38 teams and 13 original 60-centimeter maps into one page.",
+      "caption": "1,983 GRID pro games \u00b7 38 teams \u00b7 13 original 60cm maps."
+    },
+    {
+      "id": "ch2_01",
+      "chapter": "ch2",
+      "start": 23.441,
+      "end": 25.778,
+      "duration": 2.337,
+      "text": "Here is the full prep loop in under two minutes.",
+      "caption": "Full match prep loop in under 2 minutes."
+    },
+    {
+      "id": "ch2_02",
+      "chapter": "ch2",
+      "start": 26.018,
+      "end": 30.578,
+      "duration": 4.56,
+      "text": "Lock your rival and map, then isolate three round-phase rules on the blueprint.",
+      "caption": "01 Lock rival & map  \u00b7  02 Isolate 3 round-phase rules."
+    },
+    {
+      "id": "ch2_03",
+      "chapter": "ch2",
+      "start": 30.818,
+      "end": 37.661,
+      "duration": 6.843,
+      "text": "Verify real VOD rounds and sample gates, then export straight to Discord, Markdown, or a print card.",
+      "caption": "03 Verify VODs & gates  \u00b7  04 Export 1-page stage card."
+    },
+    {
+      "id": "ch3_01",
+      "chapter": "ch3",
+      "start": 38.111,
+      "end": 42.066,
+      "duration": 3.955,
+      "text": "Live in production, let's scout FlyQuest Red on Haven at five hertz.",
+      "caption": "Live app: FlyQuest Red \u00b7 Haven (5Hz telemetry)."
+    },
+    {
+      "id": "ch3_02",
+      "chapter": "ch3",
+      "start": 42.326,
+      "end": 49.498,
+      "duration": 7.172,
+      "text": "Rule One flags the tell: they stack Site B, leaving Site A open 98.6 percent of defense rounds.",
+      "caption": "Rule 01: Site A un-anchored 98.6% (2 of 140 rounds)."
+    },
+    {
+      "id": "ch3_03",
+      "chapter": "ch3",
+      "start": 49.758,
+      "end": 55.951,
+      "duration": 6.193,
+      "text": "Click the Round Clock or any anchor pin on the 60-centimeter map to inspect exact coordinates.",
+      "caption": "Interactive Round Clock & 60cm pin telemetry."
+    },
+    {
+      "id": "ch3_04",
+      "chapter": "ch3",
+      "start": 56.211,
+      "end": 65.999,
+      "duration": 9.788,
+      "text": "Rule Two enforces our physics contract: Sova and Breach plot directional rays, while map-overlay smokes like Omen refuse fake landing dots.",
+      "caption": "Rule 02: Verified 3D rays + Class D smoke refusal."
+    },
+    {
+      "id": "ch3_05",
+      "chapter": "ch3",
+      "start": 66.259,
+      "end": 74.31,
+      "duration": 8.051,
+      "text": "Rule Three tracks the Operator curve up to 71.1 percent at 35k bank, plus the 36-point early swing.",
+      "caption": "Rule 03: 71.1% Op rate at 35k+ bank \u00b7 36.3 pp swing."
+    },
+    {
+      "id": "ch3_06",
+      "chapter": "ch3",
+      "start": 74.57,
+      "end": 82.03,
+      "duration": 7.46,
+      "text": "Open any Key VOD Round to copy its replay tag, or launch our five-step Coach Guide for the visual map legend.",
+      "caption": "Key VOD drawer + 5-step interactive Coach Guide."
+    },
+    {
+      "id": "ch3_07",
+      "chapter": "ch3",
+      "start": 82.29,
+      "end": 89.538,
+      "duration": 7.248,
+      "text": "Ready for stage? Export to Discord, download Markdown, or print this ink-saver one-page landscape coach card.",
+      "caption": "1-click Discord copy, .md export & 1-page print card."
+    },
+    {
+      "id": "ch4_01",
+      "chapter": "ch4",
+      "start": 89.988,
+      "end": 102.427,
+      "duration": 12.439,
+      "text": "Flip inward with Cloud9 Self-Scout. On Haven, Cloud9 Game Changers stacks 91.4 percent of buy-phase traps on Site C, 31.8 points above median.",
+      "caption": "C9 Self-Scout: 91.4% Site C stack (+31.8 pp vs median)."
+    },
+    {
+      "id": "ch4_02",
+      "chapter": "ch4",
+      "start": 102.707,
+      "end": 112.276,
+      "duration": 9.569,
+      "text": "Click Summit, with only three corpus games. Instead of bluffing thin film, Barrierdrop locks the entire brief to Refused, Observed Corridors Only.",
+      "caption": "Summit (3g < 10): Hard refusal locks thin percentages."
+    },
+    {
+      "id": "ch4_03",
+      "chapter": "ch4",
+      "start": 112.616,
+      "end": 128.04,
+      "duration": 15.424,
+      "text": "Audit Evidence proves the math live: 179,284 five-hertz hits at 6.65 degrees and 5.52-meter error, plus 717 chronological walk-forward folds.",
+      "caption": "Audit Lab: 179,284 5Hz hits (6.65 deg, \u00b15.52m) + 717 folds."
+    },
+    {
+      "id": "ch4_04",
+      "chapter": "ch4",
+      "start": 128.3,
+      "end": 134.227,
+      "duration": 5.927,
+      "text": "We also publish five killed hypotheses disproved before shipping, with zero raw GRID leaks.",
+      "caption": "5 killed hypotheses published \u00b7 0 raw GRID leaks."
+    },
+    {
+      "id": "ch5_01",
+      "chapter": "ch5",
+      "start": 134.677,
+      "end": 151.624,
+      "duration": 16.947,
+      "text": "Built with WebStorm 2026.3.2, driving headless inspections from ten CSS and TypeScript defects down to zero across 22 files, verified live with IntelliJ HTTP Client across 12 edge assertions.",
+      "caption": "WebStorm 2026.3.2: 0 findings \u00b7 ijhttp: 12/12 live pass."
+    },
+    {
+      "id": "ch5_02",
+      "chapter": "ch5",
+      "start": 152.004,
+      "end": 156.41,
+      "duration": 4.406,
+      "text": "Barrierdrop: three rules, zero bluffing. Try the live War-Table now.",
+      "caption": "Barrierdrop \u00b7 barrierdrop.faizzz.web.id"
+    }
+  ]
+}

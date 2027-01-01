@@ -49,3 +49,15 @@ web/test-results/
 !.env.example
 .DS_Store
 *.log
+
+# === DEMO VIDEO LARGE BINARIES (KEEP SCRIPTS, TEMPLATES, SRT & WAR-ROOM AUDIT!) ===
+demo-video/assets/*.mp4
+demo-video/assets/*.webm
+demo-video/assets/*.wav
+demo-video/assets/*.mp3
+demo-video/raw-clips/
+demo-video/out/*.mp4
+demo-video/snapshots/
+demo-video/.cache/
+demo-video/.media/
+demo-video/.hyperframes/

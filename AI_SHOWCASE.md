@@ -62,7 +62,7 @@ During planning, an agent proposed `air worktree` subcommands. Installing `/home
 
 ## 4. Visual QA Loop: Catching What Green Unit Tests Missed
 
-Passing `3/3` Playwright E2E tests (Desktop `1440×900`, Mobile `390×844`, and `pageCount === 1` on both A4 Landscape and US-Letter Landscape PDFs) was not our stop gate. Visually inspecting all 8 rendered screenshots + our 6-map CAD contact sheet caught **4 subtle UI defects**:
+Passing our initial `3/3` Playwright E2E suite (later expanded to `4/4` with deep-link `/brief` coverage: Desktop `1440×900`, Mobile `390×844`, and `pageCount === 1` on both A4 Landscape and US-Letter Landscape PDFs) was not our stop gate. Visually inspecting all 8 rendered screenshots + our 6-map CAD contact sheet caught **4 subtle UI defects**:
 1. Anchor percentage labels (`1%`, `6%`) collided with `Site A`/`Site B` text on Haven → moved percentages to side-offset halo labels (`paint-order: stroke`).
 2. Absolute-positioned bottom CAD legend covered `Site C` on `390px` mobile and `Atk Spawn` on `Summit` → promoted the legend into a dedicated non-overlapping footer strip beneath the `<svg>`, and shifted the `OBSERVED CORRIDORS ONLY` banner out of the center play area to the top-right.
 3. Card 01 header wrapped `"rds"` onto an orphan line on `390px` mobile → locked `shrink-0 whitespace-nowrap`.

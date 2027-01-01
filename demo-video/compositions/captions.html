@@ -1,0 +1,184 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    /* Dedicated bottom caption strip: y=996..1064 (zero overlap with y<=976 browser stage!) */
+    .cap-slot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 192px;
+    }
+    .cap-pill {
+      padding: 13px 30px;
+      border-radius: 12px;
+      background: rgba(11, 18, 32, 0.94);
+      border: 1.5px solid rgba(79, 209, 165, 0.48);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.62);
+      font-family: 'Archivo', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #F8FAFC;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+      <div id="cap-00" class="clip cap-slot" data-start="0.850" data-duration="4.835" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-00" class="cap-pill">Broadcasts watch 1 player during buy phase.</div>
+      </div>
+      <div id="cap-01" class="clip cap-slot" data-start="5.945" data-duration="4.006" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-01" class="cap-pill">9 players place traps off-camera before drop.</div>
+      </div>
+      <div id="cap-02" class="clip cap-slot" data-start="10.251" data-duration="12.740" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-02" class="cap-pill">1,983 GRID pro games · 38 teams · 13 original 60cm maps.</div>
+      </div>
+      <div id="cap-03" class="clip cap-slot" data-start="23.441" data-duration="2.337" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-03" class="cap-pill">Full match prep loop in under 2 minutes.</div>
+      </div>
+      <div id="cap-04" class="clip cap-slot" data-start="26.018" data-duration="4.560" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-04" class="cap-pill">01 Lock rival &amp; map  ·  02 Isolate 3 round-phase rules.</div>
+      </div>
+      <div id="cap-05" class="clip cap-slot" data-start="30.818" data-duration="6.843" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-05" class="cap-pill">03 Verify VODs &amp; gates  ·  04 Export 1-page stage card.</div>
+      </div>
+      <div id="cap-06" class="clip cap-slot" data-start="38.111" data-duration="3.955" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-06" class="cap-pill">Live app: FlyQuest Red · Haven (5Hz telemetry).</div>
+      </div>
+      <div id="cap-07" class="clip cap-slot" data-start="42.326" data-duration="7.172" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-07" class="cap-pill">Rule 01: Site A un-anchored 98.6% (2 of 140 rounds).</div>
+      </div>
+      <div id="cap-08" class="clip cap-slot" data-start="49.758" data-duration="6.193" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-08" class="cap-pill">Interactive Round Clock &amp; 60cm pin telemetry.</div>
+      </div>
+      <div id="cap-09" class="clip cap-slot" data-start="56.211" data-duration="9.788" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-09" class="cap-pill">Rule 02: Verified 3D rays + Class D smoke refusal.</div>
+      </div>
+      <div id="cap-10" class="clip cap-slot" data-start="66.259" data-duration="8.051" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-10" class="cap-pill">Rule 03: 71.1% Op rate at 35k+ bank · 36.3 pp swing.</div>
+      </div>
+      <div id="cap-11" class="clip cap-slot" data-start="74.570" data-duration="7.460" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-11" class="cap-pill">Key VOD drawer + 5-step interactive Coach Guide.</div>
+      </div>
+      <div id="cap-12" class="clip cap-slot" data-start="82.290" data-duration="7.248" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-12" class="cap-pill">1-click Discord copy, .md export &amp; 1-page print card.</div>
+      </div>
+      <div id="cap-13" class="clip cap-slot" data-start="89.988" data-duration="12.439" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-13" class="cap-pill">C9 Self-Scout: 91.4% Site C stack (+31.8 pp vs median).</div>
+      </div>
+      <div id="cap-14" class="clip cap-slot" data-start="102.707" data-duration="9.569" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-14" class="cap-pill">Summit (3g &lt; 10): Hard refusal locks thin percentages.</div>
+      </div>
+      <div id="cap-15" class="clip cap-slot" data-start="112.616" data-duration="15.424" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-15" class="cap-pill">Audit Lab: 179,284 5Hz hits (6.65 deg, ±5.52m) + 717 folds.</div>
+      </div>
+      <div id="cap-16" class="clip cap-slot" data-start="128.300" data-duration="5.927" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-16" class="cap-pill">5 killed hypotheses published · 0 raw GRID leaks.</div>
+      </div>
+      <div id="cap-17" class="clip cap-slot" data-start="134.677" data-duration="16.947" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-17" class="cap-pill">WebStorm 2026.3.2: 0 findings · ijhttp: 12/12 live pass.</div>
+      </div>
+      <div id="cap-18" class="clip cap-slot" data-start="152.004" data-duration="4.406" data-track-index="0" data-layout-allow-caption-zone="true">
+        <div id="cap-in-18" class="cap-pill">Barrierdrop · barrierdrop.faizzz.web.id</div>
+      </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-in-00", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 0.850);
+    tl.to("#cap-in-00", { opacity: 0, duration: 0.14, ease: "power1.in" }, 5.505);
+    tl.fromTo("#cap-in-01", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 5.945);
+    tl.to("#cap-in-01", { opacity: 0, duration: 0.14, ease: "power1.in" }, 9.771);
+    tl.fromTo("#cap-in-02", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 10.251);
+    tl.to("#cap-in-02", { opacity: 0, duration: 0.14, ease: "power1.in" }, 22.811);
+    tl.fromTo("#cap-in-03", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 23.441);
+    tl.to("#cap-in-03", { opacity: 0, duration: 0.14, ease: "power1.in" }, 25.598);
+    tl.fromTo("#cap-in-04", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 26.018);
+    tl.to("#cap-in-04", { opacity: 0, duration: 0.14, ease: "power1.in" }, 30.398);
+    tl.fromTo("#cap-in-05", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 30.818);
+    tl.to("#cap-in-05", { opacity: 0, duration: 0.14, ease: "power1.in" }, 37.481);
+    tl.fromTo("#cap-in-06", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 38.111);
+    tl.to("#cap-in-06", { opacity: 0, duration: 0.14, ease: "power1.in" }, 41.886);
+    tl.fromTo("#cap-in-07", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 42.326);
+    tl.to("#cap-in-07", { opacity: 0, duration: 0.14, ease: "power1.in" }, 49.318);
+    tl.fromTo("#cap-in-08", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 49.758);
+    tl.to("#cap-in-08", { opacity: 0, duration: 0.14, ease: "power1.in" }, 55.771);
+    tl.fromTo("#cap-in-09", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 56.211);
+    tl.to("#cap-in-09", { opacity: 0, duration: 0.14, ease: "power1.in" }, 65.819);
+    tl.fromTo("#cap-in-10", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 66.259);
+    tl.to("#cap-in-10", { opacity: 0, duration: 0.14, ease: "power1.in" }, 74.130);
+    tl.fromTo("#cap-in-11", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 74.570);
+    tl.to("#cap-in-11", { opacity: 0, duration: 0.14, ease: "power1.in" }, 81.850);
+    tl.fromTo("#cap-in-12", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 82.290);
+    tl.to("#cap-in-12", { opacity: 0, duration: 0.14, ease: "power1.in" }, 89.358);
+    tl.fromTo("#cap-in-13", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 89.988);
+    tl.to("#cap-in-13", { opacity: 0, duration: 0.14, ease: "power1.in" }, 102.247);
+    tl.fromTo("#cap-in-14", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 102.707);
+    tl.to("#cap-in-14", { opacity: 0, duration: 0.14, ease: "power1.in" }, 112.096);
+    tl.fromTo("#cap-in-15", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 112.616);
+    tl.to("#cap-in-15", { opacity: 0, duration: 0.14, ease: "power1.in" }, 127.860);
+    tl.fromTo("#cap-in-16", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 128.300);
+    tl.to("#cap-in-16", { opacity: 0, duration: 0.14, ease: "power1.in" }, 134.047);
+    tl.fromTo("#cap-in-17", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 134.677);
+    tl.to("#cap-in-17", { opacity: 0, duration: 0.14, ease: "power1.in" }, 151.444);
+    tl.fromTo("#cap-in-18", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, 152.004);
+    tl.to("#cap-in-18", { opacity: 0, duration: 0.14, ease: "power1.in" }, 156.230);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

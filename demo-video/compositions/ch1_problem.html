@@ -1,0 +1,385 @@
+<template>
+  <style>
+
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-800.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('assets/fonts/archivo-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-600.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jbmono-700.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #061012;
+      overflow: hidden;
+      font-family: 'Archivo', sans-serif;
+      color: #F3F0E8;
+    }
+    .ch1-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(79, 209, 165, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(79, 209, 165, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    /* === COVER LAYER (Frame 0 = 16:9 Devpost Thumbnail) === */
+    #ch1-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: radial-gradient(circle at 22% 38%, rgba(20, 74, 65, 0.45), rgba(6, 16, 18, 0.96) 62%);
+    }
+    .ch1-world-bg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      opacity: 0.28;
+    }
+    .ch1-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(6, 16, 18, 0.96) 0%, rgba(6, 16, 18, 0.86) 54%, rgba(6, 16, 18, 0.34) 100%);
+    }
+    .ch1-strategist {
+      position: absolute;
+      right: 48px;
+      bottom: 0;
+      height: 980px;
+      width: auto;
+      object-fit: contain;
+    }
+    .ch1-cover-content {
+      position: absolute;
+      left: 112px;
+      top: 132px;
+      width: 1120px;
+    }
+    .ch1-event-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: rgba(13, 30, 34, 0.94);
+      border: 1.5px solid rgba(79, 209, 165, 0.6);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #4FD1A5;
+      margin-bottom: 34px;
+    }
+    .ch1-event-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4FD1A5;
+      box-shadow: 0 0 14px #4FD1A5;
+    }
+    .ch1-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+    .ch1-crest {
+      width: 106px;
+      height: 106px;
+      flex-shrink: 0;
+    }
+    .ch1-crest svg {
+      width: 100%;
+      height: 100%;
+    }
+    .ch1-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 116px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 0.96;
+      color: #F3F0E8;
+    }
+    .ch1-subtitle {
+      font-family: 'Archivo', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: #D7E5E0;
+      max-width: 960px;
+      margin-bottom: 42px;
+    }
+    .ch1-subtitle span {
+      color: #4FD1A5;
+    }
+    .ch1-proof-row {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 38px;
+    }
+    .ch1-proof-chip {
+      padding: 20px 28px;
+      border-radius: 14px;
+      background: rgba(11, 24, 28, 0.94);
+      border: 1.5px solid rgba(243, 240, 232, 0.18);
+    }
+    .ch1-proof-chip.emerald {
+      border-color: rgba(79, 209, 165, 0.62);
+    }
+    .ch1-proof-chip.crimson {
+      border-color: rgba(255, 107, 115, 0.68);
+    }
+    .ch1-chip-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 700;
+      color: #F3F0E8;
+      line-height: 1.08;
+    }
+    .ch1-proof-chip.emerald .ch1-chip-val {
+      color: #4FD1A5;
+    }
+    .ch1-proof-chip.crimson .ch1-chip-val {
+      color: #FF7B82;
+    }
+    .ch1-chip-lbl {
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #B4C8C2;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ch1-cover-foot {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #B4C8C2;
+      letter-spacing: 0.03em;
+    }
+    .ch1-cover-foot strong {
+      color: #F3F0E8;
+    }
+
+    /* === ELEVATED STUDIO BROWSER STAGE (left:160 top:16 -> 1600x960; bottom y=976) === */
+    #ch1-stage-wrap {
+      position: absolute;
+      left: 160px;
+      top: 16px;
+      width: 1600px;
+      height: 960px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0B1518;
+      border: 1.5px solid rgba(79, 209, 165, 0.34);
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.72);
+      z-index: 15;
+    }
+    .ch1-chrome {
+      height: 60px;
+      padding: 0 24px;
+      background: #0B1418;
+      border-bottom: 1px solid rgba(79, 209, 165, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch1-chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ch1-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+    }
+    .ch1-url {
+      margin-left: 12px;
+      padding: 7px 18px;
+      border-radius: 8px;
+      background: rgba(18, 35, 40, 0.9);
+      border: 1px solid rgba(79, 209, 165, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 600;
+      color: #D7E5E0;
+      white-space: nowrap;
+    }
+    .ch1-pills-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ch1-receipt-pill {
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: rgba(79, 209, 165, 0.14);
+      border: 1px solid rgba(79, 209, 165, 0.5);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #4FD1A5;
+      white-space: nowrap;
+    }
+    .ch1-viewport {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: #061012;
+    }
+    #ch1-cam-rig {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 900px;
+    }
+    #ch1-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: cover;
+    }
+  </style>
+
+  <div id="root" data-composition-id="ch1" data-width="1920" data-height="1080">
+    <div class="ch1-bg-grid" data-layout-ignore="true"></div>
+
+    <!-- Broadcast Cover (Frame 0 = Clean 16:9 Thumbnail) -->
+    <div id="ch1-cover" data-hold="true">
+      <img class="ch1-world-bg" src="assets/hero-world-bg.webp" alt="" data-layout-ignore="true" />
+      <div class="ch1-scrim" data-layout-ignore="true"></div>
+      <img class="ch1-strategist" src="assets/hero-strategist-cutout.webp" alt="" data-layout-ignore="true" />
+      <div class="ch1-cover-content">
+        <div class="ch1-event-pill">
+          <span class="ch1-event-dot"></span>
+          <span>CLOUD9 × JETBRAINS · 2026</span>
+        </div>
+        <div class="ch1-brand-row">
+          <div class="ch1-crest"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M20 2 L35 9.5 L35 26.5 L20 38 L5 26.5 L5 9.5 Z" fill="#071618" stroke="#4FD1A5" stroke-width="2" stroke-linejoin="miter"/>
+  <path d="M9.5 12.5 L17.5 12.5 L15.5 27.5 L9.5 23.5 Z" fill="#F3F0E8"/>
+  <path d="M23 12.5 L30.5 12.5 L30.5 19.5 L21.5 19.5 Z" fill="#F3F0E8"/>
+  <path d="M22.5 22 L30.5 22 L30.5 24 L23.5 29.5 L21 27.5 Z" fill="#C92A32"/>
+  <path d="M19.5 6.5 L22.5 6.5 L19.2 31.5 L16.2 28.8 Z" fill="#4FD1A5"/>
+  <path d="M14.5 28.5 L18.5 34 L22.8 29.5 L19 30.8 Z" fill="#4FD1A5"/>
+</svg></div>
+          <h1 class="ch1-title">BARRIERDROP</h1>
+        </div>
+        <p class="ch1-subtitle">
+          3-Rule <span>VALORANT</span> Match Briefs.<br/>
+          Off-Camera Traps, 3D Rays &amp; Op Triggers.
+        </p>
+        <div class="ch1-proof-row">
+          <div class="ch1-proof-chip emerald">
+            <div class="ch1-chip-val">1,983</div>
+            <div class="ch1-chip-lbl">PRO GAMES</div>
+          </div>
+          <div class="ch1-proof-chip">
+            <div class="ch1-chip-val">40,601</div>
+            <div class="ch1-chip-lbl">ROUNDS</div>
+          </div>
+          <div class="ch1-proof-chip crimson">
+            <div class="ch1-chip-val">13 MAPS</div>
+            <div class="ch1-chip-lbl">60CM CAD</div>
+          </div>
+        </div>
+        <div class="ch1-cover-foot">
+          <strong>barrierdrop.faizzz.web.id</strong> · Hard Refusal Gates
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Production Stage (Preloader Breach -> Hero -> Blind Spot) -->
+    <div id="ch1-stage-wrap">
+      <div class="ch1-chrome" data-layout-ignore="true">
+        <div class="ch1-chrome-left">
+          <span class="ch1-dot" style="background:#C92A32;"></span>
+          <span class="ch1-dot" style="background:#F59E0B;"></span>
+          <span class="ch1-dot" style="background:#4FD1A5;"></span>
+          <div class="ch1-url">https://barrierdrop.faizzz.web.id/</div>
+        </div>
+        <div class="ch1-pills-bar">
+          <div id="ch1-pill-1" class="ch1-receipt-pill">1,983 GAMES</div>
+          <div id="ch1-pill-2" class="ch1-receipt-pill">38 TEAMS</div>
+          <div id="ch1-pill-3" class="ch1-receipt-pill">13 60CM MAPS</div>
+        </div>
+      </div>
+      <div class="ch1-viewport">
+        <div id="ch1-cam-rig" data-layout-allow-overflow="true">
+          <video
+            id="ch1-vid"
+            class="clip"
+            src="assets/clip_01_landing.mp4"
+            muted
+            playsinline
+            data-start="3.500"
+            data-duration="19.691"
+            data-playback-rate="0.80"
+            data-hf-media-start-basis="local"
+          ></video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Subtle alive drift on strategist silhouette during Cover hold, then clean crossfade into live Preloader
+    tl.fromTo(".ch1-strategist", { scale: 1, x: 0 }, { scale: 1.025, x: -12, duration: 3.500, ease: "none" }, 0);
+    tl.fromTo("#ch1-stage-wrap", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 3.420);
+    tl.fromTo("#ch1-cover", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.36, ease: "power2.inOut" }, 3.500);
+
+    // Forensic receipt chips pop sequentially inside chrome bar on Beat 3
+    tl.fromTo("#ch1-pill-1", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power3.out" }, 10.251);
+    tl.fromTo("#ch1-pill-2", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power3.out" }, 10.471);
+    tl.fromTo("#ch1-pill-3", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.28, ease: "power3.out" }, 10.691);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ch1"] = tl;
+  </script>
+</template>

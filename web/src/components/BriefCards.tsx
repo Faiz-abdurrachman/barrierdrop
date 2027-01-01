@@ -199,7 +199,8 @@ export function BriefCards({
               className="flex w-full items-center justify-between text-left text-[11px] font-semibold text-[var(--light-muted)] transition-colors hover:text-[var(--light-text)]"
             >
               <span>
-                League lift: +{avoidArm.delta_pp} pp away (CI {c1.primary_ci95[0]}%-{c1.primary_ci95[1]}%)
+                Anchor CI {c1.primary_ci95[0]}%-{c1.primary_ci95[1]}% · 1st-contact flat ({avoidAllFb.delta_pp >= 0 ? '+' : ''}
+                {avoidAllFb.delta_pp} pp) · Post-plant +{avoidArm.delta_pp} pp
               </span>
               {showRule1Stats ? (
                 <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
