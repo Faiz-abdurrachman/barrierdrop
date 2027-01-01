@@ -547,9 +547,9 @@ export function App() {
                 }}
                 aria-label="Open interactive coach guide"
                 title="How to read and use Barrierdrop (5 steps)"
-                className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-[var(--border-dark-strong)] font-mono-num text-[11px] font-bold text-[var(--light-secondary)] transition-colors hover:border-[var(--mint-brush)]/65 hover:text-[var(--light-text)] sm:h-10 sm:w-auto sm:px-3"
+                className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-[var(--mint-brush)]/45 bg-[var(--mint-brush)]/10 font-mono-num text-[11px] font-bold text-[var(--mint-brush)] transition-colors hover:border-[var(--mint-brush)] hover:bg-[var(--mint-brush)]/18 sm:h-10 sm:w-auto sm:px-3"
               >
-                <HelpCircle className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
+                <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Guide</span>
               </button>
             )}
@@ -662,36 +662,6 @@ export function App() {
           {/* ROUTE 1: 3-RULE MATCH BRIEF (/brief) */}
           {route === 'brief' && (
             <div className="space-y-5">
-              {/* Crisp 1-Line Quick-Start Cue + Interactive 5-Step Guide Trigger */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 px-1 font-mono-num text-[11px] text-[var(--light-muted)]">
-                <span className="hidden md:inline">
-                  <strong className="text-[var(--mint-brush)]">1.</strong> Choose Team &amp; Map
-                  <span className="mx-2 opacity-40">·</span>
-                  <strong className="text-[var(--mint-brush)]">2.</strong> Filter Round Clock or tap any pin on the 60cm map
-                  <span className="mx-2 opacity-40">·</span>
-                  <strong className="text-[var(--mint-brush)]">3.</strong> Export Discord, .md, or 1-Page Coach Card
-                </span>
-                <span className="md:hidden text-[var(--light-secondary)]">
-                  {manifest.teams.length} teams · {manifest.maps.length} maps
-                </span>
-                <div className="flex items-center gap-3">
-                  <span className="hidden text-[var(--light-secondary)] md:inline">
-                    {manifest.teams.length} teams · {manifest.maps.length} maps
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSfx('click');
-                      setShowGuide(true);
-                    }}
-                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[var(--mint-brush)]/40 bg-[var(--mint-brush)]/10 px-3 font-mono-num text-[11px] font-bold text-[var(--mint-brush)] transition-colors hover:border-[var(--mint-brush)] hover:bg-[var(--mint-brush)]/18"
-                  >
-                    <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>How to Read (5 Steps)</span>
-                  </button>
-                </div>
-              </div>
-
               {/* Cohesive Obsidian-Mist Matchup Control Bar + VALORANT Round Phase Timeline */}
               <div className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-4 shadow-xl sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -824,8 +794,8 @@ export function App() {
                       </div>
                       <div className="font-mono-num text-[11px] text-[var(--light-muted)]">
                         {currentBrief
-                          ? `${currentBrief.valid_games} games · ${currentBrief.def_fb_rounds} full-buy defense rounds`
-                          : 'Original 60cm VALORANT map'}
+                          ? `${currentBrief.valid_games}g · ${currentBrief.def_fb_rounds} def FB`
+                          : '60cm VALORANT map'}
                       </div>
                     </div>
 
@@ -849,8 +819,8 @@ export function App() {
                       {showHzPopover && (
                         <div className="absolute right-0 top-10 z-50 w-72 rounded-2xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-4 text-xs leading-relaxed text-[var(--light-secondary)] shadow-2xl">
                           {activeHz === '5Hz'
-                            ? '5Hz · 3D Ray. Game Changers 2026 and Masters Toronto feeds carry 5Hz 3D aim vectors and cast velocity (500ms gap ceiling).'
-                            : '1Hz · Nearest Frame. VCT Americas 2025 feeds sample movement at 1Hz (1200ms gap ceiling). Barrierdrop snaps to the nearest frame instead of interpolating gaps.'}
+                            ? '5Hz · 3D Ray (500ms gap ceiling). Game Changers 2026 & Masters Toronto 3D aim vectors.'
+                            : '1Hz · Nearest Frame (1200ms gap ceiling). VCT Americas 2025 snapped strictly without interpolation.'}
                         </div>
                       )}
                     </div>
@@ -871,17 +841,12 @@ export function App() {
 
                 {/* Right Column: Calm Obsidian-Teal Tactical Dossier 3-Rule Coach Brief */}
                 <div className="dossier-shell rounded-3xl p-5 text-[var(--light-text)] md:p-6">
-                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3.5">
-                    <div>
-                      <h1 className="font-epic text-xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] sm:text-2xl">
-                        3-Rule Coach Brief
-                      </h1>
-                      <p className="mt-0.5 text-xs text-[var(--light-muted)]">
-                        Tap any rule to isolate it on the map.
-                      </p>
-                    </div>
+                  <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3">
+                    <h1 className="font-epic text-xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] sm:text-2xl">
+                      3-Rule Coach Brief
+                    </h1>
                     <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
-                      {activeRule === 'all' ? 'All 3 active' : `Rule 0${activeRule} focus`}
+                      {activeRule === 'all' ? 'All 3' : `Rule 0${activeRule}`}
                     </span>
                   </div>
 
@@ -900,14 +865,11 @@ export function App() {
                   ) : (
                     <div className="dossier-card-slate rounded-2xl p-6">
                       <div className="font-mono-num text-xs font-bold text-[#ff8f96]">
-                        No games recorded on {activeMapMeta?.display_name ?? selectedMap}
+                        0 games on {activeMapMeta?.display_name ?? selectedMap}
                       </div>
                       <h2 className="font-display mt-2 text-xl font-bold text-[var(--light-text)]">
-                        {teamData.team_name} has zero matches here in our dataset
+                        No matches recorded here
                       </h2>
-                      <p className="mt-2 text-sm text-[var(--light-secondary)]">
-                        Jump straight to {teamData.team_name}&apos;s highest-film map instead.
-                      </p>
                       <button
                         type="button"
                         onClick={() => {
@@ -923,22 +885,12 @@ export function App() {
                 </div>
               </div>
 
-              {/* Clean Responsive 5-Card VOD Grid (Zero Horizontal Scroll Cutoff!) */}
+              {/* Clean Responsive 5-Card VOD Grid */}
               {currentBrief && currentBrief.key_vod_rounds.length > 0 && (
                 <section className="dossier-shell rounded-3xl p-5">
-                  <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h2 className="font-epic text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
-                        Key VOD Rounds to Watch
-                      </h2>
-                      <p className="text-xs text-[var(--light-muted)]">
-                        Tap any round to open match context, economy state, and copyable VOD reference.
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
-                      {currentBrief.key_vod_rounds.length} rounds curated
-                    </span>
-                  </div>
+                  <h2 className="font-epic mb-3.5 text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
+                    Key VOD Rounds
+                  </h2>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                     {currentBrief.key_vod_rounds.map((v) => (
                       <button

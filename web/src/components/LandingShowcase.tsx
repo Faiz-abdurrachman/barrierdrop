@@ -66,7 +66,6 @@ interface OperativeProfile {
   headlineMetric: string;
   headlineLabel: string;
   problemSolved: string;
-  howToUse: string;
   liveProof: string;
   summary: string;
   ctaLabel: string;
@@ -237,29 +236,29 @@ export function LandingShowcase({
       phaseBadge: 'BUY PHASE · 0:30',
       title: 'Off-Camera Traps',
       heroMetric: `${unanchoredPct ?? '98.6'}%`,
-      heroMetricLabel: `${siteAGap?.label ?? 'Site A'} Open · ${heroTeam.team_name} on Haven`,
-      crimsonHeader: 'Why Broadcast VODs Fail',
+      heroMetricLabel: `${siteAGap?.label ?? 'Site A'} Open · ${heroTeam.team_name}`,
+      crimsonHeader: 'Why VODs Miss Traps',
       crimsonPoints: [
-        { label: 'Observer POV Limit', value: 'Follows 1 of 10 players at a time' },
-        { label: 'Hidden VALORANT Traps', value: 'Alarmbot, Trapwire, Turret, Razorvine' },
-        { label: 'Real Haven Discovery', value: `${heroTeam.team_name} stacks Site B, leaves Site A open` },
+        { label: 'Observer Camera', value: 'Watches 1 of 10 players' },
+        { label: 'Hidden Traps', value: 'Alarmbot, Trapwire, Turret' },
+        { label: 'Haven Signal', value: `${heroTeam.team_name} leaves Site A open` },
       ],
       narrative:
-        'Broadcast cameras stay on duelists during buy phase, hiding where Sentinels drop traps before the barrier falls. Barrierdrop reads official GRID coordinates directly onto 60cm site boundaries so you see every un-anchored lane before round one.',
+        'Broadcast POVs hide buy-phase Sentinel setups. We map GRID coordinates straight onto 60cm sites.',
       bars:
         havenSites.length > 0
           ? havenSites.map((s) => ({
-              label: `${s.label} Buy-Phase Anchors`,
-              valueLabel: `${s.pct.toFixed(1)}% (${s.count} rds)`,
+              label: `${s.label} Anchors`,
+              valueLabel: `${s.pct.toFixed(1)}% (${s.count})`,
               pct: Math.max(2, Math.min(100, s.pct)),
               tone: s.pct < 5 ? 'crimson' : s.pct > 45 ? 'mint' : 'muted',
             }))
           : [
-              { label: 'Site A Buy-Phase Anchors', valueLabel: '1.4%', pct: 3, tone: 'crimson' },
-              { label: 'Site B Buy-Phase Anchors', valueLabel: '58.6%', pct: 59, tone: 'mint' },
-              { label: 'Site C Buy-Phase Anchors', valueLabel: '40.0%', pct: 40, tone: 'muted' },
+              { label: 'Site A Anchors', valueLabel: '1.4%', pct: 3, tone: 'crimson' },
+              { label: 'Site B Anchors', valueLabel: '58.6%', pct: 59, tone: 'mint' },
+              { label: 'Site C Anchors', valueLabel: '40.0%', pct: 40, tone: 'muted' },
             ],
-      ctaLabel: 'See Haven Sentinel Brief',
+      ctaLabel: 'See Haven Brief',
       onAction: () => {
         playSfx('tab');
         onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '1' });
@@ -270,32 +269,32 @@ export function LandingShowcase({
       index: '02 +',
       tabLabel: '02 · First 20s Swing',
       phaseBadge: 'OPENING · 1:40 - 1:20',
-      title: '10-Minute Huddle Clock',
+      title: 'First 20s Swing',
       heroMetric: `-${opSwingDelta} pp`,
-      heroMetricLabel: 'Defense Win-Rate Drop When 0-20s Operator Is Punished',
-      crimsonHeader: 'Why Opening Rounds Decide Halves',
+      heroMetricLabel: 'Def WR Drop When Early Op Is Punished',
+      crimsonHeader: 'Why 0-20s Decides Halves',
       crimsonPoints: [
-        { label: 'Stage Prep Constraint', value: 'Coaches get 10 minutes, not 40 charts' },
-        { label: 'Operator 4,700¤ Impact', value: `${opSwing.early_kill_0_20s.def_wr_pct}% Def WR on early pick` },
-        { label: 'Counter-Strat Payoff', value: `Drops to ${opSwing.punished_0_25s.def_wr_pct}% when punished in 0-25s` },
+        { label: 'Stage Clock', value: '10 minutes, not 40 charts' },
+        { label: 'Op 4,700¤ Early Kill', value: `${opSwing.early_kill_0_20s.def_wr_pct}% Def WR` },
+        { label: 'Op Punished 0-25s', value: `Drops to ${opSwing.punished_0_25s.def_wr_pct}%` },
       ],
       narrative:
-        'Teams prepping overnight between tournament matches cannot memorize spreadsheets. Knowing which full-buy bank triggers an Operator (35k+¤) and where early Recon Bolts or Flashes fly lets your IGL call clean anti-Op utility right off barrier drop.',
+        'Know which credit bank triggers an Operator (35k+¤) so your IGL calls anti-Op utility early.',
       bars: [
         {
-          label: 'Operator Lands 0-20s Kill',
+          label: 'Op Early Kill (0-20s)',
           valueLabel: `${opSwing.early_kill_0_20s.def_wr_pct}% Def WR`,
           pct: opSwing.early_kill_0_20s.def_wr_pct,
           tone: 'crimson',
         },
         {
-          label: 'Operator Denied Early Pick',
+          label: 'Op Denied (0-20s)',
           valueLabel: `${opSwing.denied_0_20s.def_wr_pct}% Def WR`,
           pct: opSwing.denied_0_20s.def_wr_pct,
           tone: 'muted',
         },
         {
-          label: 'Operator Punished Within 0-25s',
+          label: 'Op Punished (0-25s)',
           valueLabel: `${opSwing.punished_0_25s.def_wr_pct}% Def WR`,
           pct: opSwing.punished_0_25s.def_wr_pct,
           tone: 'mint',
@@ -311,39 +310,39 @@ export function LandingShowcase({
       id: 'solution',
       index: '03 +',
       tabLabel: '03 · Honest 3-Rule Brief',
-      phaseBadge: '717 ZERO-LEAKAGE FOLDS',
-      title: 'Three Rules. Zero Bluffing.',
+      phaseBadge: '717 FOLDS',
+      title: 'Zero Bluffing',
       heroMetric: `${manifest.corpus_summary.valid_finished_games.toLocaleString()}`,
-      heroMetricLabel: `Official Pro Games · ${manifest.corpus_summary.valid_rounds_parsed.toLocaleString()} Rounds Verified`,
-      crimsonHeader: 'What Barrierdrop Guarantees',
+      heroMetricLabel: `Pro Games · ${manifest.corpus_summary.valid_rounds_parsed.toLocaleString()} Rounds`,
+      crimsonHeader: 'Built-In Guardrails',
       crimsonPoints: [
-        { label: 'Hard 3-Rule Cap', value: 'Traps, 0-20s Utility Rays, Sniper Bank' },
-        { label: 'Low-Sample Lock', value: 'Refuses percentages below 10 games' },
-        { label: 'Physics Honesty', value: 'Zero fake landings for Omen / Astra smokes' },
+        { label: '3-Rule Cap', value: 'Traps, 0-20s Rays, Op Bank' },
+        { label: 'Small-Sample Lock', value: 'Refuses below 10 games' },
+        { label: 'Physics Contract', value: 'Zero fake smoke landings' },
       ],
       narrative:
-        'Every match brief fits on a single printable coach page and links directly to five curated VOD jump rounds. Every rule is backtested across 717 chronological folds with zero future leakage and zero AI hallucination.',
+        'One printable coach page linked to 5 VOD rounds, backtested across 717 zero-leakage folds.',
       bars: [
         {
-          label: 'Valid Pro Series Audited',
-          valueLabel: `${manifest.corpus_summary.valid_series_processed} / ${audit ? audit.corpus.raw_val_series : 857} series`,
+          label: 'Valid Series Audited',
+          valueLabel: `${manifest.corpus_summary.valid_series_processed} / ${audit ? audit.corpus.raw_val_series : 857}`,
           pct: 95,
           tone: 'mint',
         },
         {
-          label: '5Hz Ballistic Cone Containment',
-          valueLabel: `${audit ? audit.walkforward.expanding_717.task_c_corridor_5hz.p25_p75_containment_pct : 53.1}% vs 50% nominal`,
+          label: '5Hz Cone Containment',
+          valueLabel: `${audit ? audit.walkforward.expanding_717.task_c_corridor_5hz.p25_p75_containment_pct : 53.1}%`,
           pct: 78,
           tone: 'mint',
         },
         {
-          label: 'Bluffed Overlay Smoke Landings',
-          valueLabel: '0% (Hard Refused)',
+          label: 'Bluffed Smoke Landings',
+          valueLabel: '0% (Refused)',
           pct: 4,
           tone: 'crimson',
         },
       ],
-      ctaLabel: 'View Verification Proof',
+      ctaLabel: 'View Audit Proof',
       onAction: () => {
         playSfx('tab');
         onEnterAudit();
@@ -358,17 +357,15 @@ export function LandingShowcase({
       id: 'warden',
       index: '01 +',
       name: 'Warden',
-      role: 'Sentinel · Trap Anchors',
+      role: 'Sentinel · Traps',
       portrait: '/art/op-01-warden.webp',
       portraitAlt: 'Warden original Barrierdrop tactical guide holding a glowing emerald barrier emitter',
       headlineMetric: unanchoredPct ? `${unanchoredPct}%` : 'BUY-PHASE',
-      headlineLabel: siteAGap ? `${siteAGap.label} Left Un-Anchored` : 'Off-Camera Freezetime Setup',
-      problemSolved: 'Broadcast cameras miss buy-phase Alarmbot, Trapwire, and Turret setups.',
-      howToUse: 'Click Rule 01 in the War-Table to highlight open sites before calling defaults.',
+      headlineLabel: siteAGap ? `${siteAGap.label} Left Open` : 'Buy-Phase Setup',
+      problemSolved: 'Exposes off-camera Alarmbot, Trapwire, and Turret stacks.',
       liveProof: `+${precedent.avoid_sentinel.planted_3site.delta_pp} pp 3-site post-plant lift`,
-      summary:
-        'Maps every buy-phase Sentinel trap onto original 60cm site boundaries and flags any site left open below 5% of defense rounds.',
-      ctaLabel: 'Isolate Rule 01 on Haven',
+      summary: 'Maps buy-phase Sentinel traps onto 60cm sites and flags any open lane under 5%.',
+      ctaLabel: 'Open Rule 01',
       onAction: () => {
         playSfx('tab');
         onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '1' });
@@ -378,19 +375,17 @@ export function LandingShowcase({
       id: 'vector',
       index: '02 +',
       name: 'Vector',
-      role: 'Initiator · Utility Rays',
+      role: 'Initiator · Rays',
       portrait: '/art/op-02-vector.webp',
       portraitAlt: 'Vector original Barrierdrop tactical guide wearing an optical rangefinder visor',
       headlineMetric: audit ? `${audit.physics.weighted_med_angle_deg}°` : '5Hz RAY',
-      headlineLabel: audit ? `±${audit.physics.weighted_cv_mae_m}m Aim Precision` : 'Calibrated Aim Corridors',
-      problemSolved: 'Raw match logs never show where opening Recon Bolts or Fault Lines fly.',
-      howToUse: 'Toggle Layer 02 or tap red arrows on the map to plan safe anti-flash lanes.',
+      headlineLabel: audit ? `±${audit.physics.weighted_cv_mae_m}m Aim MAE` : 'Aim Corridors',
+      problemSolved: 'Reveals opening 0-20s Recon Bolt and Flash trajectories.',
       liveProof: audit
         ? `${audit.physics.total_verified_class_a_hits.toLocaleString()} verified 5Hz casts`
-        : '5Hz Physics Verified',
-      summary:
-        'Plots verified 0-20s ballistic aim corridors from 5Hz 3D look vectors while explicitly refusing fake landing guesses for Omen or Astra overlay smokes.',
-      ctaLabel: 'Inspect Opening Corridors',
+        : '5Hz Verified',
+      summary: 'Plots 5Hz ballistic aim corridors while refusing fake landings for overlay smokes.',
+      ctaLabel: 'Open Rule 02',
       onAction: () => {
         playSfx('tab');
         onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '2' });
@@ -400,17 +395,15 @@ export function LandingShowcase({
       id: 'vanguard',
       index: '03 +',
       name: 'Vanguard',
-      role: 'Duelist · Operator Bank',
+      role: 'Duelist · Op Bank',
       portrait: '/art/op-03-vanguard.webp',
       portraitAlt: 'Vanguard original Barrierdrop tactical guide carrying an experimental tactical rifle',
       headlineMetric: heroOpPeak ? `${heroOpPeak.toFixed(1)}%` : 'OP TRIGGER',
-      headlineLabel: `Peak Op Buy at 35k+¤ (${heroTeam.team_name})`,
-      problemSolved: 'Dry-peeking an unexpected 4,700¤ Operator throws away full-buy rounds.',
-      howToUse: 'Read the 28k¤ and 35k+¤ economy triggers to prep early anti-Op utility.',
-      liveProof: `${opSwing.early_kill_0_20s.def_wr_pct}% -> ${opSwing.punished_0_25s.def_wr_pct}% round swing`,
-      summary:
-        "Tracks each team's primary Operator and Outlaw carriers across economy thresholds so players know before buy phase ends when the sniper is live.",
-      ctaLabel: 'Inspect Sniper Triggers',
+      headlineLabel: `Op Buy at 35k+¤ (${heroTeam.team_name})`,
+      problemSolved: 'Predicts 4,700¤ Operator buys before dry-peeking.',
+      liveProof: `${opSwing.early_kill_0_20s.def_wr_pct}% -> ${opSwing.punished_0_25s.def_wr_pct}% Def WR swing`,
+      summary: 'Tracks Operator and Outlaw carriers across all 4 team credit thresholds.',
+      ctaLabel: 'Open Rule 03',
       onAction: () => {
         playSfx('tab');
         onEnterBrief({ teamId: heroTeam.team_id, mapName: 'haven', rule: '3' });
@@ -420,19 +413,17 @@ export function LandingShowcase({
       id: 'cipher',
       index: '04 +',
       name: 'Cipher',
-      role: 'Cloud9 · Self-Scout',
+      role: 'C9 · Self-Scout',
       portrait: '/art/op-04-cipher.webp',
       portraitAlt: 'Cipher original Barrierdrop analyst reviewing a glowing holographic map',
       headlineMetric: c9HavenPrimary ? `${c9HavenPrimary.primary_pct}%` : 'SELF-TELL',
       headlineLabel: c9HavenPrimary
         ? `C9 GC Stacks ${c9HavenPrimary.primary_site} on Haven`
-        : 'Spot Your Own Habits First',
-      problemSolved: 'Rivals anti-strat your predictable setups before you notice them.',
-      howToUse: 'Switch between Cloud9 GC (5Hz) and Cloud9 VCT (1Hz) inside Self-Scout.',
-      liveProof: 'Auto-flags habits vs league median',
-      summary:
-        'Turns the exact same scouting engine inward on Cloud9 rosters to uncover over-stacked sites and predictable Operator economy tells.',
-      ctaLabel: 'Open Cloud9 Self-Scout',
+        : 'Self-Tell Detector',
+      problemSolved: 'Catches Cloud9 habits before opponents anti-strat them.',
+      liveProof: 'Auto-flags vs league median',
+      summary: 'Audits Cloud9 GC (5Hz) and Cloud9 VCT (1Hz) for over-stacked sites and sniper tells.',
+      ctaLabel: 'Open C9 Self-Scout',
       onAction: () => {
         playSfx('tab');
         onEnterSelfScout('haven');
@@ -442,17 +433,15 @@ export function LandingShowcase({
       id: 'breaker',
       index: '05 +',
       name: 'Breaker',
-      role: 'Refusal · <10g Guard',
+      role: 'Guard · <10g Lock',
       portrait: '/art/op-05-breaker.webp',
       portraitAlt: 'Breaker original Barrierdrop guardian holding a crimson-edged tactical barrier',
       headlineMetric: `${c9SummitBrief?.map_corpus_games ?? 3} < 10`,
-      headlineLabel: 'Hard Refusal Below 10 Games',
-      problemSolved: 'Analytics tools often bluff fake percentages on tiny map samples.',
-      howToUse: 'Open Summit to see how Barrierdrop locks unreliable numbers cleanly.',
-      liveProof: 'Zero hallucinated percentages',
-      summary:
-        'Whenever a map has fewer than 10 corpus games, Breaker locks every percentage call and switches the canvas to Observed Corridors Only.',
-      ctaLabel: 'Test Summit Refusal Gate',
+      headlineLabel: 'Hard Refusal Floor',
+      problemSolved: 'Stops thin map samples from producing fake percentages.',
+      liveProof: 'Zero hallucinated calls',
+      summary: 'Locks all percentages below 10 map games and switches to Observed Corridors Only.',
+      ctaLabel: 'Test Refusal Gate',
       onAction: () => {
         playSfx('refused');
         onEnterSelfScout('summit');
@@ -462,17 +451,15 @@ export function LandingShowcase({
       id: 'arbiter',
       index: '06 +',
       name: 'Arbiter',
-      role: 'Audit · 717-Fold Proof',
+      role: 'Audit · 717 Folds',
       portrait: '/art/op-06-arbiter.webp',
       portraitAlt: 'Arbiter original Barrierdrop auditor holding a glowing tactical verification seal',
       headlineMetric: `${audit ? audit.walkforward.expanding_folds : 717}`,
-      headlineLabel: 'Chronological Walk-Forward Folds',
-      problemSolved: 'Coaches need hard proof that scouting numbers actually hold up.',
-      howToUse: 'Inspect all 4 audit tabs, killed hypotheses, and GRID license rules.',
-      liveProof: `${audit ? audit.killed_hypotheses.length : 5} weak hypotheses killed early`,
-      summary:
-        'Publishes every accuracy fold, calibration kill-switch, and disproven hypothesis openly so coaches can trust every single stat.',
-      ctaLabel: 'Open Audit Evidence',
+      headlineLabel: 'Chronological Folds',
+      problemSolved: 'Proves every stat holds up out-of-sample.',
+      liveProof: `${audit ? audit.killed_hypotheses.length : 5} hypotheses killed early`,
+      summary: 'Publishes 5-fold physics MAE, 717 walk-forward folds, and disproven hypotheses openly.',
+      ctaLabel: 'Open Audit Lab',
       onAction: () => {
         playSfx('tab');
         onEnterAudit();
@@ -518,18 +505,14 @@ export function LandingShowcase({
                 BARRIERDROP
               </h1>
 
-              <p className="font-display mt-3 max-w-[390px] text-lg font-semibold leading-snug text-[var(--light-text)] sm:text-xl">
+              <p className="font-display mt-3 max-w-[380px] text-lg font-semibold leading-snug text-[var(--light-text)] sm:text-xl">
                 The broadcast watches 1 player. The other 9 place traps before the barrier drops.
               </p>
 
-              <p className="mt-2.5 max-w-[370px] text-sm leading-relaxed text-[var(--light-secondary)]">
-                One-page scouting briefs distilled from{' '}
-                <strong className="font-semibold text-[var(--light-text)]">
-                  {manifest.corpus_summary.valid_finished_games.toLocaleString()} official pro games
-                </strong>
-                , across {manifest.corpus_summary.public_teams_exported} VCT &amp; GC teams and{' '}
-                {manifest.corpus_summary.maps_total} original 60cm maps.
-              </p>
+              <div className="mt-2.5 font-mono-num text-xs font-semibold text-[var(--mint-brush)]">
+                {manifest.corpus_summary.valid_finished_games.toLocaleString()} games ·{' '}
+                {manifest.corpus_summary.public_teams_exported} teams · {manifest.corpus_summary.maps_total} maps
+              </div>
 
               <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row lg:items-center">
                 <button
@@ -553,7 +536,7 @@ export function LandingShowcase({
                   onClick={() => playSfx('click')}
                   className="nav-brush-link text-xs font-bold uppercase tracking-[0.1em] text-[var(--light-secondary)] hover:text-[var(--light-text)]"
                 >
-                  <span>See Why It Matters</span>
+                  <span>See Why</span>
                   <ArrowDown className="ml-1.5 h-3.5 w-3.5 text-[var(--mint-brush)]" aria-hidden="true" />
                 </a>
               </div>
@@ -615,13 +598,8 @@ export function LandingShowcase({
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-[var(--light-text)] group-hover:text-[var(--mint-brush)]">
-                      Inspect Haven 60cm Map
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-[var(--light-muted)]">
-                      Freezetime Traps · 0-20s Rays · Op Bank
-                    </div>
+                  <div className="text-xs font-bold text-[var(--light-text)] group-hover:text-[var(--mint-brush)]">
+                    Inspect Haven 60cm Map
                   </div>
                   <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
                 </div>
@@ -645,8 +623,6 @@ export function LandingShowcase({
 
       {/* =====================================================================
           SECTION 2: THE BLIND SPOT (Problem -> Urgency -> Solution)
-          Rebuilt on Weathered Parchment + Sumi-Ink Crimson/White Editorial Stage
-          Matching Sections 4 & 5's Exact Character — Zero SaaS Slop, Zero AI Badges!
           ===================================================================== */}
       <section id="blind-spot" className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
         <div className="mx-auto max-w-[1360px] px-4 md:px-8">
@@ -654,8 +630,8 @@ export function LandingShowcase({
             <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
               The Blind Spot
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
-              Broadcast VODs hide freezetime setups, coaches get ten minutes before stage, and small map samples lie. Select any pillar below to see the exact proof.
+            <p className="mt-2.5 text-sm text-[var(--ink-secondary)] md:text-base">
+              Three blind spots before the barrier drops.
             </p>
           </div>
 
@@ -810,8 +786,7 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 3: HOW COACHES PREP (Dark Mist Band — Clean 3-Step Flow,
-          ZERO Overlapping Lines, ZERO Dashboard Dropdown Clutter!)
+          SECTION 3: HOW COACHES PREP (Dark Mist Band — Clean 3-Step Flow)
           ===================================================================== */}
       <section id="how-it-works" className="obsidian-mist-band relative text-[var(--light-text)]">
         <TornBandSeam fillClass="fill-[var(--parchment)]" flip={true} variant="b" />
@@ -821,30 +796,27 @@ export function LandingShowcase({
             <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--light-text)] sm:text-4xl">
               How Coaches Prep
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--light-secondary)] sm:text-base">
-              Three steps from opening the War-Table to walking into a ten-minute stage huddle with one honest sheet.
-            </p>
           </div>
 
-          {/* 3 Clean Unobstructed Editorial Step Columns (Zero Overlapping Hairlines!) */}
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          {/* 3 Clean Unobstructed Editorial Step Columns */}
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
             {[
               {
                 num: '01',
                 title: 'Lock Rival & Map',
-                desc: 'Open the War-Table and choose any of the 38 VCT or Game Changers teams across 13 VALORANT maps. Low-sample maps lock automatically.',
+                desc: 'Pick from 38 pro teams across 13 maps.',
                 icon: SlidersHorizontal,
               },
               {
                 num: '02',
                 title: 'Filter 3 Round Phases',
-                desc: 'Tap Buy-Phase Traps (0:30), Opening Utility Rays (1:40-1:20), or Operator Economy (35k+¤) directly on the 60cm map and open curated VOD rounds.',
+                desc: 'Isolate traps, 0-20s rays, and Op economy.',
                 icon: Target,
               },
               {
                 num: '03',
                 title: 'Bring One Sheet to Stage',
-                desc: 'Copy a formatted Discord brief for your roster or print a single-page landscape A4/Letter coach card with zero clutter.',
+                desc: 'Copy to Discord or print a 1-page coach card.',
                 icon: FileDown,
               },
             ].map((step) => {
@@ -909,8 +881,7 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 4: THE 6 TACTICAL GUIDES (Preserved Beloved 6-Portrait Strip
-          + Sumi-Ink Crimson/White Editorial Dossier)
+          SECTION 4: THE 6 TACTICAL GUIDES
           ===================================================================== */}
       <section id="tactical-guides" className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
         <div className="mx-auto max-w-[1360px] px-4 md:px-8">
@@ -918,8 +889,8 @@ export function LandingShowcase({
             <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
               The 6 Tactical Guides
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
-              Original Barrierdrop personas representing the six modules of your scouting workflow. Click any portrait to see the exact problem it solves, how coaches use it, and jump straight into live data.
+            <p className="mt-2.5 text-sm text-[var(--ink-secondary)] md:text-base">
+              Tap any guide to inspect its live module.
             </p>
           </div>
 
@@ -971,7 +942,7 @@ export function LandingShowcase({
           </div>
 
           <div className="relative mt-10">
-            <div className="ink-spine-band px-6 py-14 text-[var(--light-text)] sm:px-10 sm:py-16 md:px-14 md:py-20">
+            <div className="ink-spine-band px-6 py-12 text-[var(--light-text)] sm:px-10 sm:py-14 md:px-14 md:py-16">
               <div
                 ref={opDossierRef}
                 className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,0.95fr)_minmax(0,1.13fr)] lg:gap-4"
@@ -1007,28 +978,20 @@ export function LandingShowcase({
                     <div className="border-b border-[var(--paper-card)]/25 pb-2.5 text-xs font-bold uppercase tracking-wider text-[var(--paper-card)]/90">
                       What {activeOp.name} Solves
                     </div>
-                    <dl className="mt-4 space-y-3.5 text-xs">
+                    <dl className="mt-4 space-y-4 text-xs">
                       <div>
                         <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
-                          Problem Solved
+                          Solves
                         </dt>
-                        <dd className="mt-0.5 text-sm font-semibold leading-snug text-[var(--paper-card)]">
+                        <dd className="mt-1 text-sm font-semibold leading-snug text-[var(--paper-card)]">
                           {activeOp.problemSolved}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
-                          How to Use
-                        </dt>
-                        <dd className="mt-0.5 text-sm font-semibold leading-snug text-[var(--paper-card)]">
-                          {activeOp.howToUse}
                         </dd>
                       </div>
                       <div>
                         <dt className="font-mono-num text-[10px] font-bold uppercase tracking-wider text-[var(--paper-card)]/75">
                           Verified Signal
                         </dt>
-                        <dd className="mt-0.5 font-mono-num text-xs font-bold text-[var(--paper-card)]">
+                        <dd className="mt-1 font-mono-num text-xs font-bold text-[var(--paper-card)]">
                           {activeOp.liveProof}
                         </dd>
                       </div>
@@ -1077,16 +1040,15 @@ export function LandingShowcase({
       <section className="obsidian-mist-band relative text-[var(--light-text)]">
         <TornBandSeam fillClass="fill-[var(--parchment)]" flip={true} variant="a" />
 
-        <div className="mx-auto max-w-3xl px-4 py-14 text-center md:px-8 md:py-20">
+        <div className="mx-auto max-w-2xl px-4 py-12 text-center md:px-8 md:py-16">
           <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.1em] text-[var(--light-text)] sm:text-4xl">
             One Page. Three Rules. Zero Bluffing.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--light-secondary)] sm:text-base">
-            Every opponent brief is capped to three clear coaching rules validated across{' '}
+          <p className="mt-3 text-sm text-[var(--light-secondary)] sm:text-base">
             <strong className="font-semibold text-[var(--light-text)]">
-              {audit ? audit.walkforward.expanding_folds : 717} zero-leakage chronological folds
-            </strong>
-            . If a map has fewer than 10 games or an ability has no physical trajectory, Barrierdrop locks the call instead of guessing.
+              {audit ? audit.walkforward.expanding_folds : 717} chronological folds.
+            </strong>{' '}
+            Below 10 games, calls lock automatically.
           </p>
         </div>
 
@@ -1094,8 +1056,7 @@ export function LandingShowcase({
       </section>
 
       {/* =====================================================================
-          SECTION 6: THE BATTLEGROUNDS (Preserved Alternating Painted Arenas
-          + Emblems + Live 60cm VALORANT CAD Flip)
+          SECTION 6: THE BATTLEGROUNDS
           ===================================================================== */}
       <section id="battlegrounds" className="parchment-surface relative py-14 text-[var(--ink-text)] md:py-20">
         <div className="mx-auto max-w-[1320px] px-4 md:px-8">
@@ -1103,8 +1064,8 @@ export function LandingShowcase({
             <h2 className="font-epic text-3xl font-extrabold uppercase tracking-[0.08em] text-[var(--ink-text)] sm:text-4xl md:text-5xl">
               The Battlegrounds
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] md:text-base">
-              Three real match scenarios from our dataset. Flip any painted arena into its live 60cm tactical map right here, or jump into the full brief.
+            <p className="mt-2.5 text-sm text-[var(--ink-secondary)] md:text-base">
+              Flip any arena to live 60cm CAD, or open its brief.
             </p>
           </div>
 
@@ -1120,12 +1081,12 @@ export function LandingShowcase({
                   Haven
                 </h3>
                 <div className="mt-1 font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
-                  {heroTeam.team_name} · {heroBrief?.valid_games ?? 12}g HIGH FILM · 5Hz
+                  {heroTeam.team_name} · {heroBrief?.valid_games ?? 12}g · 5Hz
                 </div>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-2.5 max-w-xs text-sm text-[var(--ink-secondary)]">
                   {siteAGap
-                    ? `${siteAGap.label} is left open ${unanchoredPct}% of defense rounds, while ${heroBrief?.card03_operator?.team_carriers[0]?.player ?? 'their AWPer'} buys Operator ${(heroOpPeak ?? 71.1).toFixed(1)}% on full buys.`
-                    : 'Full three-rule tactical brief with off-camera Sentinel setups, opening corridors, and VOD jump slots.'}
+                    ? `${siteAGap.label} open ${unanchoredPct}% · Op ${(heroOpPeak ?? 71.1).toFixed(1)}% at 35k+¤.`
+                    : 'Full 3-rule brief + 5 curated VOD rounds.'}
                 </p>
 
                 <button
@@ -1224,10 +1185,10 @@ export function LandingShowcase({
                 <div className="mt-1 font-mono-num text-xs font-bold uppercase tracking-wider text-[var(--c9-cyan-dark)]">
                   C9 GC (5Hz) &amp; C9 VCT (1Hz)
                 </div>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
+                <p className="mt-2.5 max-w-xs text-sm text-[var(--ink-secondary)]">
                   {c9HavenPrimary
-                    ? `Spot Cloud9's own predictable tells before opponents do, such as stacking ${c9HavenPrimary.primary_pct}% of Haven buy-phase traps on ${c9HavenPrimary.primary_site}.`
-                    : 'Audit Cloud9 Game Changers and Cloud9 VCT defense habits directly against league benchmarks.'}
+                    ? `Catches C9 tells early (${c9HavenPrimary.primary_pct}% traps on ${c9HavenPrimary.primary_site}).`
+                    : 'Audit Cloud9 defense habits vs league medians.'}
                 </p>
 
                 <button
@@ -1257,8 +1218,8 @@ export function LandingShowcase({
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>REFUSED · {c9SummitBrief?.map_corpus_games ?? 3} GAMES &lt; 10</span>
                 </div>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--ink-secondary)]">
-                  With only {c9SummitBrief?.map_corpus_games ?? 3} games below our 10-game floor, Barrierdrop hard-refuses percentage calls instead of bluffing small-sample trends.
+                <p className="mt-2.5 max-w-xs text-sm text-[var(--ink-secondary)]">
+                  Below 10 corpus games, percentage calls lock cleanly.
                 </p>
 
                 <button
@@ -1310,20 +1271,12 @@ export function LandingShowcase({
             </article>
           </div>
 
-          {/* ALL 13 VALORANT MAPS INTERACTIVE ROSTER (Clarifies 3 above are highlights out of 13 full maps) */}
+          {/* ALL 13 VALORANT MAPS INTERACTIVE ROSTER */}
           <div className="mt-16 border-t border-[var(--border-bone-strong)] pt-10 md:mt-20">
             <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
-              <div>
-                <div className="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--c9-cyan-dark)]">
-                  Full Map Pool · {manifest.maps.length} Original 60cm Blueprints
-                </div>
-                <h3 className="font-epic mt-1 text-xl font-extrabold uppercase tracking-[0.06em] text-[var(--ink-text)] sm:text-2xl">
-                  All {manifest.maps.length} VALORANT Maps Ready in War-Table
-                </h3>
-                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  The three arenas above spotlight high-film 5Hz scouting, Cloud9 self-scouting, and small-sample refusal. Tap any map below to jump straight into its live brief.
-                </p>
-              </div>
+              <h3 className="font-epic text-xl font-extrabold uppercase tracking-[0.06em] text-[var(--ink-text)] sm:text-2xl">
+                All {manifest.maps.length} VALORANT Maps Ready in War-Table
+              </h3>
               <button
                 type="button"
                 onClick={() => {

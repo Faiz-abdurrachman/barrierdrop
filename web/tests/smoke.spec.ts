@@ -101,7 +101,7 @@ test.describe('Barrierdrop v4.2 Production E2E, Preloader, Export, VALORANT Map 
     await expect(page.getByText(/Downloaded barrierdrop-flyquest-red-haven\.md/i)).toBeVisible();
 
     // Verify Interactive 5-Step Coach Guide Modal -> Step 03 60cm Map Legend -> Live Rule 02 Focus
-    await page.getByRole('button', { name: /How to Read \(5 Steps\)/i }).click();
+    await page.getByRole('button', { name: 'Open interactive coach guide' }).click();
     await expect(page.getByRole('dialog', { name: 'How to use Barrierdrop War-Table' })).toBeVisible();
     await page.getByRole('tab', { name: /03.*60cm Map/i }).click();
     await expect(page.getByText('Emerald Anchor Ring')).toBeVisible();

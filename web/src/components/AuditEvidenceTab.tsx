@@ -23,18 +23,13 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
     <div className="space-y-5">
       {/* COHESIVE OBSIDIAN-MIST AUDIT LAB HEADER & PAINTED BRUSH 4-TAB BAR */}
       <div className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-5 shadow-xl md:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="font-epic text-2xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] md:text-3xl">
-              Physics Contract, Hygiene &amp; {wf.expanding_folds}-Fold Validation
-            </h1>
-            <p className="mt-1.5 text-xs text-[var(--light-secondary)]">
-              Every rule, walk-forward fold, and disproven hypothesis verified directly from official GRID feeds.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-epic text-2xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] md:text-3xl">
+            Audit Evidence · {wf.expanding_folds} Folds
+          </h1>
           <div className="rounded-full border border-[var(--mint-brush)]/35 bg-[var(--obsidian-deep)] px-3.5 py-1.5 font-mono-num text-[11px] text-[var(--mint-brush)]">
-            {audit.corpus.raw_val_series} raw → {audit.corpus.valid_series_processed} valid series ·{' '}
-            {audit.corpus.valid_finished_games.toLocaleString()}g · {audit.corpus.valid_rounds_parsed.toLocaleString()} rounds
+            {audit.corpus.raw_val_series} → {audit.corpus.valid_series_processed} series ·{' '}
+            {audit.corpus.valid_finished_games.toLocaleString()}g · {audit.corpus.valid_rounds_parsed.toLocaleString()} rds
           </div>
         </div>
 
@@ -156,7 +151,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             <div className="dossier-card-crimson rounded-2xl p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-[#ff8f96]">
-                  Class D — Overlay-Decoupled Abilities Explicitly Refused (Landing Zones Withheld)
+                  Class D — Overlay-Decoupled Abilities Explicitly Refused
                 </h3>
                 <span className="rounded-full border border-[var(--signal-crimson)]/45 bg-[var(--signal-crimson)]/14 px-3 py-1 font-mono-num text-[10px] font-bold uppercase text-[#ff9ca1]">
                   ZERO FAKE LANDINGS
@@ -171,7 +166,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                       <th className="py-2.5 pr-3 text-right">Casts</th>
                       <th className="py-2.5 pr-3 text-right">Med Speed</th>
                       <th className="py-2.5 pr-3 text-right">Zero-Speed %</th>
-                      <th className="py-2.5">Physical Refusal Rationale</th>
+                      <th className="py-2.5">Rationale</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border-dark)] text-[var(--light-secondary)]">
@@ -204,7 +199,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                   {audit.corpus.raw_val_series} → {audit.corpus.valid_series_processed}
                 </div>
                 <div className="mt-1.5 font-mono-num text-[11px] text-[var(--light-muted)]">
-                  {audit.corpus.excluded_invalid_series} invalid excluded
+                  {audit.corpus.excluded_invalid_series} excluded
                 </div>
               </div>
               <div className="dossier-card-emerald rounded-2xl p-4 sm:p-5">
@@ -236,7 +231,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                 <h3 className="text-sm font-bold text-[var(--light-text)]">8-Guard Hygiene Ledger</h3>
                 <dl className="mt-4 space-y-2.5 font-mono-num">
                   <div className="flex justify-between border-b border-[var(--border-dark)] pb-2">
-                    <dt className="text-[var(--light-muted)]">Dual-session splits (grid-started-feed)</dt>
+                    <dt className="text-[var(--light-muted)]">Dual-session splits</dt>
                     <dd className="font-bold text-[var(--light-text)]">{audit.hygiene.dual_session_splits}</dd>
                   </div>
                   <div className="flex justify-between border-b border-[var(--border-dark)] pb-2">
@@ -244,7 +239,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                     <dd className="font-bold text-[var(--light-text)]">{audit.hygiene.rolled_back_games}</dd>
                   </div>
                   <div className="flex justify-between border-b border-[var(--border-dark)] pb-2">
-                    <dt className="text-[var(--light-muted)]">Merged-game map anomalies isolated</dt>
+                    <dt className="text-[var(--light-muted)]">Merged-game anomalies isolated</dt>
                     <dd className="font-bold text-[var(--light-text)]">{audit.hygiene.merged_game_anomalies}</dd>
                   </div>
                   <div className="flex justify-between border-b border-[var(--border-dark)] pb-2">
@@ -252,7 +247,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                     <dd className="font-bold text-[var(--light-text)]">{audit.hygiene.null_ability_recovered}</dd>
                   </div>
                   <div className="flex justify-between border-b border-[var(--border-dark)] pb-2">
-                    <dt className="text-[var(--light-muted)]">gap_exceeded snapped (nearest frame)</dt>
+                    <dt className="text-[var(--light-muted)]">gap_exceeded snapped</dt>
                     <dd className="font-bold text-[var(--light-text)]">
                       {audit.hygiene.gap_exceeded_snapped.toLocaleString()}
                     </dd>
@@ -267,7 +262,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
               </div>
 
               <div className="dossier-card-slate rounded-2xl p-5 text-xs sm:p-6">
-                <h3 className="text-sm font-bold text-[var(--light-text)]">13-Map valorant-api CAD Verification</h3>
+                <h3 className="text-sm font-bold text-[var(--light-text)]">13-Map CAD Verification</h3>
                 <div className="mt-4 max-h-64 overflow-y-auto">
                   <table className="w-full border-collapse font-mono-num text-[11px]">
                     <thead>
@@ -275,7 +270,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                         <th className="py-2 text-left">Map</th>
                         <th className="py-2 text-right">Games</th>
                         <th className="py-2 text-right">Mode</th>
-                        <th className="py-2 text-right">Max Anchor Drift</th>
+                        <th className="py-2 text-right">Max Drift</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--border-dark)] text-[var(--light-secondary)]">
@@ -304,13 +299,8 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
         {/* SUB-TAB 3: 717-FOLD EXPANDING WALK-FORWARD + 2026-02-28 HOLDOUT */}
         {subTab === 'walkforward' && (
           <div className="space-y-5">
-            <div className="dossier-card-emerald rounded-2xl px-5 py-4 text-xs text-[var(--light-secondary)]">
-              <div className="font-mono-num font-bold uppercase text-[var(--mint-brush)]">
-                {wf.expanding_folds} Chronological Folds · {wf.holdout_cutoff_date} Future Holdout ({wf.holdout_train_series} train → {wf.holdout_test_series} test)
-              </div>
-              <p className="mt-1.5 leading-relaxed">
-                Priors are trained strictly on earlier matches across {wf.expanding_folds} expanding chronological series folds (after {wf.burn_in_series}-series burn-in) and evaluated on {wf.holdout_test_series} unseen 2026 series after {wf.holdout_cutoff_date}.
-              </p>
+            <div className="dossier-card-emerald rounded-2xl px-5 py-3.5 font-mono-num text-xs font-bold uppercase text-[var(--mint-brush)]">
+              {wf.expanding_folds} Chronological Folds (after {wf.burn_in_series}-series burn-in) · {wf.holdout_cutoff_date} Holdout ({wf.holdout_train_series} train → {wf.holdout_test_series} test)
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -344,7 +334,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
 
                 <div className="mt-5 border-t border-[var(--border-dark)] pt-4">
                   <div className="font-mono-num text-[10px] font-bold uppercase text-[var(--light-muted)]">
-                    Stratified by Prior Team Games (Empirically Grounds LOW vs HIGH FILM)
+                    By Prior Team Games
                   </div>
                   <div className="mt-2.5 grid grid-cols-3 gap-2.5 font-mono-num text-[11px]">
                     {Object.entries(exp.task_a_by_prior_games).map(([bucket, m]) => (
@@ -364,11 +354,11 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
               <div className="space-y-5">
                 <div className="dossier-card-crimson rounded-2xl p-5 text-xs sm:p-6">
                   <h3 className="text-sm font-bold text-[#ff8f96]">
-                    Task B — Operator Buy-Trigger Calibration (Auto-Gated ECE &lt;= 0.03)
+                    Task B — Operator Buy-Trigger (Auto-Gated ECE &lt;= 0.03)
                   </h3>
                   <dl className="mt-4 space-y-2.5 font-mono-num">
                     <div className="flex justify-between gap-2 border-b border-[var(--border-dark)] pb-2">
-                      <dt className="text-[var(--light-muted)]">Active Calibrated Model</dt>
+                      <dt className="text-[var(--light-muted)]">Active Model</dt>
                       <dd className="text-right font-bold text-[var(--mint-brush)]">
                         {exp.task_b_op_overall.active_production_model} (ECE {exp.task_b_op_overall.ece_10bin_beta_binomial})
                       </dd>
@@ -380,32 +370,32 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-b border-[var(--border-dark)] pb-2">
-                      <dt className="text-[var(--light-muted)]">L2 Logistic Benchmark (Auto-Gated)</dt>
+                      <dt className="text-[var(--light-muted)]">L2 Logistic (Gated)</dt>
                       <dd className="text-right text-[var(--light-secondary)]">
-                        BS {exp.task_b_op_overall.brier_logistic} · AUC {exp.task_b_op_overall.roc_auc_logistic} · ECE {exp.task_b_op_overall.ece_10bin_logistic} (&gt;0.03)
+                        BS {exp.task_b_op_overall.brier_logistic} · AUC {exp.task_b_op_overall.roc_auc_logistic} · ECE {exp.task_b_op_overall.ece_10bin_logistic}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2 border-b border-[var(--border-dark)] pb-2">
-                      <dt className="text-[var(--light-muted)]">Brier Skill Score (vs Clim / vs NW)</dt>
+                      <dt className="text-[var(--light-muted)]">Brier Skill Score</dt>
                       <dd className="font-bold text-[var(--light-text)]">
                         +{exp.task_b_op_overall.bss_vs_climatology} / +{exp.task_b_op_overall.bss_vs_league_networth}
                       </dd>
                     </div>
                     <div className="flex justify-between gap-2">
-                      <dt className="text-[var(--light-muted)]">{wf.holdout_cutoff_date} Holdout ({hold.task_b_op.active_production_model})</dt>
+                      <dt className="text-[var(--light-muted)]">{wf.holdout_cutoff_date} Holdout</dt>
                       <dd className="text-right text-[var(--light-secondary)]">
                         AUC {hold.task_b_op.roc_auc_logistic} · Log ECE {hold.task_b_op.ece_10bin_logistic}
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-4 border-t border-[var(--border-dark)] pt-3 text-[11px] leading-relaxed text-[var(--light-muted)]">
-                    The automated ECE &lt;= 0.03 kill-switch caught linear-logit tail overconfidence (0.0358 as Op rate plateaus at 58.1% above 35k¤) and promoted Beta-Binomial NetWorth (ECE 0.0187) without post-hoc holdout peeking.
+                  <p className="mt-3 border-t border-[var(--border-dark)] pt-2.5 text-[11px] text-[var(--light-muted)]">
+                    ECE &lt;= 0.03 kill-switch rejected L2 logit tail drift (0.0358) and promoted Beta-Binomial NetWorth (0.0187).
                   </p>
                 </div>
 
                 <div className="dossier-card-slate rounded-2xl p-5 text-xs sm:p-6">
                   <h3 className="text-sm font-bold text-[var(--light-text)]">
-                    Task C — 5Hz Corridor Causal [P25..P75] Containment
+                    Task C — 5Hz Corridor [P25..P75] Containment
                   </h3>
                   <dl className="mt-4 space-y-2.5 font-mono-num">
                     <div className="flex justify-between border-b border-[var(--border-dark)] pb-2">
@@ -438,7 +428,7 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
           <div className="space-y-6">
             <div>
               <h3 className="text-sm font-bold text-[#ff8f96]">
-                Empirical Falsification Ledger (Hypotheses Killed Before Shipping)
+                Empirical Falsification Ledger (Killed Before Shipping)
               </h3>
               <div className="mt-3.5 space-y-3">
                 {audit.killed_hypotheses.map((kh) => (
@@ -461,34 +451,26 @@ export function AuditEvidenceTab({ audit, precedent }: AuditEvidenceTabProps) {
             </div>
 
             {/* Causal De-Biasing Transparency Card */}
-            <div className="dossier-card-slate space-y-2.5 rounded-2xl p-5 text-xs sm:p-6">
+            <div className="dossier-card-slate space-y-2 rounded-2xl p-5 text-xs sm:p-6">
               <div className="text-sm font-bold text-[var(--light-text)]">
-                Causal De-Biasing Transparency (Anti-Collider &amp; Exposure-Window Audit)
+                Causal De-Biasing Notes
               </div>
               <p className="leading-relaxed text-[var(--light-secondary)]">
-                <strong className="text-[var(--light-text)]">Card 01 Collider Split:</strong> Intent-to-treat All-FB first-contact away from Sentinel anchor is flat (
+                <strong className="text-[var(--light-text)]">Card 01 Collider Split:</strong> First-contact away is flat (
                 {precedent.avoid_sentinel.all_fb_first_contact_all.delta_pp >= 0 ? '+' : ''}
-                {precedent.avoid_sentinel.all_fb_first_contact_all.delta_pp} pp, p=
-                {precedent.avoid_sentinel.all_fb_first_contact_all.p_value}, n=
-                {precedent.avoid_sentinel.all_fb_first_contact_all.arm_a_n +
-                  precedent.avoid_sentinel.all_fb_first_contact_all.arm_b_n}
-                ); the{' '}
-                <strong className="text-[var(--mint-brush)]">
-                  +{precedent.avoid_sentinel.planted_all.delta_pp} pp
-                </strong>{' '}
-                lift (p={precedent.avoid_sentinel.planted_all.p_value}; 3-site +
-                {precedent.avoid_sentinel.planted_3site.delta_pp} pp) is strictly conditional post-plant conversion once planted &gt;20m away.
+                {precedent.avoid_sentinel.all_fb_first_contact_all.delta_pp} pp, p={precedent.avoid_sentinel.all_fb_first_contact_all.p_value}); post-plant &gt;20m away lifts WR{' '}
+                <strong className="text-[var(--mint-brush)]">+{precedent.avoid_sentinel.planted_all.delta_pp} pp</strong>{' '}
+                (3-site +{precedent.avoid_sentinel.planted_3site.delta_pp} pp).
               </p>
               <p className="leading-relaxed text-[var(--light-secondary)]">
-                <strong className="text-[var(--light-text)]">Card 03 Exposure-Window Caveat:</strong> Pre-first-kill &gt;=3 anti-Op util while 5v5 alive drops naive raw{' '}
+                <strong className="text-[var(--light-text)]">Card 03 Exposure Caveat:</strong> Pre-kill &gt;=3 anti-Op casts adjust raw{' '}
                 {precedent.operator_economy.anti_op_unconditioned_raw.delta_pp >= 0 ? '+' : ''}
                 {precedent.operator_economy.anti_op_unconditioned_raw.delta_pp} pp to{' '}
                 <strong className="text-[var(--light-text)]">
                   {precedent.operator_economy.anti_op_pre_first_kill.delta_pp >= 0 ? '+' : ''}
                   {precedent.operator_economy.anti_op_pre_first_kill.delta_pp} pp
                 </strong>{' '}
-                (p={precedent.operator_economy.anti_op_pre_first_kill.p_value}, BH q=
-                {precedent.operator_economy.anti_op_pre_first_kill.q_value_bh}). Because the pre-kill window [0, min(20s, t_fk)] varies with kill timing (immortal-time exposure caveat), Barrierdrop reports this strictly as an observational association rather than causal proof.
+                (p={precedent.operator_economy.anti_op_pre_first_kill.p_value}, BH q={precedent.operator_economy.anti_op_pre_first_kill.q_value_bh}); reported strictly as observational association.
               </p>
             </div>
 

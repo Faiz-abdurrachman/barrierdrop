@@ -303,10 +303,10 @@ export const BlueprintCanvas = memo(function BlueprintCanvas({
         </svg>
       </div>
 
-      {/* Interactive Mobile + Desktop Readout Bar & Map Legend (Screen Only) */}
+      {/* Interactive Readout Bar (on pin click) + Minimal Map Legend */}
       {!compact && (
         <div className="no-print border-t border-[var(--border-dark)] bg-[var(--obsidian-elev)]/95">
-          {selectedReadout ? (
+          {selectedReadout && (
             <div className="flex items-start justify-between gap-3 border-b border-[var(--border-dark)] bg-[var(--obsidian-deep)]/90 px-4 py-2.5 text-xs">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
@@ -335,32 +335,26 @@ export const BlueprintCanvas = memo(function BlueprintCanvas({
                 Clear
               </button>
             </div>
-          ) : (
-            !isRefused && (
-              <div className="border-b border-[var(--border-dark)] bg-[var(--obsidian-deep)]/60 px-4 py-2 font-mono-num text-[11px] text-[var(--light-muted)]">
-                Tap any site circle or red utility arrow on the map to inspect exact VALORANT cast telemetry.
-              </div>
-            )
           )}
 
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-4 py-2 font-mono-num text-[11px] text-[var(--light-secondary)]">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-full border border-[var(--c9-cyan)] bg-[var(--c9-cyan-soft)]" />
-                Buy-phase Sentinel
+                Sentinel
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-0.5 w-4 bg-[var(--mint-brush)]" />
-                Barrier wall
+                Barrier
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--signal-crimson)]" />
-                0-20s utility ray
+                0-20s ray
               </span>
             </div>
-            <span className="text-[10px] uppercase tracking-wider text-[var(--light-muted)]">
-              60cm original CAD · Zero Riot PNGs
-            </span>
+            {!isRefused && (
+              <span className="text-[10px] text-[var(--light-muted)]">Tap any pin</span>
+            )}
           </div>
         </div>
       )}

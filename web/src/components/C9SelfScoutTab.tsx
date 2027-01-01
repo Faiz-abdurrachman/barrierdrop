@@ -46,23 +46,23 @@ export function C9SelfScoutTab({
 
   const selfTellSummary = (() => {
     if (brief?.film_tier === 'REFUSED') {
-      return `${team.team_name} on ${brief.display_name} (${brief.valid_games}g) triggers the corpus hard-refusal gate (<10 map games). Switch to Haven for full self-scout metrics.`;
+      return `${team.team_name} · ${brief.display_name} (${brief.valid_games}g) locked below 10-game floor. Switch to Haven.`;
     }
     if (roster === 'c9_gc' && c1) {
       const carriersStr = topCarriers
         .slice(0, 2)
-        .map((c) => `${c.player} (${formatAgentName(c.agent)} ${c.operator_rounds} Op/${c.outlaw_rounds} Outlaw)`)
-        .join(' and ');
-      return `C9 GC Self-Tell (${brief?.display_name}): ${c1.primary_pct.toFixed(1)}% (${c1.primary_count}/${c1.anchor_rounds}) buy-phase Sentinel anchors stack on ${c1.primary_site_label}; sniper economy splits across ${carriersStr}.`;
+        .map((c) => `${c.player} (${c.operator_rounds} Op)`)
+        .join(', ');
+      return `C9 GC Self-Tell (${brief?.display_name}): ${c1.primary_pct.toFixed(1)}% (${c1.primary_count}/${c1.anchor_rounds}) traps on ${c1.primary_site_label} · Op: ${carriersStr}`;
     }
     if (c1) {
       const top = topCarriers[0];
       const carrierNote = top
-        ? `${top.player} carries ${top.operator_share_pct?.toFixed(1) ?? '0'}% of Operator rounds on ${formatAgentName(top.agent)}`
-        : 'single-AWPer concentration tracked';
-      return `C9 VCT Self-Tell (${brief?.display_name} · ${brief?.telemetry_hz}): ${c1.primary_pct.toFixed(1)}% (${c1.primary_count}/${c1.anchor_rounds}) Sentinel concentration on ${c1.primary_site_label}; ${carrierNote}.`;
+        ? `${top.player} (${top.operator_share_pct?.toFixed(0) ?? '0'}% Op on ${formatAgentName(top.agent)})`
+        : 'primary AWPer tracked';
+      return `C9 VCT Self-Tell (${brief?.display_name} · ${brief?.telemetry_hz}): ${c1.primary_pct.toFixed(1)}% on ${c1.primary_site_label} · ${carrierNote}`;
     }
-    return `Inspect ${team.team_name} defensive habits and sniper economy across verified GRID matches.`;
+    return `${team.team_name} self-scout telemetry.`;
   })();
 
   return (
@@ -133,23 +133,23 @@ export function C9SelfScoutTab({
 
         {/* Clean High-Contrast Self-Tell Alert Strip */}
         <div
-          className={`mt-4 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs ${
+          className={`mt-4 flex items-center gap-2.5 rounded-2xl border px-4 py-2.5 text-xs ${
             brief?.film_tier === 'REFUSED'
               ? 'border-[var(--signal-crimson)]/40 bg-[var(--signal-crimson)]/15 text-[var(--light-text)]'
               : 'border-[var(--mint-brush)]/25 bg-[var(--obsidian-deep)]/75 text-[var(--light-text)]'
           }`}
         >
           <AlertTriangle
-            className={`mt-0.5 h-4 w-4 shrink-0 ${
+            className={`h-4 w-4 shrink-0 ${
               brief?.film_tier === 'REFUSED' ? 'text-[var(--signal-crimson)]' : 'text-[var(--mint-brush)]'
             }`}
             aria-hidden="true"
           />
-          <p className="leading-relaxed">{selfTellSummary}</p>
+          <p className="leading-snug">{selfTellSummary}</p>
         </div>
       </div>
 
-      {/* Split War-Table Map + Weathered Parchment Self-Scout Brief */}
+      {/* Split War-Table Map + Tactical Self-Scout Brief */}
       {cad && brief ? (
         <>
           <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
@@ -165,15 +165,10 @@ export function C9SelfScoutTab({
             </div>
 
             <div className="dossier-shell rounded-3xl p-5 text-[var(--light-text)] md:p-6">
-              <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3.5">
-                <div>
-                  <h2 className="font-epic text-xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] sm:text-2xl">
-                    Self-Scout Brief
-                  </h2>
-                  <p className="mt-0.5 text-xs text-[var(--light-muted)]">
-                    Tap any rule to isolate it on the map.
-                  </p>
-                </div>
+              <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border-dark)] pb-3">
+                <h2 className="font-epic text-xl font-extrabold uppercase tracking-[0.05em] text-[var(--light-text)] sm:text-2xl">
+                  Self-Scout Brief
+                </h2>
                 <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
                   {team.team_name} · {brief.display_name}
                 </span>
@@ -191,19 +186,9 @@ export function C9SelfScoutTab({
 
           {brief.key_vod_rounds.length > 0 && (
             <section className="dossier-shell rounded-3xl p-5">
-              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="font-epic text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
-                    Self-Scout Key VOD Rounds
-                  </h2>
-                  <p className="text-xs text-[var(--light-muted)]">
-                    Tap any round to open match context and copyable VOD reference.
-                  </p>
-                </div>
-                <span className="rounded-full border border-[var(--mint-brush)]/30 bg-[var(--obsidian-deep)] px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
-                  {brief.key_vod_rounds.length} rounds curated
-                </span>
-              </div>
+              <h2 className="font-epic mb-3.5 text-base font-extrabold uppercase tracking-[0.06em] text-[var(--light-text)]">
+                Key VOD Rounds
+              </h2>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                 {brief.key_vod_rounds.map((v) => (
                   <button

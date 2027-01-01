@@ -73,15 +73,11 @@ export function BriefCards({
               }}
               className="brush-ribbon-crimson mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 px-6 font-epic text-xs font-extrabold uppercase tracking-[0.1em]"
             >
-              <span>Switch to highest-film map ({brief.redirect_map.toUpperCase()})</span>
+              <span>Switch to {brief.redirect_map.toUpperCase()}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </section>
-
-        <div className="rounded-2xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/75 p-4 text-xs leading-relaxed text-[var(--light-secondary)]">
-          Percentages, aim corridors, and win-rate deltas stay locked below 10 corpus map games, 2 team games, or 8 full-buy defense rounds. Raw VOD jump slots remain accessible below.
-        </div>
       </div>
     );
   }
@@ -104,20 +100,18 @@ export function BriefCards({
       {/* Sample-size honesty banner on LOW_FILM or MEDIUM_FILM */}
       {(brief.film_tier === 'LOW_FILM' || brief.film_tier === 'MEDIUM_FILM') && (
         <div
-          className={`flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+          className={`flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs ${
             isLowFilm
               ? 'border-[var(--signal-crimson)]/45 bg-[var(--signal-crimson)]/12 text-[#ffb2b6]'
               : 'border-[var(--mint-brush)]/25 bg-[var(--obsidian-deep)]/85 text-[var(--light-secondary)]'
           }`}
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
+          <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
           <span>
             <strong className="font-mono-num text-[var(--light-text)]">
-              {brief.film_tier.replace('_', ' ')} ({brief.valid_games}g):
+              {brief.film_tier.replace('_', ' ')} ({brief.valid_games}g)
             </strong>{' '}
-            {isLowFilm
-              ? 'Raw counts lead percentages. Confirm key VOD rounds before match-calling.'
-              : 'Moderate sample size. Confirm primary anchor on VOD before locking strat.'}
+            · {isLowFilm ? 'Counts lead % · verify on VOD.' : 'Verify primary anchor on VOD.'}
           </span>
         </div>
       )}
@@ -133,15 +127,10 @@ export function BriefCards({
           }`}
         >
           <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mint-brush)]">
-                <ValorantRoleIcon role="Sentinel" className="h-3.5 w-3.5 shrink-0" />
-                <span>01 · Buy-Phase Sentinel Anchor</span>
-              </h2>
-              <div className="mt-1 font-mono-num text-[10px] font-medium uppercase tracking-wider text-[var(--light-muted)]">
-                Buy Phase 0:30 · Alarmbot / Trapwire / Turret
-              </div>
-            </div>
+            <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mint-brush)]">
+              <ValorantRoleIcon role="Sentinel" className="h-3.5 w-3.5 shrink-0" />
+              <span>01 · Buy-Phase Sentinel Anchor</span>
+            </h2>
             <div className="shrink-0 whitespace-nowrap text-right">
               <span className="font-display text-2xl font-extrabold leading-none text-[var(--light-text)]">
                 {isLowFilm ? `${c1.primary_count}/${c1.anchor_rounds}` : `${c1.primary_pct.toFixed(1)}%`}
@@ -151,12 +140,6 @@ export function BriefCards({
               </span>
             </div>
           </div>
-
-          <p className="mt-3 text-sm leading-relaxed text-[var(--light-secondary)]">
-            Stacks buy-phase traps on{' '}
-            <strong className="font-bold text-[var(--light-text)]">{c1.primary_site_label}</strong> in{' '}
-            {c1.primary_count} of {c1.anchor_rounds} defense rounds.
-          </p>
 
           <div className="mt-3 flex flex-wrap gap-2">
             {c1.anchor_rounds >= 20 &&
@@ -170,7 +153,7 @@ export function BriefCards({
                     <SpikeBeaconIcon className="h-3 w-3 shrink-0 text-[var(--signal-crimson)]" />
                     <span>
                       Un-anchored gap: {s.label} un-anchored {(100 - s.pct).toFixed(1)}% ({s.count}/
-                      {c1.anchor_rounds} def rds)
+                      {c1.anchor_rounds})
                     </span>
                   </div>
                 ))}
@@ -178,7 +161,7 @@ export function BriefCards({
             {showDeviationBadge && c1.deviation_vs_league_pp !== null && (
               <div className="inline-flex items-center rounded-full border border-[var(--mint-brush)]/40 bg-[var(--mint-brush)]/12 px-3 py-1 font-mono-num text-[11px] font-semibold text-[var(--mint-brush)]">
                 {c1.deviation_vs_league_pp >= 0 ? '+' : ''}
-                {c1.deviation_vs_league_pp.toFixed(1)} pp vs league median ({c1.league_median_pct}%)
+                {c1.deviation_vs_league_pp.toFixed(1)} pp vs median ({c1.league_median_pct}%)
               </div>
             )}
           </div>
@@ -216,8 +199,7 @@ export function BriefCards({
               className="flex w-full items-center justify-between text-left text-[11px] font-semibold text-[var(--light-muted)] transition-colors hover:text-[var(--light-text)]"
             >
               <span>
-                League post-plant lift: +{avoidArm.delta_pp} pp away from anchor (95% CI {c1.primary_ci95[0]}%-
-                {c1.primary_ci95[1]}%)
+                League lift: +{avoidArm.delta_pp} pp away (CI {c1.primary_ci95[0]}%-{c1.primary_ci95[1]}%)
               </span>
               {showRule1Stats ? (
                 <ChevronUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -227,10 +209,9 @@ export function BriefCards({
             </button>
             {showRule1Stats && (
               <p className="mt-2.5 rounded-xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/90 p-3 text-[11px] leading-relaxed text-[var(--light-secondary)]">
-                League-wide full-buy ({brief.is_three_site ? '3-site' : '2-site'}): intent-to-treat first-contact away from anchor is flat ({avoidAllFb.delta_pp >= 0 ? '+' : ''}
-                {avoidAllFb.delta_pp} pp, p={avoidAllFb.p_value.toFixed(3)}, n=
-                {avoidAllFb.arm_a_n + avoidAllFb.arm_b_n}). Once planted &gt;20m away from anchor, post-plant conversion rises to{' '}
-                <strong className="text-[var(--light-text)]">{avoidArm.arm_a_wr_pct}%</strong> vs {avoidArm.arm_b_wr_pct}% into anchor (p=
+                First-contact away is flat ({avoidAllFb.delta_pp >= 0 ? '+' : ''}
+                {avoidAllFb.delta_pp} pp, p={avoidAllFb.p_value.toFixed(3)}). Planted &gt;20m away lifts post-plant WR to{' '}
+                <strong className="text-[var(--light-text)]">{avoidArm.arm_a_wr_pct}%</strong> vs {avoidArm.arm_b_wr_pct}% (p=
                 {avoidArm.p_value.toFixed(4)}).
               </p>
             )}
@@ -249,15 +230,10 @@ export function BriefCards({
           }`}
         >
           <div className="flex items-start justify-between gap-2">
-            <div>
-              <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ff8f96]">
-                <ValorantRoleIcon role="Initiator" className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" />
-                <span>02 · 0-20s Calibrated Aim Corridor</span>
-              </h2>
-              <div className="mt-1 font-mono-num text-[10px] font-medium uppercase tracking-wider text-[var(--light-muted)]">
-                Round Clock 1:40 - 1:20 · Opening Utility Rays
-              </div>
-            </div>
+            <h2 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ff8f96]">
+              <ValorantRoleIcon role="Initiator" className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" />
+              <span>02 · 0-20s Calibrated Aim Corridor</span>
+            </h2>
             <span className="rounded-full border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/85 px-2.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--light-secondary)]">
               {c2.corridors[0]?.cv_mae_m != null ? `CV ±${c2.corridors[0].cv_mae_m}m` : brief.telemetry_hz}
             </span>
@@ -270,7 +246,7 @@ export function BriefCards({
                 return (
                   <div
                     key={cor.ability}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/80 px-3.5 py-3 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/80 px-3.5 py-2.5 text-xs"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5 font-bold text-[var(--light-text)]">
@@ -280,10 +256,10 @@ export function BriefCards({
                           · {meta.agent} · {cor.origin_sector} ({cor.cast_count})
                         </span>
                       </div>
-                      <div className="mt-1 text-[11px] text-[var(--light-secondary)]">
+                      <div className="mt-0.5 text-[11px] text-[var(--light-secondary)]">
                         {cor.physics_class === 'A_BALLISTIC_CORRIDOR'
-                          ? `Band ${cor.p25_m}m-${cor.p75_m}m · ${cor.med_angle_deg}° ballistic cone`
-                          : 'Directional cast ray only (no landing guess)'}
+                          ? `${cor.p25_m}-${cor.p75_m}m · ${cor.med_angle_deg}° cone`
+                          : 'Directional ray only'}
                       </div>
                     </div>
                     <span className="shrink-0 rounded-full border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] px-2.5 py-0.5 font-mono-num text-[10px] font-semibold text-[var(--light-secondary)]">
@@ -301,13 +277,13 @@ export function BriefCards({
             </div>
           ) : (
             <p className="mt-3 text-xs text-[var(--light-muted)]">
-              No opening utility cast reached the 5-cast threshold on this map.
+              Below 5-cast opening threshold.
             </p>
           )}
 
           {/* Explicit Class D Overlay-Decoupled Refusal Note */}
           {c2.refused_overlays.length > 0 && (
-            <div className="mt-3.5 rounded-xl border border-[var(--signal-crimson)]/30 bg-[var(--signal-crimson)]/10 px-3.5 py-2.5 text-[11px]">
+            <div className="mt-3 rounded-xl border border-[var(--signal-crimson)]/30 bg-[var(--signal-crimson)]/10 px-3.5 py-2 text-[11px]">
               <button
                 type="button"
                 onClick={(e) => {
@@ -320,8 +296,7 @@ export function BriefCards({
                 <span className="inline-flex items-center gap-1.5">
                   <Ban className="h-3.5 w-3.5 shrink-0 text-[var(--signal-crimson)]" aria-hidden="true" />
                   <span>
-                    Overlay-Decoupled Refused (
-                    {c2.refused_overlays.map((r) => formatAbility(r.ability).name).join(', ')})
+                    Refused overlays ({c2.refused_overlays.map((r) => formatAbility(r.ability).name).join(', ')})
                   </span>
                 </span>
                 {showRefusalDetail ? (
@@ -332,7 +307,7 @@ export function BriefCards({
               </button>
               {showRefusalDetail && (
                 <p className="mt-2 rounded-lg border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/90 p-2.5 leading-relaxed text-[var(--light-secondary)]">
-                  Map-overlay abilities (Astra Stars, Omen Dark Cover, Clove Ruse, Brimstone Sky Smoke, Tejo Guided Salvo) decouple from the player 3D view ray. Barrierdrop plots hollow cast-origin rings and withholds landing guesses.
+                  Map-overlay smokes decouple from 3D view rays. Only caster origin rings are plotted (zero landing guesses).
                 </p>
               )}
             </div>
@@ -357,7 +332,7 @@ export function BriefCards({
                 <span>03 · Operator Trigger &amp; 0-20s Window</span>
               </h2>
               <div className="mt-1 font-mono-num text-[10px] font-medium uppercase tracking-wider text-[var(--light-muted)]">
-                Operator 4,700¤ · Outlaw 2,400¤ · Team Economy Curve
+                Operator 4,700¤ · Outlaw 2,400¤
               </div>
             </div>
             <span className="shrink-0 whitespace-nowrap font-display text-2xl font-extrabold leading-none text-[var(--light-text)]">
@@ -367,7 +342,7 @@ export function BriefCards({
           </div>
 
           {c3.team_carriers.length > 0 && (
-            <div className="mt-3.5 flex flex-wrap gap-2 text-[11px]">
+            <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
               {c3.team_carriers.slice(0, 3).map((p) => (
                 <span
                   key={`${p.player}-${p.agent}`}
@@ -421,7 +396,7 @@ export function BriefCards({
               <span>
                 0-20s Op swing:{' '}
                 <strong className="text-[#ff8f96]">{opSwing.early_kill_0_20s.def_wr_pct}%</strong>{' '}
-                early kill → <strong className="text-[var(--light-text)]">{opSwing.denied_0_20s.def_wr_pct}%</strong> denied →{' '}
+                kill → <strong className="text-[var(--light-text)]">{opSwing.denied_0_20s.def_wr_pct}%</strong> denied →{' '}
                 <strong className="text-[var(--mint-brush)]">{opSwing.punished_0_25s.def_wr_pct}%</strong> punished
               </span>
               {showRule3Stats ? (
@@ -432,7 +407,7 @@ export function BriefCards({
             </button>
             {showRule3Stats && (
               <p className="mt-2.5 rounded-xl border border-[var(--border-dark)] bg-[var(--obsidian-deep)]/90 p-3 text-[11px] leading-relaxed text-[var(--light-secondary)]">
-                Observational association (not causal proof): pre-first-kill anti-Op util (&gt;=3 casts while 5v5 alive) is associated with{' '}
+                Observational association: &gt;=3 pre-kill anti-Op casts link to{' '}
                 <strong className="text-[var(--light-text)]">
                   {antiOp.delta_pp >= 0 ? '+' : ''}
                   {antiOp.delta_pp} pp

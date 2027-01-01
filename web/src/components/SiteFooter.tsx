@@ -98,8 +98,8 @@ export function SiteFooter({
               </div>
             </button>
 
-            <p className="max-w-sm text-xs leading-relaxed text-[var(--light-secondary)]">
-              One-page pre-match scouting briefs built from 1,983 pro games, 13 original 60cm maps, and explicit statistical refusal gates.
+            <p className="max-w-xs font-mono-num text-[11px] text-[var(--light-secondary)]">
+              1,983 pro games · 13 original 60cm maps.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -249,9 +249,9 @@ export function SiteFooter({
         </div>
 
         {/* Bottom Clean Attribution Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-dark)] pt-5 text-[11px] leading-relaxed text-[var(--light-muted)]">
-          <p className="max-w-3xl">
-            Built with WebStorm 2026.3.2 &amp; JetBrains HTTP Client for the Cloud9 × JetBrains Sky&apos;s The Limit Hackathon 2026. Derived aggregates from official GRID Esports VDP starter feeds (zero raw feeds redistributed). Not endorsed by Riot Games, Cloud9 Esports, JetBrains, or GRID Esports.
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-dark)] pt-4 text-[11px] text-[var(--light-muted)]">
+          <p>
+            Cloud9 × JetBrains Hackathon 2026 · Derived GRID aggregates (zero raw feeds). Not endorsed by Riot, Cloud9, JetBrains, or GRID.
           </p>
           <span className="inline-flex items-center gap-1.5 font-mono-num text-[10px] text-[var(--light-secondary)]">
             <Volume2 className="h-3 w-3 text-[var(--mint-brush)]" aria-hidden="true" />
