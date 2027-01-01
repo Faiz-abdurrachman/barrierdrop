@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Responsive QA', () => {
-  test('Desktop 1440x900: Story Landing -> /brief VALORANT War-Table & Tap Readout -> /self-scout & Summit Refusal -> /audit 4 tabs', async ({
+const PRELOADER_SELECTOR = '[role="status"][aria-label="Loading Barrierdrop VALORANT telemetry"]';
+
+test.describe('Barrierdrop v4.2 Production E2E, Preloader, Export, VALORANT Map & Responsive QA', () => {
+  test('Desktop 1440x900: Preloader -> Story Landing (13 Maps) -> /brief War-Table & Real .md Export -> /self-scout -> /audit', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -11,30 +13,37 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
     page.on('pageerror', (err) => consoleErrors.push(err.message));
 
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-    // 1. v4.0 Pure Storytelling Landing (/) with Split Story Nav, The Blind Spot, How Coaches Prep, 6 Guides & Battlegrounds
+    // 0. Capture Buy-Phase Barrier Preloader mid-sync, then verify smooth auto-open curtain reveal
+    const preloader = page.locator(PRELOADER_SELECTOR);
+    await expect(preloader).toBeVisible();
+    await page.waitForTimeout(750);
+    await page.screenshot({ path: 'test-results/desktop-preloader.png', fullPage: false });
+    await expect(preloader).toHaveCount(0, { timeout: 8000 });
+
+    // 1. Pure Storytelling Landing (/) with Split Story Nav, The Blind Spot, How Coaches Prep, 6 Guides & All 13 Maps
     await expect(page.getByRole('heading', { name: 'BARRIERDROP', exact: true })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Story sections' })).toBeVisible();
     await expect(page.getByRole('heading', { name: /The Blind Spot/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /How Coaches Prep/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /The 6 Tactical Guides/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /The Battlegrounds/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /All 13 VALORANT Maps Ready in War-Table/i })).toBeVisible();
 
     const heroImg = page.locator('img.hero-plate-img');
     await expect(heroImg).toBeVisible();
     const imgWidth = await heroImg.evaluate((el: HTMLImageElement) => el.naturalWidth);
     expect(imgWidth).toBeGreaterThan(600);
 
-    // Wait briefly for GSAP hero entrance to settle, then capture clean above-the-fold Hero
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(600);
     await page.screenshot({ path: 'test-results/desktop-landing-hero.png', fullPage: false });
 
     // Interactive The Blind Spot Sumi-Ink Dossier switch (01 -> 02)
     await page.getByRole('button', { name: /02 · First 20s Swing/i }).click();
     await expect(page.getByRole('button', { name: /Inspect Operator Window/i })).toBeVisible();
 
-    // Interactive 6 Tactical Guides gimmick switch (Warden -> Cipher)
+    // Interactive 6 Tactical Guides switch (Warden -> Cipher)
     await page.getByRole('button', { name: /Cipher/i }).click();
     await expect(page.getByText(/Module Brief · Cipher/i)).toBeVisible();
 
@@ -47,11 +56,7 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
     const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(landingOverflowX).toBeLessThanOrEqual(1);
 
-    // Verify SFX toggle is muted by default
-    const sfxBtn = page.getByRole('button', { name: /Enable tactical audio cues/i });
-    await expect(sfxBtn).toHaveAttribute('aria-pressed', 'false');
-
-    // Scroll to bottom once so GSAP ScrollTrigger reveals complete before fullPage capture
+    // Scroll once so GSAP ScrollTrigger reveals settle before fullPage capture
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(700);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -76,21 +81,30 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
     await screenSvg.locator('g.cad-hit-target').first().click();
     await expect(page.getByRole('button', { name: 'Clear' })).toBeVisible();
 
+    // Verify unified SiteFooter interactive controls
+    await expect(page.locator('footer').getByRole('button', { name: /Summit Refusal Gate/i })).toBeVisible();
+
     const briefOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(briefOverflowX).toBeLessThanOrEqual(1);
-
-    await expect(page.locator('footer').getByRole('button', { name: /Play Soundtrack/i })).toBeVisible();
-    await expect(page.locator('footer').getByRole('button', { name: /Summit Refusal Gate/i })).toBeVisible();
 
     await page.waitForTimeout(300);
     await page.screenshot({ path: 'test-results/desktop-hero-brief.png', fullPage: false });
     await page.screenshot({ path: 'test-results/desktop-brief-full.png', fullPage: true });
 
+    // Verify REAL Export Brief menu -> Download Brief (.md) triggers local file download + Toast confirmation
+    await page.getByRole('button', { name: /Export Brief/i }).click();
+    await expect(page.getByRole('menu', { name: 'Export brief options' })).toBeVisible();
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('menuitem', { name: /Download Brief \(\.md\)/i }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('barrierdrop-flyquest-red-haven.md');
+    await expect(page.getByText(/Downloaded barrierdrop-flyquest-red-haven\.md/i)).toBeVisible();
+
     // Click VALORANT Round Clock phase filter to verify data-active-rule isolation
     await page.getByRole('button', { name: /Buy Phase 0:30 · Traps/i }).click();
     await expect(screenSvg).toHaveAttribute('data-active-rule', '1');
 
-    // Open clickable Slide-Over Round Evidence Drawer
+    // Open clickable Slide-Over Round Evidence Drawer (Dark Obsidian-Teal Dossier)
     const firstVodBtn = page.locator('button', { hasText: /G\d+ · R\d+/ }).first();
     await expect(firstVodBtn).toBeVisible();
     await firstVodBtn.click();
@@ -150,6 +164,7 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/brief', { waitUntil: 'networkidle' });
+    await expect(page.locator(PRELOADER_SELECTOR)).toHaveCount(0, { timeout: 8000 });
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
     expect(consoleErrors).toEqual([]);
   });
@@ -164,8 +179,9 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/', { waitUntil: 'networkidle' });
+    await expect(page.locator(PRELOADER_SELECTOR)).toHaveCount(0, { timeout: 8000 });
     await expect(page.getByRole('heading', { name: 'BARRIERDROP', exact: true })).toBeVisible();
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(500);
 
     const landingOverflowX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(landingOverflowX).toBeLessThanOrEqual(1);
@@ -191,6 +207,7 @@ test.describe('Barrierdrop v4.0 Production E2E, VALORANT Map, Security & Respons
   test('Print Media on /brief: 1-Page Landscape A4 and US-Letter PDF verification', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/brief', { waitUntil: 'networkidle' });
+    await expect(page.locator(PRELOADER_SELECTOR)).toHaveCount(0, { timeout: 8000 });
     await expect(page.getByRole('heading', { name: '01 · Buy-Phase Sentinel Anchor' })).toBeVisible();
 
     await page.emulateMedia({ media: 'print' });

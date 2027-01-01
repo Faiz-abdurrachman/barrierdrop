@@ -105,6 +105,7 @@ export function SiteFooter({
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
+                data-bgm-toggle="true"
                 onClick={onToggleSfx}
                 className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border px-3.5 font-mono-num text-[11px] font-semibold transition-colors ${
                   sfxOn

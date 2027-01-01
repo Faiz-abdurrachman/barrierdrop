@@ -1309,6 +1309,77 @@ export function LandingShowcase({
               </div>
             </article>
           </div>
+
+          {/* ALL 13 VALORANT MAPS INTERACTIVE ROSTER (Clarifies 3 above are highlights out of 13 full maps) */}
+          <div className="mt-16 border-t border-[var(--border-bone-strong)] pt-10 md:mt-20">
+            <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <div className="font-mono-num text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--c9-cyan-dark)]">
+                  Full Map Pool · {manifest.maps.length} Original 60cm Blueprints
+                </div>
+                <h3 className="font-epic mt-1 text-xl font-extrabold uppercase tracking-[0.06em] text-[var(--ink-text)] sm:text-2xl">
+                  All {manifest.maps.length} VALORANT Maps Ready in War-Table
+                </h3>
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  The three arenas above spotlight high-film 5Hz scouting, Cloud9 self-scouting, and small-sample refusal. Tap any map below to jump straight into its live brief.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  playSfx('tab');
+                  onEnterBrief({ rule: 'all' });
+                }}
+                className="brush-ribbon-dark inline-flex min-h-[42px] shrink-0 items-center gap-2 px-6 font-epic text-[11px] font-extrabold uppercase tracking-[0.1em]"
+              >
+                <span>Open Full War-Table</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              {[...manifest.maps]
+                .sort((a, b) => b.valid_games - a.valid_games)
+                .map((m) => (
+                  <button
+                    key={m.map_name}
+                    type="button"
+                    onClick={() => {
+                      playSfx(m.hard_refused_map ? 'refused' : 'click');
+                      if (m.hard_refused_map) {
+                        onEnterSelfScout(m.map_name);
+                      } else {
+                        onEnterBrief({ mapName: m.map_name, rule: 'all' });
+                      }
+                    }}
+                    className={`group flex min-h-[54px] items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+                      m.hard_refused_map
+                        ? 'border-[var(--signal-crimson)]/40 bg-[var(--signal-crimson-soft)] hover:border-[var(--signal-crimson)] hover:bg-[var(--signal-crimson)] hover:text-[var(--paper-card)]'
+                        : 'border-[var(--border-bone-strong)] bg-[var(--paper-card)]/85 hover:-translate-y-0.5 hover:border-[var(--obsidian)] hover:bg-[var(--obsidian)] hover:text-[var(--light-text)]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate font-epic text-xs font-extrabold uppercase tracking-[0.06em]">
+                        {m.display_name}
+                      </div>
+                      <div
+                        className={`mt-0.5 font-mono-num text-[10px] font-semibold ${
+                          m.hard_refused_map
+                            ? 'text-[var(--signal-crimson-dark)] group-hover:text-[var(--paper-card)]/85'
+                            : 'text-[var(--ink-muted)] group-hover:text-[var(--mint-brush)]'
+                        }`}
+                      >
+                        {m.hard_refused_map ? `${m.valid_games}g · REFUSED` : `${m.valid_games} pro games`}
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </button>
+                ))}
+            </div>
+          </div>
         </div>
       </section>
 

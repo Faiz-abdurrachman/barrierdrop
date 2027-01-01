@@ -1,7 +1,7 @@
 {
   "tool": "WebStorm 2026.3.2 (build WS-263.9005.87)",
   "profile": ".idea/inspectionProfiles/Project_Default.xml",
-  "scope": "web/src (20 TypeScript/React/CSS files — v4.1 Tactical Dossier Cards, Unified Interactive Footer & Soundtrack)",
+  "scope": "web/src (21 TypeScript/React/CSS files — v4.2 Buy-Phase Preloader, 13-Map Roster, Real .md Export & Auto-Soundtrack)",
   "inspections_with_output": [],
   "total_findings": 0,
   "by_severity": {},

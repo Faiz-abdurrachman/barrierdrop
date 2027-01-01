@@ -1,8 +1,9 @@
 /**
  * Barrierdrop Tactical Audio Engine:
  * - Lazy-loaded royalty-free VALORANT-style tactical soundtrack (/audio/barrierdrop-theme.mp3)
- * - Pure Web Audio API tactile micro-SFX synthesizer (click, tab, lock, refused)
- * - Muted by default until user opts in (zero autoplay violation, 100% same-origin CSP compliant).
+ * - Auto-arms on first user gesture after preloader so browsers never throw autoplay errors,
+ *   while explicit mute via the BGM button always wins immediately.
+ * - Pure Web Audio API tactile micro-SFX synthesizer (click, tab, lock, refused).
  */
 
 type SfxKind = 'click' | 'tab' | 'lock' | 'refused';
@@ -12,6 +13,7 @@ const FADE_STEP_MS = 30;
 const FADE_DURATION_MS = 480;
 
 let sfxEnabled = false;
+let userMutedExplicitly = false;
 let audioCtx: AudioContext | null = null;
 let bgmElement: HTMLAudioElement | null = null;
 let fadeTimer: number | null = null;
@@ -77,11 +79,88 @@ export function isSfxEnabled(): boolean {
   return sfxEnabled;
 }
 
+export function startSoundtrack(opts?: { withLockChime?: boolean }): Promise<boolean> {
+  const el = getBgm();
+  if (!el) return Promise.resolve(false);
+  el.volume = 0;
+  const playPromise = el.play();
+  if (!playPromise || typeof playPromise.then !== 'function') {
+    sfxEnabled = true;
+    if (opts?.withLockChime) playSfx('lock');
+    fadeBgm(TARGET_BGM_VOLUME, false);
+    return Promise.resolve(true);
+  }
+  return playPromise
+    .then(() => {
+      if (userMutedExplicitly) {
+        el.pause();
+        return false;
+      }
+      sfxEnabled = true;
+      if (opts?.withLockChime) playSfx('lock');
+      fadeBgm(TARGET_BGM_VOLUME, false);
+      return true;
+    })
+    .catch(() => false);
+}
+
+/**
+ * Attempts to start the soundtrack automatically once preloader finishes.
+ * If the browser blocks ungestured autoplay, silently arms a one-shot listener
+ * so the visitor's first click/tap anywhere immediately starts the soundtrack
+ * unless they explicitly muted it first.
+ */
+export function armAutoSoundtrack(onStateChange: (enabled: boolean) => void): () => void {
+  if (typeof window === 'undefined' || userMutedExplicitly || sfxEnabled) {
+    return () => {};
+  }
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    window.removeEventListener('pointerdown', onFirstGesture, true);
+    window.removeEventListener('keydown', onFirstGesture, true);
+  };
+
+  const onFirstGesture = (ev: Event) => {
+    if (userMutedExplicitly || sfxEnabled) {
+      cleanup();
+      return;
+    }
+    const target = ev.target as HTMLElement | null;
+    if (target?.closest('[data-bgm-toggle="true"]')) {
+      // Let the BGM button's own click handler toggle explicitly without double-firing
+      cleanup();
+      return;
+    }
+    cleanup();
+    void startSoundtrack({ withLockChime: false }).then((started) => {
+      if (started) onStateChange(true);
+    });
+  };
+
+  void startSoundtrack({ withLockChime: false }).then((started) => {
+    if (started) {
+      onStateChange(true);
+      return;
+    }
+    if (!cleaned && !userMutedExplicitly && !sfxEnabled) {
+      window.addEventListener('pointerdown', onFirstGesture, true);
+      window.addEventListener('keydown', onFirstGesture, true);
+    }
+  });
+
+  return cleanup;
+}
+
 export function toggleSfx(): boolean {
-  sfxEnabled = !sfxEnabled;
+  const next = !sfxEnabled;
+  sfxEnabled = next;
   const el = getBgm();
 
-  if (sfxEnabled) {
+  if (next) {
+    userMutedExplicitly = false;
     playSfx('lock');
     if (el) {
       el.volume = 0;
@@ -92,12 +171,15 @@ export function toggleSfx(): boolean {
             if (sfxEnabled) fadeBgm(TARGET_BGM_VOLUME, false);
           })
           .catch(() => {
-            // Browser blocked playback (e.g. headless test environment); keep SFX active silently
+            // Headless environment without audio device; keep micro-SFX state cleanly toggled
           });
       }
     }
-  } else if (el) {
-    fadeBgm(0, true);
+  } else {
+    userMutedExplicitly = true;
+    if (el) {
+      fadeBgm(0, true);
+    }
   }
 
   return sfxEnabled;

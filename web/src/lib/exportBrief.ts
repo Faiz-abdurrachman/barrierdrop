@@ -5,9 +5,16 @@ import type {
   TeamBriefData,
   TeamMapBrief,
 } from '../types/schema';
+import { formatAbility, formatAgentName, formatCredBand } from './valorant';
 
 export function formatVodRefCopy(vod: KeyVodRound): string {
-  return `Series ${vod.series_id} · G${vod.game_number} · R${vod.round_number} vs ${vod.opponent_name} (${vod.clock_window_label}) — ${vod.trigger_tag}`;
+  return `Series ${vod.series_id} · G${vod.game_number} · R${vod.round_number} vs ${vod.opponent_name} (${vod.clock_window_label}) - ${vod.trigger_tag}`;
+}
+
+export function buildBriefFilename(team: TeamBriefData, brief: TeamMapBrief): string {
+  const safeTeam = team.team_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const safeMap = brief.map_name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return `barrierdrop-${safeTeam}-${safeMap}.md`;
 }
 
 export function buildDiscordBriefMarkdown(
@@ -37,7 +44,7 @@ export function buildDiscordBriefMarkdown(
     const c1 = brief.card01_sentinel;
     const splitStr = c1.sites.map((s) => `${s.label} ${s.pct}% (${s.count})`).join(' | ');
     lines.push('');
-    lines.push('**01 · Buy-Phase Sentinel Anchor**');
+    lines.push('**01 · Buy-Phase Sentinel Anchor (0:30)**');
     lines.push(
       `- Anchors \`${c1.primary_site_label}\` in \`${c1.primary_count}/${c1.anchor_rounds}\` (${c1.primary_pct}%, 95% CI ${c1.primary_ci95[0]}-${c1.primary_ci95[1]}%) of defense rounds (${splitStr}).`,
     );
@@ -61,20 +68,23 @@ export function buildDiscordBriefMarkdown(
 
   if (brief.card02_corridors) {
     lines.push('');
-    lines.push('**02 · 0-20s Calibrated Aim Corridors**');
+    lines.push('**02 · 0-20s Calibrated Aim Corridors (1:40-1:20)**');
     if (brief.card02_corridors.corridors.length > 0) {
       for (const cor of brief.card02_corridors.corridors.slice(0, 2)) {
+        const meta = formatAbility(cor.ability);
         const cvPart = cor.cv_mae_m !== null ? ` · 5-fold CV ±${cor.cv_mae_m}m` : ' · Aim ray only';
         const kinPart = cor.kinematic_tag.replace(/_/g, ' ').toLowerCase();
         lines.push(
-          `- \`${cor.ability}\` from ${cor.origin_sector} (${cor.cast_count} casts) · [${cor.p25_m}m-${cor.p75_m}m]${cvPart} · ${kinPart}.`,
+          `- \`${meta.name}\` (${meta.agent}) from ${cor.origin_sector} (${cor.cast_count} casts) · [${cor.p25_m}m-${cor.p75_m}m]${cvPart} · ${kinPart}.`,
         );
       }
     } else {
       lines.push('- No single Class A/C ability cleared the >=5 opening cast floor on this map.');
     }
     if (brief.card02_corridors.refused_overlays.length > 0) {
-      const names = brief.card02_corridors.refused_overlays.map((x) => x.ability).join(', ');
+      const names = brief.card02_corridors.refused_overlays
+        .map((x) => formatAbility(x.ability).name)
+        .join(', ');
       lines.push(
         `- Overlay-decoupled refusal: \`${names}\` cast origin logged; landing zone withheld (target click independent of 3D view ray).`,
       );
@@ -83,16 +93,21 @@ export function buildDiscordBriefMarkdown(
 
   if (brief.card03_operator) {
     const c3 = brief.card03_operator;
-    const nwStr = c3.networth_curve.map((b) => `${b.band}: ${b.rate_pct}%`).join(' | ');
+    const nwStr = c3.networth_curve
+      .map((b) => `${formatCredBand(b.band).shortCred}: ${b.rate_pct}%`)
+      .join(' | ');
     const carriers = c3.team_carriers
       .slice(0, 2)
-      .map((p) => `${p.player} (${p.agent}: ${p.operator_rounds} Op / ${p.outlaw_rounds} Outlaw)`)
+      .map(
+        (p) =>
+          `${p.player} (${formatAgentName(p.agent)}: ${p.operator_rounds} Op / ${p.outlaw_rounds} Outlaw)`,
+      )
       .join(' · ');
     const sw = precedent.operator_economy.timing_swing_0_20s;
     lines.push('');
-    lines.push('**03 · Operator Economy & 0-20s Window**');
+    lines.push('**03 · Operator Economy (4,700¤) & 0-20s Window**');
     if (carriers) lines.push(`- Primary sniper buyers: ${carriers}.`);
-    lines.push(`- Team NetWorth buy curve: ${nwStr}.`);
+    lines.push(`- Team economy buy curve: ${nwStr}.`);
     lines.push(
       `- League Full-Buy Op swing (n=${sw.n_fb_op_rounds}): Early 0-20s kill ${sw.early_kill_0_20s.def_wr_pct}% Def WR -> Denied ${sw.denied_0_20s.def_wr_pct}% -> Punished 0-25s ${sw.punished_0_25s.def_wr_pct}%.`,
     );
@@ -102,7 +117,9 @@ export function buildDiscordBriefMarkdown(
     lines.push('');
     lines.push('**Key VOD Rounds to Inspect**');
     brief.key_vod_rounds.forEach((v, idx) => {
-      lines.push(`${idx + 1}. \`S${v.series_id} · G${v.game_number} · R${v.round_number}\` vs ${v.opponent_name} [${v.clock_window_label}] — ${v.trigger_tag}`);
+      lines.push(
+        `${idx + 1}. \`S${v.series_id} · G${v.game_number} · R${v.round_number}\` vs ${v.opponent_name} [${v.clock_window_label}] - ${v.trigger_tag}`,
+      );
     });
   }
 
@@ -113,4 +130,24 @@ export function buildDiscordBriefMarkdown(
 
   const output = lines.join('\n');
   return output.length <= 1850 ? output : `${output.slice(0, 1820)}\n*(truncated)*`;
+}
+
+export function downloadBriefMarkdownFile(
+  team: TeamBriefData,
+  brief: TeamMapBrief,
+  precedent: LeaguePrecedentData,
+  manifest: ManifestData,
+): string {
+  const md = buildDiscordBriefMarkdown(team, brief, precedent, manifest);
+  const filename = buildBriefFilename(team, brief);
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  document.body.removeChild(anchor);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return filename;
 }

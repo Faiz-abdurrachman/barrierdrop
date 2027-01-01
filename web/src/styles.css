@@ -523,6 +523,38 @@ select:disabled {
   animation-duration: 860ms;
 }
 
+/* Buy-Phase Barrier Preloader Curtain Shutters */
+.preloader-shutter-top {
+  background-color: #040d0f;
+  background-image: radial-gradient(ellipse 75% 110% at 50% 100%, rgba(30, 120, 102, 0.34), transparent 72%);
+}
+
+.preloader-shutter-bottom {
+  background-color: #040d0f;
+  background-image: radial-gradient(ellipse 75% 110% at 50% 0%, rgba(201, 42, 50, 0.16), transparent 72%);
+}
+
+@keyframes crestHalo {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(114, 212, 180, 0.28), 0 18px 38px rgba(0, 0, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(114, 212, 180, 0), 0 18px 38px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.preloader-crest-ring {
+  animation: crestHalo 1.9s ease-in-out infinite;
+}
+
+.preloader-bar-track {
+  fill: rgba(243, 240, 232, 0.12);
+}
+
+.preloader-bar-fill {
+  fill: var(--mint-brush);
+}
+
 /* Blueprint drafting surface strictly inside actual 60cm CAD War-Table */
 .war-table-grid {
   background-color: var(--cad-ground);
@@ -821,7 +853,8 @@ a:focus-visible {
   .brush-ribbon-dark,
   .brush-ribbon-crimson,
   .nav-brush-link::after,
-  .eq-bar {
+  .eq-bar,
+  .preloader-crest-ring {
     transition: none !important;
     transform: none !important;
     animation: none !important;

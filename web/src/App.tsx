@@ -7,6 +7,7 @@ import {
   Compass,
   Copy,
   Download,
+  FileText,
   Layers,
   Printer,
   Radio,
@@ -29,9 +30,10 @@ import {
   loadManifest,
   loadTeamBrief,
 } from './lib/loader';
-import { buildDiscordBriefMarkdown } from './lib/exportBrief';
-import { isSfxEnabled, playSfx, toggleSfx } from './lib/sfx';
+import { buildDiscordBriefMarkdown, downloadBriefMarkdownFile } from './lib/exportBrief';
+import { armAutoSoundtrack, isSfxEnabled, playSfx, startSoundtrack, toggleSfx } from './lib/sfx';
 import { BarrierdropCrest } from './components/BarrierdropCrest';
+import { BarrierPreloader } from './components/BarrierPreloader';
 import { LandingShowcase } from './components/LandingShowcase';
 import { SiteFooter } from './components/SiteFooter';
 import { BlueprintCanvas } from './components/BlueprintCanvas';
@@ -88,11 +90,57 @@ export function App() {
   const [showHzPopover, setShowHzPopover] = useState(false);
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [copiedBrief, setCopiedBrief] = useState(false);
+  const [exportToast, setExportToast] = useState<string | null>(null);
   const [activeVod, setActiveVod] = useState<KeyVodRound | null>(null);
   const [sfxOn, setSfxOn] = useState<boolean>(() => isSfxEnabled());
+  const [showPreloader, setShowPreloader] = useState(true);
 
   const reqSeqRef = useRef(0);
   const workspaceRef = useRef<HTMLElement>(null);
+  const exportMenuRef = useRef<HTMLDivElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const autoAudioDisarmRef = useRef<(() => void) | null>(null);
+
+  const flashToast = useCallback((message: string) => {
+    setExportToast(message);
+    if (toastTimerRef.current !== null && typeof window !== 'undefined') {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    if (typeof window !== 'undefined') {
+      toastTimerRef.current = window.setTimeout(() => {
+        setExportToast(null);
+        toastTimerRef.current = null;
+      }, 2800);
+    }
+  }, []);
+
+  // Close Export Brief dropdown automatically on outside click or Escape key
+  useEffect(() => {
+    if (!showExportMenu) return;
+    const onPointerDown = (ev: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(ev.target as Node)) {
+        setShowExportMenu(false);
+      }
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setShowExportMenu(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showExportMenu]);
+
+  useEffect(() => {
+    return () => {
+      autoAudioDisarmRef.current?.();
+      if (toastTimerRef.current !== null && typeof window !== 'undefined') {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const navigate = useCallback((nextRoute: AppRoute, opts?: { silent?: boolean }) => {
     setRoute(nextRoute);
@@ -248,6 +296,7 @@ export function App() {
   const activePrintTeam = route === 'self-scout' && c9TeamData ? c9TeamData : teamData;
   const activePrintBrief = route === 'self-scout' && c9Brief ? c9Brief : currentBrief;
   const activePrintCad = route === 'self-scout' && c9CadData ? c9CadData : cadData;
+  const dataReady = Boolean(manifest && precedent && teamData && cadData && heroTeamData && heroCadData);
 
   const handleSelectTeam = (tid: string) => {
     playSfx('click');
@@ -259,6 +308,40 @@ export function App() {
     }
   };
 
+  const openBriefForScenario = (opts?: {
+    teamId?: string;
+    mapName?: string;
+    rule?: 'all' | '1' | '2' | '3';
+  }) => {
+    let targetTeamId = opts?.teamId ?? selectedTeamId;
+    const targetMap = opts?.mapName ?? selectedMap;
+
+    // If jumping to a map without specifying a team (e.g. from the 13-Map Roster),
+    // automatically pick the highest-film team on that map if the current team has 0 games on it.
+    if (!opts?.teamId && opts?.mapName && manifest) {
+      const currentEntry = manifest.teams.find((t) => t.team_id === targetTeamId);
+      const currentHasMap = currentEntry?.maps.some((m) => m.map_name === targetMap && m.valid_games > 0);
+      if (!currentHasMap) {
+        const bestTeam = [...manifest.teams]
+          .map((t) => ({
+            team_id: t.team_id,
+            games: t.maps.find((m) => m.map_name === targetMap)?.valid_games ?? 0,
+            is5Hz: t.primary_hz === '5Hz' ? 1 : 0,
+          }))
+          .filter((x) => x.games > 0)
+          .sort((a, b) => b.games - a.games || b.is5Hz - a.is5Hz)[0];
+        if (bestTeam) {
+          targetTeamId = bestTeam.team_id;
+        }
+      }
+    }
+
+    setSelectedTeamId(targetTeamId);
+    setSelectedMap(targetMap);
+    setActiveRule(opts?.rule ?? 'all');
+    navigate('brief', { silent: true });
+  };
+
   const handleCopyDiscord = async () => {
     if (!activePrintTeam || !activePrintBrief || !precedent || !manifest) return;
     const md = buildDiscordBriefMarkdown(activePrintTeam, activePrintBrief, precedent, manifest);
@@ -267,10 +350,21 @@ export function App() {
       playSfx('lock');
       setCopiedBrief(true);
       setShowExportMenu(false);
+      flashToast(`Copied ${activePrintTeam.team_name} · ${activePrintBrief.display_name} to clipboard`);
       window.setTimeout(() => setCopiedBrief(false), 2200);
     } catch {
+      const file = downloadBriefMarkdownFile(activePrintTeam, activePrintBrief, precedent, manifest);
       setShowExportMenu(false);
+      flashToast(`Clipboard blocked; downloaded ${file}`);
     }
+  };
+
+  const handleDownloadMarkdown = () => {
+    if (!activePrintTeam || !activePrintBrief || !precedent || !manifest) return;
+    const file = downloadBriefMarkdownFile(activePrintTeam, activePrintBrief, precedent, manifest);
+    playSfx('lock');
+    setShowExportMenu(false);
+    flashToast(`Downloaded ${file}`);
   };
 
   const handlePrintCard = () => {
@@ -280,8 +374,24 @@ export function App() {
   };
 
   const handleToggleSfx = () => {
+    autoAudioDisarmRef.current?.();
+    autoAudioDisarmRef.current = null;
     const next = toggleSfx();
     setSfxOn(next);
+  };
+
+  const handlePreloaderComplete = (triggeredByClick: boolean) => {
+    setShowPreloader(false);
+    if (triggeredByClick) {
+      void startSoundtrack({ withLockChime: true }).then((started) => {
+        if (started) setSfxOn(true);
+      });
+      return;
+    }
+    autoAudioDisarmRef.current?.();
+    autoAudioDisarmRef.current = armAutoSoundtrack((enabled) => {
+      setSfxOn(enabled);
+    });
   };
 
   if (error) {
@@ -295,24 +405,21 @@ export function App() {
     );
   }
 
-  if (!manifest || !precedent || !teamData || !cadData || !heroTeamData || !heroCadData) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[var(--obsidian-deep)] text-xs text-[var(--light-muted)]">
-        <BarrierdropCrest className="h-8 w-8" />
-        <span>Loading Barrierdrop match telemetry...</span>
-      </main>
-    );
-  }
-
   const activeHz =
     route === 'self-scout'
       ? (c9Brief?.telemetry_hz ?? c9TeamData?.primary_hz ?? '5Hz')
-      : (currentBrief?.telemetry_hz ?? teamData.primary_hz);
-  const activeMapMeta = manifest.maps.find((m) => m.map_name === selectedMap);
+      : (currentBrief?.telemetry_hz ?? teamData?.primary_hz ?? '5Hz');
+  const activeMapMeta = manifest?.maps.find((m) => m.map_name === selectedMap);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[var(--obsidian-deep)] text-[var(--light-text)]">
-      {/* ADAPTIVE PAINTED-BRUSH NAVBAR (Storytelling Mode on / vs War-Table Mode on /brief, /self-scout, /audit) */}
+    <>
+      {showPreloader && (
+        <BarrierPreloader dataReady={dataReady} onComplete={handlePreloaderComplete} />
+      )}
+
+      {dataReady && manifest && precedent && teamData && cadData && heroTeamData && heroCadData && (
+        <div className="relative min-h-screen overflow-x-clip bg-[var(--obsidian-deep)] text-[var(--light-text)]">
+          {/* ADAPTIVE PAINTED-BRUSH NAVBAR (Storytelling Mode on / vs War-Table Mode on /brief, /self-scout, /audit) */}
       <header className="no-print nav-glass sticky top-0 z-40">
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-3 px-4 md:px-8">
           <button
@@ -394,6 +501,7 @@ export function App() {
           <div className="flex shrink-0 items-center gap-2.5">
             <button
               type="button"
+              data-bgm-toggle="true"
               onClick={handleToggleSfx}
               aria-pressed={sfxOn}
               aria-label={sfxOn ? 'Mute soundtrack and tactical audio cues' : 'Enable tactical audio cues and soundtrack'}
@@ -432,9 +540,11 @@ export function App() {
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             ) : (
-              <div className="relative">
+              <div ref={exportMenuRef} className="relative">
                 <button
                   type="button"
+                  aria-expanded={showExportMenu}
+                  aria-haspopup="menu"
                   onClick={() => {
                     playSfx('click');
                     setShowExportMenu((v) => !v);
@@ -450,21 +560,41 @@ export function App() {
                   <span className="hidden sm:inline">{copiedBrief ? 'Copied Brief' : 'Export Brief'}</span>
                 </button>
                 {showExportMenu && (
-                  <div className="absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-2xl border border-[var(--border-dark-strong)] bg-[var(--obsidian-elev)] p-1.5 shadow-2xl">
+                  <div
+                    role="menu"
+                    aria-label="Export brief options"
+                    className="dossier-shell absolute right-0 top-12 z-50 w-68 overflow-hidden rounded-2xl p-2 shadow-2xl"
+                  >
+                    {activePrintTeam && activePrintBrief && (
+                      <div className="mb-1.5 border-b border-[var(--border-dark)] px-3 pb-2 pt-1 font-mono-num text-[10px] uppercase tracking-wider text-[var(--mint-brush)]">
+                        {activePrintTeam.team_name} · {activePrintBrief.display_name} ({activePrintBrief.telemetry_hz})
+                      </div>
+                    )}
                     <button
                       type="button"
+                      role="menuitem"
                       onClick={handleCopyDiscord}
-                      className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian)]"
+                      className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian-elev)]"
                     >
-                      <Copy className="h-4 w-4 text-[var(--mint-brush)]" aria-hidden="true" />
+                      <Copy className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
                       <span>Copy Discord Summary</span>
                     </button>
                     <button
                       type="button"
-                      onClick={handlePrintCard}
-                      className="flex min-h-[44px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian)]"
+                      role="menuitem"
+                      onClick={handleDownloadMarkdown}
+                      className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian-elev)]"
                     >
-                      <Printer className="h-4 w-4 text-[var(--signal-crimson)]" aria-hidden="true" />
+                      <FileText className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
+                      <span>Download Brief (.md)</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handlePrintCard}
+                      className="flex min-h-[42px] w-full items-center gap-2.5 rounded-xl px-3 text-left text-xs font-semibold text-[var(--light-text)] transition-colors hover:bg-[var(--obsidian-elev)]"
+                    >
+                      <Printer className="h-4 w-4 shrink-0 text-[#ff8f96]" aria-hidden="true" />
                       <span>Print 1-Page Coach Card</span>
                     </button>
                   </div>
@@ -486,12 +616,7 @@ export function App() {
             heroCad={heroCadData}
             c9GcTeam={c9GcLandingData}
             summitCad={summitCadData}
-            onEnterBrief={(opts) => {
-              if (opts?.teamId) setSelectedTeamId(opts.teamId);
-              if (opts?.mapName) setSelectedMap(opts.mapName);
-              setActiveRule(opts?.rule ?? 'all');
-              navigate('brief', { silent: true });
-            }}
+            onEnterBrief={openBriefForScenario}
             onEnterSelfScout={(mapName) => {
               setC9Roster('c9_gc');
               setC9Map(mapName ?? 'haven');
@@ -512,6 +637,20 @@ export function App() {
           {/* ROUTE 1: 3-RULE MATCH BRIEF (/brief) */}
           {route === 'brief' && (
             <div className="space-y-5">
+              {/* Crisp 1-Line Quick-Start Cue for Direct Deep-Link Visitors */}
+              <div className="hidden items-center justify-between gap-4 px-1 font-mono-num text-[11px] text-[var(--light-muted)] md:flex">
+                <span>
+                  <strong className="text-[var(--mint-brush)]">1.</strong> Choose Team &amp; Map
+                  <span className="mx-2 opacity-40">·</span>
+                  <strong className="text-[var(--mint-brush)]">2.</strong> Filter Round Clock or tap any pin on the 60cm map
+                  <span className="mx-2 opacity-40">·</span>
+                  <strong className="text-[var(--mint-brush)]">3.</strong> Export Discord, .md, or 1-Page Coach Card
+                </span>
+                <span className="text-[var(--light-secondary)]">
+                  {manifest.teams.length} teams · {manifest.maps.length} maps
+                </span>
+              </div>
+
               {/* Cohesive Obsidian-Mist Matchup Control Bar + VALORANT Round Phase Timeline */}
               <div className="obsidian-mist-band rounded-3xl border border-[var(--border-dark-strong)] p-4 shadow-xl sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -836,12 +975,7 @@ export function App() {
         sfxOn={sfxOn}
         onToggleSfx={handleToggleSfx}
         onNavigate={(nextRoute) => navigate(nextRoute, { silent: true })}
-        onQuickJumpBrief={(opts) => {
-          if (opts.teamId) setSelectedTeamId(opts.teamId);
-          if (opts.mapName) setSelectedMap(opts.mapName);
-          setActiveRule(opts.rule ?? 'all');
-          navigate('brief', { silent: true });
-        }}
+        onQuickJumpBrief={openBriefForScenario}
         onQuickJumpSelfScout={(mapName) => {
           setC9Roster('c9_gc');
           setC9Map(mapName ?? 'haven');
@@ -879,6 +1013,18 @@ export function App() {
         ))}
       </nav>
 
+      {/* EXPORT CONFIRMATION TOAST */}
+      {exportToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="no-print dossier-card-emerald fixed bottom-20 right-4 z-50 flex items-center gap-2 rounded-2xl px-4 py-3 font-mono-num text-xs font-semibold text-[var(--light-text)] shadow-2xl md:bottom-6 md:right-6"
+        >
+          <Check className="h-4 w-4 shrink-0 text-[var(--mint-brush)]" aria-hidden="true" />
+          <span>{exportToast}</span>
+        </div>
+      )}
+
       {/* CLICKABLE SLIDE-OVER ROUND EVIDENCE DRAWER */}
       <RoundEvidenceDrawer vod={activeVod} onClose={() => setActiveVod(null)} />
 
@@ -892,6 +1038,8 @@ export function App() {
           manifest={manifest}
         />
       )}
-    </div>
+        </div>
+      )}
+    </>
   );
 }
